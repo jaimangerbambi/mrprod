@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import quote as url_quote
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -191,7 +192,26 @@ def footer(site: dict[str, Any]) -> str:
   <img data-lightbox-image alt="">
   <p data-lightbox-caption></p>
 </dialog>
+{quick_contact(site)}
 <script src="assets/js/site.js?v={asset_version('assets/js/site.js')}" defer></script>"""
+
+
+def quick_contact(site: dict[str, Any]) -> str:
+    """Barre fixe en bas d'écran sur mobile : Appeler / WhatsApp."""
+    cfg = site.get("quickContact", {})
+    if not cfg.get("enabled", True):
+        return ""
+    number = re.sub(r"\D", "", cfg.get("whatsappNumber") or site["phoneHref"])
+    message = cfg.get("whatsappMessage", "Bonjour, je vous contacte depuis le site MR Prod au sujet d’un projet.")
+    wa_url = f"https://wa.me/{number}?text={url_quote(message)}"
+    phone_icon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+    chat_icon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>'
+    return (
+        f'<nav class="quick-contact" aria-label="{esc(cfg.get("label", "Contact rapide"))}">'
+        f'<a href="tel:{esc(site["phoneHref"])}">{phone_icon}{esc(cfg.get("callLabel", "Appeler"))}</a>'
+        f'<a class="quick-whatsapp" href="{esc(wa_url)}" target="_blank" rel="noopener noreferrer">{chat_icon}{esc(cfg.get("whatsappLabel", "WhatsApp"))}</a>'
+        f'</nav>'
+    )
 
 
 def head(
