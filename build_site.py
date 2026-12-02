@@ -82,11 +82,50 @@ def _actual_image_width(path: str, default: int) -> int:
         return default
 
 
+def _ensure_mid_variant(stem: Path) -> None:
+    """Crée la variante 960 px (WebP) si elle manque : taille idéale pour les téléphones."""
+    target = stem.with_name(stem.name + "-960.webp")
+    if target.exists() or Image is None:
+        return
+    source = next((c for c in (stem.with_name(stem.name + ".webp"), stem.with_suffix(".jpg"), stem.with_suffix(".jpeg"), stem.with_suffix(".png")) if c.exists()), None)
+    if source is None or not stem.with_name(stem.name + "-1280.webp").exists():
+        return
+    try:
+        with Image.open(source) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            if im.width > 960:
+                im = im.resize((960, round(im.height * 960 / im.width)), Image.LANCZOS)
+            im.save(target, "WEBP", quality=78, method=6)
+    except Exception:
+        pass
+
+
+def og_image_path(src: str) -> tuple[str, int, int]:
+    """Image d'aperçu de partage (WhatsApp, réseaux) : 1200x630, JPEG léger, générée une fois."""
+    p = PUBLIC / src
+    if not p.suffix:
+        p = next((p.with_suffix(ext) for ext in (".jpg", ".jpeg", ".png", ".webp") if p.with_suffix(ext).exists()), p)
+    if Image is None or not p.exists():
+        return p.relative_to(PUBLIC).as_posix(), 0, 0
+    target = PUBLIC / "images" / "og" / (p.stem + ".jpg")
+    if not target.exists():
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(p) as im:
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                im = ImageOps.fit(im, (1200, 630), Image.LANCZOS, centering=(0.5, 0.45))
+                im.save(target, "JPEG", quality=80, optimize=True, progressive=True)
+        except Exception:
+            return p.relative_to(PUBLIC).as_posix(), 0, 0
+    return target.relative_to(PUBLIC).as_posix(), 1200, 630
+
+
 def image_variants(src: str) -> list[tuple[str, int]]:
     p = PUBLIC / src
-    stem = p.with_suffix("")
+    stem = p.with_suffix("") if p.suffix else p
+    _ensure_mid_variant(stem)
     variants: list[tuple[str, int]] = []
-    for suffix, width in (("-640.webp", 640), ("-1280.webp", 1280), (".webp", 2000)):
+    for suffix, width in (("-640.webp", 640), ("-960.webp", 960), ("-1280.webp", 1280), (".webp", 2000)):
         candidate = stem.with_name(stem.name + suffix)
         if candidate.exists():
             actual_width = _actual_image_width(str(candidate), width)
@@ -142,7 +181,7 @@ def nav(site: dict[str, Any], current: str) -> str:
 <header class="site-header" data-header>
   <div class="nav-shell">
     <a class="brand" href="index.html" aria-label="{esc(site['brand'])}, {esc(home_suffix)}">
-      <img src="logoMrProd.png" width="44" height="44" alt="" aria-hidden="true">
+      <img src="logo-mrprod-88.png" width="44" height="44" alt="" aria-hidden="true">
       <span><strong>{esc(site['brand'])}</strong><small>{esc(ui.get('brandSubtitle','Maison de production visuelle'))}</small></span>
     </a>
     <nav class="desktop-nav" aria-label="{esc(ui.get('mainNavAria','Navigation principale'))}"><ul>{''.join(desk)}</ul></nav>
@@ -259,7 +298,9 @@ def head(
     media_ui = ui.get("media", {})
     url = canonical(site, path)
     chosen_image = og_image or ui.get("defaultOgImage", "images/voiture-12.jpg")
-    image_url = canonical(site, chosen_image)
+    og_path, og_w, og_h = og_image_path(chosen_image)
+    image_url = canonical(site, og_path)
+    og_size = f'\n  <meta property="og:image:width" content="{og_w}">\n  <meta property="og:image:height" content="{og_h}">' if og_w else ""
     language = ui.get("language", "fr")
     return f"""<!doctype html>
 <html lang="{esc(language)}">
@@ -282,7 +323,7 @@ def head(
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(url)}">
-  <meta property="og:image" content="{esc(image_url)}">
+  <meta property="og:image" content="{esc(image_url)}">{og_size}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
@@ -680,7 +721,7 @@ def niche_page(site: dict[str, Any], niche: dict[str, Any], gallery: list[dict[s
   </section>
   <section class="portfolio-mixed mixed-portfolio section-shell">
     <div class="section-heading"><div><p class="eyebrow">{esc(niche.get('portfolioEyebrow','Portfolio'))}</p><h2>{esc(niche.get('portfolioTitle','Photographies et films réunis.'))}</h2></div><p>{esc(niche.get('portfolioText',''))}</p></div>
-    <div class="mixed-media-grid">{''.join(cards)}</div>
+    <div class="mixed-media-grid" data-collapse="12" data-more-label="{esc(niche_ui.get('moreLabel','Voir plus de réalisations'))}">{''.join(cards)}</div>
   </section>
   {testimonials_section(site, slug)}
   {pricing_block}
@@ -775,8 +816,13 @@ def static_pages(site: dict[str, Any]) -> dict[str, str]:
     page404=head(site,title=seo.get('notFoundTitle',''),description=seo.get('notFoundDescription',''),path='404.html',current='',robots='noindex,follow')+notfound_body+page_end(site)
     target=redirect_cfg.get('target','creation-site.html')
     language=site.get('ui',{}).get('language','fr')
-    redirect=f"""<!doctype html><html lang="{esc(language)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{esc(canonical(site,target))}"><meta http-equiv="refresh" content="0;url={esc(target)}"><title>{esc(redirect_cfg.get('title','Redirection'))}</title></head><body><p>{esc(redirect_cfg.get('text',''))} <a href="{esc(target)}">{esc(redirect_cfg.get('linkLabel',''))}</a>.</p></body></html>"""
+    def redirect_to(target: str) -> str:
+        return f"""<!doctype html><html lang="{esc(language)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{esc(canonical(site,target))}"><meta http-equiv="refresh" content="0;url={esc(target or './')}"><title>{esc(redirect_cfg.get('title','Redirection'))}</title></head><body><p>{esc(redirect_cfg.get('text',''))} <a href="{esc(target or './')}">{esc(redirect_cfg.get('linkLabel',''))}</a>.</p></body></html>"""
+    redirect=redirect_to(target)
+    # Anciennes adresses (ancien site) : GitHub Pages ignore .htaccess, on redirige par une page HTML.
+    legacy={name: redirect_to('') for name in ('galerie.html','galerie-video.html')}
     return {
+        **legacy,
         'confidentialite.html': simple_page(site,title=seo.get('privacyTitle',''),description=seo.get('privacyDescription',''),path='confidentialite.html',page=privacy),
         'mentions-legales.html': simple_page(site,title=seo.get('legalTitle',''),description=seo.get('legalDescription',''),path='mentions-legales.html',page=legal),
         'thanks.html': thanks_page,

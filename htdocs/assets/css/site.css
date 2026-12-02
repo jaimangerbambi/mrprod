@@ -967,3 +967,17 @@ body[data-theme="real-estate"] .other-universe em { color: rgba(255,255,255,.92)
 @media (max-width: 980px) {
   .testimonial-grid { grid-template-columns: 1fr; }
 }
+
+/* Bouton « Voir plus » sous les galeries longues */
+.collapse-more { display: flex; justify-content: center; margin-top: 2rem; }
+.collapse-more .button { min-width: min(100%, 320px); }
+[data-collapse] > [hidden] { display: none !important; }
+
+/* Mobile : menu plein écran opaque + zones tactiles d'au moins 44 px */
+@media (max-width: 980px) {
+  .mobile-panel { background: #080808; min-height: calc(100svh - 70px); }
+  body[data-theme="real-estate"] .mobile-panel { background: #eee9df; }
+}
+@media (max-width: 760px) {
+  .service-card a, .project-copy .text-link, .site-footer .footer-grid a, .footer-bottom a { min-height: 44px; display: inline-flex; align-items: center; }
+}

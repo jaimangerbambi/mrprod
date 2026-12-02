@@ -198,3 +198,26 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => { location.href = url.href; }, 180);
   }));
 });
+
+// Galeries longues : on montre les 12 premières réalisations, puis un bouton
+// « Voir plus ». Sans JavaScript, tout reste affiché.
+document.querySelectorAll("[data-collapse]").forEach(grid => {
+  const limit = parseInt(grid.dataset.collapse, 10) || 12;
+  const items = Array.from(grid.children);
+  if (items.length <= limit + 2) return;
+  const hidden = items.slice(limit);
+  hidden.forEach(item => { item.hidden = true; });
+  const wrap = document.createElement("div");
+  wrap.className = "collapse-more";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "button button-ghost";
+  button.textContent = `${grid.dataset.moreLabel || "Voir plus"} (${hidden.length})`;
+  button.addEventListener("click", () => {
+    hidden.forEach(item => { item.hidden = false; item.classList.add("is-revealed"); });
+    wrap.remove();
+    hidden[0].querySelector("a, button")?.focus({ preventScroll: true });
+  });
+  wrap.append(button);
+  grid.after(wrap);
+});
