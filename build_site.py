@@ -196,6 +196,35 @@ def footer(site: dict[str, Any]) -> str:
 <script src="assets/js/site.js?v={asset_version('assets/js/site.js')}" defer></script>"""
 
 
+def testimonials_section(site: dict[str, Any], page_slug: str | None = None) -> str:
+    """Section d'avis clients. Accueil : tous les avis ; page univers : seulement ceux liés à la page."""
+    cfg = site.get("testimonials", {})
+    items = sorted(
+        (x for x in cfg.get("items", []) if x.get("published", True) and str(x.get("quote", "")).strip()),
+        key=lambda x: x.get("position", 9999),
+    )
+    if page_slug:
+        items = [x for x in items if page_slug in x.get("pages", [])]
+    if not items:
+        return ""
+    stars = '<span class="testimonial-stars" aria-hidden="true">★★★★★</span>'
+    cards = ""
+    for x in items:
+        context = f'<span>{esc(x["context"])}</span>' if x.get("context") else ""
+        cards += (f'<figure class="testimonial-card">{stars}<blockquote><p>{esc(x["quote"])}</p></blockquote>'
+                  f'<figcaption><strong>{esc(x.get("author", ""))}</strong>{context}</figcaption></figure>')
+    google_url = str(cfg.get("googleUrl", "")).strip()
+    link = (f'<a class="text-link" href="{esc(google_url)}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(cfg.get("googleLinkLabel", "Voir les avis sur Google"))} <span aria-hidden="true">↗</span></a>') if google_url else ""
+    rating = (f'<p class="testimonial-rating"><span aria-hidden="true">★</span> <strong>{esc(cfg["ratingLabel"])}</strong>'
+              f'{f" · {link}" if link else ""}</p>') if cfg.get("ratingLabel") else link
+    return f"""
+      <section class="testimonials section-shell{' testimonials-single' if len(items) == 1 else ''}" aria-labelledby="testimonials-title-{esc(page_slug or 'home')}">
+        <div class="section-heading"><div><p class="eyebrow">{esc(cfg.get('eyebrow', 'Avis clients'))}</p><h2 id="testimonials-title-{esc(page_slug or 'home')}">{esc(cfg.get('title', 'Ils m’ont fait confiance.'))}</h2></div>{rating}</div>
+        <div class="testimonial-grid">{cards}</div>
+      </section>"""
+
+
 def quick_contact(site: dict[str, Any]) -> str:
     """Barre fixe en bas d'écran sur mobile : Appeler / WhatsApp."""
     cfg = site.get("quickContact", {})
@@ -464,6 +493,7 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
         'about': render_about,
         'projects': render_projects,
         'process': render_process,
+        'testimonials': lambda _: testimonials_section(site),
         'finalCta': render_final_cta,
         'custom': render_custom,
     }
@@ -652,6 +682,7 @@ def niche_page(site: dict[str, Any], niche: dict[str, Any], gallery: list[dict[s
     <div class="section-heading"><div><p class="eyebrow">{esc(niche.get('portfolioEyebrow','Portfolio'))}</p><h2>{esc(niche.get('portfolioTitle','Photographies et films réunis.'))}</h2></div><p>{esc(niche.get('portfolioText',''))}</p></div>
     <div class="mixed-media-grid">{''.join(cards)}</div>
   </section>
+  {testimonials_section(site, slug)}
   {pricing_block}
   {faq_block}
   <section class="final-cta section-shell"><p class="eyebrow">{esc(niche.get('ctaEyebrow', niche_ui.get('ctaEyebrow','Projet privé')))}</p><h2>{esc(niche['cta'])}</h2><p>{esc(niche.get('ctaText', niche_ui.get('ctaText','')))}</p><a class="button button-primary" href="contact.html?service={esc(niche.get('navLabel', niche['eyebrow']))}">{esc(niche.get('ctaLabel', niche_ui.get('ctaLabel','Demander une proposition')))}</a></section>

@@ -219,20 +219,61 @@
       "position": 5
     },
     {
+      "id": "testimonials",
+      "type": "testimonials",
+      "title": "Avis clients",
+      "published": true,
+      "position": 6
+    },
+    {
       "id": "process",
       "type": "process",
       "title": "Méthode",
       "published": true,
-      "position": 6
+      "position": 7
     },
     {
       "id": "final-cta",
       "type": "finalCta",
       "title": "Appel à l’action final",
       "published": true,
-      "position": 7
+      "position": 8
     }
   ],
+  "testimonials": {
+    "eyebrow": "Avis clients",
+    "title": "Ils m’ont confié leur image.",
+    "ratingLabel": "5/5 sur Google",
+    "ratingNote": "Note moyenne des avis Google",
+    "googleUrl": "",
+    "googleLinkLabel": "Voir les avis sur Google",
+    "items": [
+      {
+        "quote": "Je fais régulièrement appel à Mathéo pour la réalisation des photos et vidéos de mes biens immobiliers et je suis toujours ravie de son travail. Très professionnel, réactif et à l’écoute, il sait parfaitement mettre en valeur chaque maison grâce à son regard, sa créativité et la qualité de ses prises de vue.",
+        "author": "Véronique H.",
+        "context": "Immobilier",
+        "pages": ["immobilier-prestige"],
+        "published": true,
+        "position": 1
+      },
+      {
+        "quote": "A réalisé ma vision pour les photos de ma moto. Grand merci à lui et je reprendrais un shooting dans un avenir proche.",
+        "author": "Winston P.",
+        "context": "Shooting moto",
+        "pages": ["sport-mecanique"],
+        "published": true,
+        "position": 2
+      },
+      {
+        "quote": "Très professionnel et sympathique, je recommande les yeux fermés.",
+        "author": "Anaïs S.",
+        "context": "Avis Google",
+        "pages": [],
+        "published": true,
+        "position": 3
+      }
+    ]
+  },
   "showreel": {
     "eyebrow": "Signature en mouvement",
     "title": "Showreel",
