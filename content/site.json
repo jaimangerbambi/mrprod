@@ -24,6 +24,7 @@
     "backgroundAlt": "Toyota GT86 en drift sur circuit, fumée des pneus",
     "showreelLabel": "Showreel",
     "videoSrc": "",
+    "youtubeBackgroundId": "Bc_SDkzAc1o",
     "eyebrow": "Maison de production visuelle · Côte d’Azur",
     "title": "Des films et photos au rendu cinéma, pour les projets qui ne se contentent pas de l’ordinaire.",
     "text": "Spécialisé en sport mécanique, immobilier de prestige et événementiel haut de gamme, je transforme vos courses, vos biens d’exception et vos événements en contenus qui continuent de travailler pour vous après le tournage.",
@@ -738,7 +739,7 @@
         },
         {
           "title": "Vidéos YouTube",
-          "text": "Les miniatures des vidéos sont chargées depuis les serveurs de YouTube (Google). Le lecteur vidéo n’est chargé qu’après votre clic, en mode « confidentialité renforcée » (youtube-nocookie.com) ; YouTube traite alors des données selon sa propre politique de confidentialité."
+          "text": "Les miniatures des vidéos sont chargées depuis les serveurs de YouTube (Google). Sur la page d’accueil, le showreel est diffusé en fond, sans le son, depuis YouTube en mode « confidentialité renforcée » (youtube-nocookie.com) ; les autres vidéos ne sont chargées qu’après votre clic, dans ce même mode. YouTube (Google Ireland Limited) reçoit alors des données techniques comme votre adresse IP et peut utiliser le stockage de votre navigateur, selon sa propre politique de confidentialité (policies.google.com/privacy). Le navigateur n’affiche pas la vidéo de fond si vous avez demandé de réduire les animations ou d’économiser les données."
         },
         {
           "title": "Liens vers d’autres services",

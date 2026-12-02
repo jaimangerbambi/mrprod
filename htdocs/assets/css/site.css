@@ -1573,3 +1573,14 @@ body::before { filter: none; will-change: transform; }
 }
 .nb-copy .nb-title { color: var(--text); }
 .tp-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Accueil : showreel YouTube en fond du hero (photo affichée jusqu'au démarrage) */
+.cine-yt { overflow: hidden; background: #000; }
+.cine-yt > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.cine-yt iframe { position: absolute; top: 50%; left: 50%; border: 0; pointer-events: none;
+  /* le showreel est en 2,4:1 (bandes noires dans le lecteur 16:9) : on agrandit
+     le lecteur pour que l'image, et non les bandes, couvre tout l'écran */
+  width: max(100%, calc(100svh * var(--yt-ar, 2.4))); height: auto; aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%) scale(1.04); opacity: 0; transition: opacity 1.4s ease; }
+.cine-yt.is-playing iframe { opacity: 1; }

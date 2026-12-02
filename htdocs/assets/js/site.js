@@ -507,3 +507,52 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
   };
   setTimeout(fly, Math.max(0, 1650 - performance.now()));
 })();
+
+
+/* Accueil : showreel YouTube en fond, sans le son. Chargé après la page,
+   affiché seulement quand il joue vraiment, mis en pause hors de l'écran. */
+(() => {
+  const box = document.querySelector("[data-yt-bg]");
+  if (!box) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return;
+  const id = encodeURIComponent(box.dataset.ytBg);
+  const startAt = Number(box.dataset.ytStart) || 0;
+  const ORIGIN = "https://www.youtube-nocookie.com";
+  let frame = null, visible = true;
+  const send = (func) => frame?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), ORIGIN);
+  const start = () => {
+    frame = document.createElement("iframe");
+    frame.src = `${ORIGIN}/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}${startAt ? `&start=${startAt}` : ""}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    frame.title = box.dataset.ytTitle || "Showreel";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.tabIndex = -1;
+    frame.setAttribute("aria-hidden", "true");
+    frame.addEventListener("load", () => {
+      frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), ORIGIN);
+    });
+    box.appendChild(frame);
+  };
+  window.addEventListener("message", (e) => {
+    if (e.origin !== ORIGIN || !frame || e.source !== frame.contentWindow) return;
+    let data;
+    try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+    const time = data?.info?.currentTime;
+    if (startAt && typeof time === "number" && time < startAt - 1) {
+      frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "seekTo", args: [startAt, true] }), ORIGIN);
+    }
+    const state = data?.info?.playerState;
+    if (state === 1 && !box.classList.contains("is-playing")) {
+      setTimeout(() => box.classList.add("is-playing"), 900);
+      if (!visible) send("pauseVideo");
+    }
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      send(visible ? "playVideo" : "pauseVideo");
+    }).observe(box.closest(".cine-hero") || box);
+  }
+  const go = () => setTimeout(start, 400);
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+})();

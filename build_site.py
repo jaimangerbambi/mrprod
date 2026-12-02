@@ -654,6 +654,13 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
         bg_alt = hero.get('backgroundAlt') or default_alt
         media = image_tag(bg_src, bg_alt, width=w, height=hh, loading='eager', sizes='100vw', class_name='cine-bg', fetchpriority='high') if bg_src else ''
         video = hero.get('videoSrc', '')
+        yt_bg = hero.get('youtubeBackgroundId', '')
+        if yt_bg and not video:
+            # Le showreel YouTube tourne en fond (sans le son) ; la photo reste
+            # affichée tant que la vidéo n'a pas démarré (le JS charge l'iframe
+            # après le chargement de la page pour ne pas ralentir l'affichage).
+            poster = image_tag(bg_src, bg_alt, width=w, height=hh, loading='eager', sizes='100vw', fetchpriority='high') if bg_src else ''
+            media = f'<div class="cine-bg cine-yt" data-yt-bg="{esc(yt_bg)}" data-yt-start="{esc(hero.get('youtubeBackgroundStart', 0))}" data-yt-ar="{esc(hero.get('youtubeBackgroundRatio', 2.4))}" style="--yt-ar: {esc(hero.get('youtubeBackgroundRatio', 2.4))}" data-yt-title="{esc(hero.get("youtubeBackgroundTitle", "Showreel MR Prod (vidéo d’ambiance)"))}">{poster}</div>'
         if video:
             media = (f'<video class="cine-bg" autoplay muted loop playsinline preload="metadata" poster="{esc(bg_src)}" aria-hidden="true">'
                      f'<source src="{esc(video)}" type="video/mp4"></video>')
