@@ -221,3 +221,289 @@ document.querySelectorAll("[data-collapse]").forEach(grid => {
   wrap.append(button);
   grid.after(wrap);
 });
+
+// Bouton « Showreel » de l'en-tête : ouvre la vidéo YouTube (sans cookie)
+// dans une fenêtre, uniquement au clic.
+document.querySelectorAll("[data-showreel]").forEach(button => {
+  button.addEventListener("click", () => {
+    const id = button.dataset.showreel;
+    if (!id) return;
+    const dialog = document.createElement("dialog");
+    dialog.className = "showreel-dialog";
+    dialog.setAttribute("aria-label", button.dataset.title || "Showreel");
+    const frame = document.createElement("div");
+    frame.className = "showreel-frame";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;
+    iframe.title = button.dataset.title || "Showreel";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "showreel-close";
+    close.setAttribute("aria-label", "Fermer");
+    close.textContent = "×";
+    frame.append(iframe);
+    dialog.append(close, frame);
+    document.body.append(dialog);
+    const shut = () => { dialog.close(); };
+    close.addEventListener("click", shut);
+    dialog.addEventListener("click", event => { if (event.target === dialog) shut(); });
+    dialog.addEventListener("close", () => { dialog.remove(); button.focus(); });
+    dialog.showModal();
+  });
+});
+
+// Effets au défilement : bandes de texte, photos flottantes, logo, apparitions,
+// phrase manifeste, et défilement « une molette = une étape » sur ordinateur.
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const html = document.documentElement;
+
+  // 1. Apparitions (les classes ne sont posées que si le JS tourne).
+  const groups = [
+    [".eyebrow", "rv"],
+    [".sub-title .line, .col-title .line, .cine-contact .display .line, .testimonials h2, .page-hero h1, .contact-intro h1, .niche-editorial h2, .section-heading h2", "rv-line"],
+    [".cine-heading p, .cine-contact .cine-lead, .cine-contact .cine-actions, .cine-direct, .mf-by, .testimonial-card, .page-hero > p, .contact-intro > p, .direct-contact, .contact-form, .niche-editorial p", "rv"],
+    [".uni-card, .sel-item, .niche-star, .media-card", "rv-img"],
+    [".client-list li", "rv-side"],
+    [".nb-fig", "rv-img"],
+    [".nb-label, .nb-title, .nb-text, .nb-audience, .nb-sub, .nb-list, .nb .cine-actions, .nb-pricing", "rv"],
+    [".tp-card, .tp-head, .tp-intro, .tp-inc-list li, .fq-item, .fq-head p", "rv"]
+  ];
+  if (!reduce && "IntersectionObserver" in window) {
+    const targets = [];
+    groups.forEach(([sel, cls]) => document.querySelectorAll(sel).forEach(el => {
+      if (el.classList.contains("reveal") || el.closest(".cine-hero") || el.classList.contains("rv") || el.classList.contains("rv-line")) return;
+      el.classList.add(cls);
+      const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains(cls)) : [];
+      const idx = Math.max(sibs.indexOf(el), 0);
+      const order = cls === "rv-side" ? [0, 1, 1, 0][idx] ?? idx : Math.min(idx, 6);
+      el.style.setProperty("--d", `${order * (cls === "rv-side" ? 0.18 : 0.09)}s`);
+      targets.push(el);
+    }));
+    // Un élément entièrement masqué (clip-path) n'est jamais « visible » pour
+    // l'observateur : on surveille alors son parent à la place.
+    const watched = new Map();
+    targets.forEach(t => {
+      const masked = t.classList.contains("rv-line") || t.classList.contains("uni-card") || t.classList.contains("rv-side") || t.classList.contains("nb-fig");
+      const node = masked && t.parentElement ? t.parentElement : t;
+      if (!watched.has(node)) watched.set(node, []);
+      watched.get(node).push(t);
+    });
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      (watched.get(e.target) || []).forEach(t => t.classList.add("in"));
+      io.unobserve(e.target);
+    }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    watched.forEach((_, node) => io.observe(node));
+  }
+
+  // Page tarifs : onglet actif selon l'univers affiché.
+  const tabs = [...document.querySelectorAll(".tp-tabs a[data-tab]")];
+  if (tabs.length) {
+    const bar = document.querySelector(".tp-tabs"), hdr = document.querySelector(".site-header");
+    const place = () => { if (bar && hdr) bar.style.top = `${Math.round(hdr.getBoundingClientRect().height)}px`; };
+    place(); window.addEventListener("resize", place);
+  }
+  if (tabs.length && "IntersectionObserver" in window) {
+    const setActive = id => tabs.forEach(a => a.classList.toggle("is-active", a.dataset.tab === id));
+    const tio = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
+    tabs.forEach(a => { const s = document.getElementById(a.dataset.tab); if (s) tio.observe(s); });
+  }
+
+  // 2. Signature de l'accueil + phrase manifeste (mots allumés un par un).
+  const signs = document.querySelectorAll(".mq-sign");
+  const words = [...document.querySelectorAll(".mf-w")];
+  const manifesto = document.querySelector(".mf-text");
+  if (reduce || !("IntersectionObserver" in window)) {
+    signs.forEach(s => s.classList.add("is-drawn"));
+    words.forEach(w => w.classList.add("is-on"));
+  } else {
+    const io2 = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      if (e.target === manifesto) words.forEach((w, i) => setTimeout(() => w.classList.add("is-on"), 250 + i * 85));
+      else e.target.classList.add("is-drawn");
+      io2.unobserve(e.target);
+    }), { threshold: 0.45 });
+    signs.forEach(s => io2.observe(s));
+    if (manifesto) io2.observe(manifesto);
+  }
+  if (reduce) return;
+
+  // 3. Mouvements liés au défilement.
+  const rows = [...document.querySelectorAll("[data-mq]")];
+  const collage = document.querySelector(".col");
+  const tiles = [...document.querySelectorAll(".col-item")];
+  const split = document.querySelector(".cine-split");
+  const heroBg = document.querySelector(".cine-hero:not(.cine-split) .cine-bg");
+  const heroInner = document.querySelector(".cine-hero-inner");
+  const brandSign = document.querySelector(".brand-sign");
+  const desktop = window.matchMedia("(min-width: 761px)");
+  let queued = false, lastY = window.scrollY, settle = 0;
+
+  // Positions mesurées une seule fois (puis à chaque changement de taille) :
+  // pendant le défilement on ne lit plus la mise en page, on ne fait que des
+  // écritures -> pas de recalcul forcé, animations plus fluides.
+  let geo = null;
+  const measure = () => {
+    const sy = window.scrollY, vw = window.innerWidth, cols = desktop.matches ? 3 : 2;
+    const top = el => el.getBoundingClientRect().top + sy;
+    geo = {
+      max: Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
+      rows: rows.map(row => ({ row, top: top(row), h: row.offsetHeight })),
+      split: split ? { top: top(split), h: split.offsetHeight } : null,
+      collage: collage ? { top: top(collage), h: collage.offsetHeight } : null,
+      tiles: tiles.map(t => {
+        const b = t.getBoundingClientRect();   // le zoom se fait autour du centre : le centre reste juste
+        return { t, c: (b.top + b.bottom) / 2 + sy, col: Math.min(cols - 1, Math.floor(((b.left + b.right) / 2) / vw * cols)) };
+      })
+    };
+  };
+  const update = () => {
+    queued = false;
+    if (!geo) measure();
+    const vh = window.innerHeight, y = window.scrollY;
+    // Logo : le trait sous la signature suit la progression dans la page,
+    // et la signature s'incline légèrement selon la vitesse de défilement.
+    if (brandSign) {
+      brandSign.style.setProperty("--sign-left", (1 - Math.min(1, y / geo.max)).toFixed(3));
+      const tilt = Math.max(-6, Math.min(6, (y - lastY) * 0.12));
+      brandSign.style.transform = `rotate(${-tilt}deg)`;
+      clearTimeout(settle);
+      settle = setTimeout(() => { brandSign.style.transform = ""; }, 160);
+    }
+    lastY = y;
+    if (heroBg && y < vh * 1.2) {
+      heroBg.style.translate = `0 ${(y * 0.28).toFixed(1)}px`;
+      if (heroInner) heroInner.style.opacity = Math.max(0, 1 - y / (vh * 0.7)).toFixed(3);
+    }
+    geo.rows.forEach(({ row, top, h }) => {
+      const rt = top - y;
+      if (rt + h < -100 || rt > vh + 100) return;
+      const dir = Number(row.dataset.mq);
+      row.firstElementChild.style.transform = `translate3d(calc(${dir > 0 ? -50 : 0}% + ${((vh - rt) * 0.3 * dir).toFixed(1)}px),0,0)`;
+    });
+    // Accueil : ouverture du grand titre (0 = titre centré, 1 = photo ouverte).
+    if (geo.split) {
+      const p = Math.min(1, Math.max(0, (y - geo.split.top) / Math.max(1, geo.split.h - vh)));
+      split.style.setProperty("--p", p.toFixed(4));
+      split.classList.toggle("is-open", p > 0.7);
+    }
+    if (geo.collage && geo.tiles.length) zoomTiles(vh, y);
+  };
+  // Projets : chaque photo part petite, grossit en passant à « son » point de
+  // l'écran (décalé selon la colonne, pour que les zooms se suivent au lieu
+  // d'arriver tous ensemble), puis rapetisse. Le mouvement est amorti.
+  const zoomState = new Map();
+  let zoomRunning = false;
+  const zoomTiles = (vh, y) => {
+    const rt = geo.collage.top - y;
+    if (rt > vh * 1.2 || rt + geo.collage.h < -vh * 0.2) return;
+    geo.tiles.forEach(({ t, c, col }) => {
+      const focal = vh * (desktop.matches ? [0.36, 0.52, 0.68][col] : [0.42, 0.6][col] || 0.5);
+      const k = Math.max(0, 1 - Math.abs(c - y - focal) / (vh * 0.42));
+      const e = k * k * (3 - 2 * k);
+      const st = zoomState.get(t) || { cur: 0.6, shown: -1 };
+      st.target = 0.6 + 0.4 * e;
+      zoomState.set(t, st);
+    });
+    if (!zoomRunning) { zoomRunning = true; requestAnimationFrame(zoomStep); }
+  };
+  const zoomStep = () => {
+    let moving = false;
+    zoomState.forEach((st, t) => {
+      const d = st.target - st.cur;
+      if (Math.abs(d) > 0.0008) { st.cur += d * 0.085; moving = true; } else st.cur = st.target;
+      const v = st.cur.toFixed(3);
+      if (v !== st.shown) { st.shown = v; t.style.setProperty("--s", v); }   // n'écrit que ce qui change
+    });
+    if (moving) requestAnimationFrame(zoomStep); else zoomRunning = false;
+  };
+  const remeasure = () => { geo = null; queue(); };
+  window.addEventListener("load", remeasure);
+  if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.body);
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", remeasure);
+  window.addEventListener("load", queue);
+  update();
+
+  // 4. Une molette = une étape (ordinateur avec souris / pavé tactile uniquement).
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let stops = [], animating = false, lastWheel = 0, animEnd = 0, lastAbs = 0;
+  const computeStops = () => {
+    const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    const list = [0, max];
+    document.querySelectorAll("main > section, main > header, main > article, .site-footer").forEach(el => {
+      const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
+      list.push(Math.min(top, max));
+      const h = el.offsetHeight;
+      if (el.hasAttribute("data-pin")) { list.push(Math.min(top + h - vh, max)); return; }
+      const steps = el.querySelectorAll("[data-step]");
+      if (steps.length) {
+        // Une molette = un univers entier (titre de section puis chaque bloc).
+        steps.forEach(st => list.push(Math.min(Math.round(st.getBoundingClientRect().top + window.scrollY - 80), max)));
+        return;
+      }
+      if (h > vh * 1.15) for (let s = top + vh * 0.7; s < top + h - vh * 0.5; s += vh * 0.7) list.push(Math.min(Math.round(s), max));
+    });
+    stops = [...new Set(list)].filter(v => v >= 0).sort((a, b) => a - b).filter((v, i, a) => i === 0 || v - a[i - 1] > 90);
+  };
+  const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const goTo = target => {
+    animating = true;
+    html.style.scrollBehavior = "auto";
+    const start = window.scrollY, dist = target - start;
+    const dur = Math.min(1150, 700 + Math.abs(dist) * 0.25), t0 = performance.now();
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * easeInOut(t));
+      if (t < 1) requestAnimationFrame(frame);
+      else { animating = false; animEnd = performance.now(); html.style.scrollBehavior = ""; }
+    };
+    requestAnimationFrame(frame);
+  };
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (document.querySelector("dialog[open]") || document.body.classList.contains("menu-open")) return;
+    if (html.classList.contains("intro-on") && !html.classList.contains("intro-done")) { event.preventDefault(); return; }
+    if (event.target.closest && event.target.closest("textarea, select, [data-free-scroll]")) return;
+    event.preventDefault();
+    // Un nouveau pas seulement pour un nouveau geste : après une pause, ou si
+    // l'intensité remonte nettement (pas l'inertie qui décroît du pavé tactile).
+    const now = performance.now(), gap = now - lastWheel, abs = Math.abs(event.deltaY);
+    const fresh = gap > 220 || (now - animEnd > 350 && abs > lastAbs * 1.5 + 4);
+    lastWheel = now; lastAbs = abs;
+    if (animating || !fresh) return;
+    const y = window.scrollY, down = event.deltaY > 0;
+    const target = down ? stops.find(s => s > y + 6) : [...stops].reverse().find(s => s < y - 6);
+    if (target !== undefined) goTo(target);
+  }, { passive: false });
+  computeStops();
+  window.addEventListener("resize", computeStops);
+  window.addEventListener("load", computeStops);
+  setTimeout(computeStops, 1500);
+})();
+
+// Intro : après le tracé, la grande signature rejoint le logo en haut à gauche.
+(() => {
+  const html = document.documentElement;
+  const intro = document.querySelector(".intro");
+  if (!intro || !html.classList.contains("intro-on")) return;
+  const big = intro.querySelector(".intro-sign");
+  const small = document.querySelector(".brand-sign");
+  const fly = () => {
+    if (!big || !small) { html.classList.add("intro-done"); return; }
+    const a = big.getBoundingClientRect(), b = small.getBoundingClientRect();
+    const k = b.width / a.width;
+    intro.classList.add("is-leaving");
+    big.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${k})`;
+    big.querySelectorAll("path").forEach(p => {
+      p.style.strokeWidth = p.classList.contains("sign-under") ? "8" : "10";
+    });
+    setTimeout(() => html.classList.add("intro-done"), 1050);
+  };
+  setTimeout(fly, Math.max(0, 1650 - performance.now()));
+})();

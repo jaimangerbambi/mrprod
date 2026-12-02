@@ -1,11 +1,12 @@
 {
   "meta": {
-    "noteShort": "Trois univers, trois niveaux d’exigence. Chaque tarif inclut la réflexion sur les retombées attendues — réseaux, presse et diffusion sponsor — et se construit sur devis selon vos objectifs."
+    "noteShort": "Trois univers, trois niveaux d’exigence. Chaque tarif inclut la réflexion sur les retombées attendues — réseaux, presse et diffusion sponsor — et se construit sur devis selon vos objectifs.",
+    "vatNote": "Prix TTC — TVA non applicable, article 293 B du CGI."
   },
   "travel": {
-    "included": "Déplacements inclus dans un rayon de 30 km autour de Mandelieu-la-Napoule.",
-    "extra": "Au-delà, frais calculés au devis.",
-    "delivery": "Livraison web, réseaux et presse selon le pack ; formats supplémentaires disponibles sur devis."
+    "included": "Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule.",
+    "extra": "Au-delà, 0,70 € par kilomètre.",
+    "delivery": "Livraison sous 7 à 21 jours selon le projet, par lien de téléchargement sécurisé, en formats web, réseaux et presse selon le pack. Acompte de 30 % à la validation du devis."
   },
   "sections": [
     {
@@ -14,8 +15,23 @@
       "subtitle": "Pour pilotes, teams, circuits et partenaires.",
       "items": [
         {
+          "name": "Découverte",
+          "price": "À partir de 390 €",
+          "details": [
+            "Présence de 2 heures sur place (course, essais ou séance dédiée)",
+            "15 photographies retouchées, livrées en haute définition",
+            "Un reel vertical de 15 à 20 secondes pour les réseaux sociaux",
+            "Fichiers livrés en formats web et réseaux, prêts à publier"
+          ],
+          "tags": [
+            "Pilote",
+            "Petit budget",
+            "Réseaux"
+          ]
+        },
+        {
           "name": "Essentiel",
-          "price": "À partir de 1 050 €",
+          "price": "À partir de 890 €",
           "details": [
             "Couverture d’une demi-journée sur place (course, essais ou séance dédiée)",
             "Film vertical ou horizontal de 45 à 60 secondes, monté et étalonné",
@@ -32,7 +48,7 @@
         },
         {
           "name": "Signature",
-          "price": "À partir de 2 400 €",
+          "price": "À partir de 2 390 €",
           "details": [
             "Couverture d’une journée complète sur place",
             "Aftermovie cinéma de 2 à 3 minutes, montage et étalonnage soignés",
@@ -46,7 +62,8 @@
             "Team",
             "Sponsors",
             "Aftermovie"
-          ]
+          ],
+          "featured": true
         },
         {
           "name": "Prestige",
@@ -74,8 +91,23 @@
       "subtitle": "Pour villas, propriétés d’exception, agences et promoteurs.",
       "items": [
         {
+          "name": "Découverte",
+          "price": "À partir de 490 €",
+          "details": [
+            "15 à 20 photographies retouchées, livrées en haute définition",
+            "Intérieurs et extérieurs, en lumière naturelle",
+            "Quelques photos aériennes par drone lorsque les conditions et autorisations le permettent",
+            "Fichiers livrés en formats web et portails immobiliers"
+          ],
+          "tags": [
+            "Annonce",
+            "Agence",
+            "Photo seule"
+          ]
+        },
+        {
           "name": "Essentiel",
-          "price": "À partir de 850 €",
+          "price": "À partir de 990 €",
           "details": [
             "25 à 30 photographies retouchées, livrées en haute définition",
             "Film de 45 à 60 secondes, monté et étalonné",
@@ -92,7 +124,7 @@
         },
         {
           "name": "Signature",
-          "price": "À partir de 1 500 €",
+          "price": "À partir de 1 890 €",
           "details": [
             "35 à 45 photographies retouchées, livrées en haute définition",
             "Film immersif de 1 min 30 à 2 min 30, monté et étalonné",
@@ -105,11 +137,12 @@
             "Prestige",
             "Film immersif",
             "Multi-format"
-          ]
+          ],
+          "featured": true
         },
         {
           "name": "Prestige",
-          "price": "À partir de 2 800 €",
+          "price": "À partir de 3 490 €",
           "details": [
             "Préproduction et direction artistique dédiées au bien",
             "Film cinéma de 3 à 5 minutes, monté, étalonné et sonorisé",
@@ -133,8 +166,23 @@
       "subtitle": "Pour soirées de marque, lancements, réceptions et conventions.",
       "items": [
         {
+          "name": "Découverte",
+          "price": "À partir de 490 €",
+          "details": [
+            "Présence de 2 heures sur l’événement",
+            "25 photographies retouchées, livrées en haute définition",
+            "Un reel vertical de 30 secondes pour les réseaux sociaux",
+            "Livraison optimisée pour le web"
+          ],
+          "tags": [
+            "Petit événement",
+            "Réception",
+            "Réseaux"
+          ]
+        },
+        {
           "name": "Essentiel",
-          "price": "À partir de 1 200 €",
+          "price": "À partir de 1 390 €",
           "details": [
             "Présence jusqu’à 4 heures sur l’événement",
             "Aftermovie de 60 à 90 secondes, monté et étalonné",
@@ -150,7 +198,7 @@
         },
         {
           "name": "Signature",
-          "price": "À partir de 2 700 €",
+          "price": "À partir de 3 190 €",
           "details": [
             "Présence jusqu’à 8 heures sur l’événement",
             "Un photographe et un vidéaste présents simultanément",
@@ -163,7 +211,8 @@
             "Soirée premium",
             "Partenaires",
             "Multi-format"
-          ]
+          ],
+          "featured": true
         },
         {
           "name": "Prestige",

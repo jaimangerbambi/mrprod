@@ -11,6 +11,8 @@
   <meta name="theme-color" content="#0a0a09">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/anybody-900-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://i.ytimg.com">
   <meta property="og:locale" content="fr_FR">
@@ -26,24 +28,26 @@
   <meta name="twitter:title" content="Page introuvable | MR Prod">
   <meta name="twitter:description" content="La page demandée est introuvable.">
   <meta name="twitter:image" content="https://mrprod-video.fr/images/og/voiture-12.jpg">
-  <link rel="stylesheet" href="assets/css/site.css?v=269ce76d">
+  <link rel="stylesheet" href="assets/css/site.css?v=8fe8b96b">
   
+  <script>try{if(document.documentElement&&""==="home"&&!sessionStorage.getItem("mr-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");sessionStorage.setItem("mr-intro","1");setTimeout(function(){document.documentElement.classList.add("intro-done")},4500)}}catch(e){}</script>
 </head>
-<body id="top" data-page="" data-theme="atelier" data-menu-open-label="Ouvrir le menu" data-menu-close-label="Fermer le menu" data-youtube-title="Vidéo YouTube">
+<body id="top" data-page="" data-theme="atelier" data-universe="atelier" data-menu-open-label="Ouvrir le menu" data-menu-close-label="Fermer le menu" data-youtube-title="Vidéo YouTube">
+
 
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header" data-header>
   <div class="nav-shell">
     <a class="brand" href="index.html" aria-label="MR Prod, accueil">
-      <img src="logo-mrprod-88.png" width="44" height="44" alt="" aria-hidden="true">
+      <svg class="brand-sign" viewBox="20 50 565 190" aria-hidden="true" focusable="false"><path class="sign-main" pathLength="1" d="M30 190 C60 120 80 60 95 70 C110 80 90 170 100 180 C115 130 140 60 160 70 C178 80 150 175 165 182 C185 120 215 70 240 72 C262 74 250 120 225 128 C210 133 205 120 222 118 C260 112 270 175 300 180 C340 186 380 120 430 110 C480 100 540 130 570 95"/><path class="sign-under" pathLength="1" d="M60 218 C200 200 380 232 560 192"/></svg>
       <span><strong>MR Prod</strong><small>Maison de production visuelle</small></span>
     </a>
-    <nav class="desktop-nav" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li><a href="immobilier-prestige.html">Immobilier</a></li><li><a href="sport-mecanique.html">Sport mécanique</a></li><li><a href="evenementiel-premium.html">Événementiel</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav class="desktop-nav" aria-label="Navigation principale"><ul><li><a href="index.html">Accueil</a></li><li><a href="index.html#sport">Sport mécanique</a></li><li><a href="index.html#immobilier">Immobilier</a></li><li><a href="index.html#evenementiel">Événementiel</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     <a class="nav-cta" href="contact.html">Demander une proposition</a>
     <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu"><span></span><span></span></button>
   </div>
   <div class="mobile-panel" id="mobile-nav" hidden>
-    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="immobilier-prestige.html">Immobilier</a><a href="sport-mecanique.html">Sport mécanique</a><a href="evenementiel-premium.html">Événementiel</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a></nav>
+    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="index.html#sport">Sport mécanique</a><a href="index.html#immobilier">Immobilier</a><a href="index.html#evenementiel">Événementiel</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a></nav>
   </div>
 </header><main id="contenu" class="page-main"><section class="message-page section-shell"><p class="eyebrow">Erreur 404</p><h1>Cette page n’existe pas.</h1><p>Le lien est peut-être ancien ou l’adresse comporte une erreur.</p><a class="button button-primary" href="index.html">Revenir à l’accueil</a></section></main>
 <footer class="site-footer">
@@ -60,7 +64,7 @@
     </div>
     <div>
       <h2>Informations</h2>
-      <a href="tarifs.html" class="">Tarifs indicatifs</a><a href="confidentialite.html" class="">Confidentialité</a><a href="mentions-legales.html" class="">Mentions légales</a><a href="creation-site.html" class="footer-secondary">Création de site web</a>
+      <a href="tarifs.html" class="">Tarifs indicatifs</a><a href="confidentialite.html" class="">Confidentialité</a><a href="mentions-legales.html" class="">Mentions légales</a><a href="cgv.html" class="">CGV</a><a href="creation-site.html" class="footer-secondary">Création de site web</a>
     </div>
   </div>
   <div class="footer-bottom"><span>© <span data-year></span> Matteo Roche. Tous droits réservés.</span><a href="#top">Retour en haut ↑</a></div>
@@ -71,6 +75,6 @@
   <p data-lightbox-caption></p>
 </dialog>
 <nav class="quick-contact" aria-label="Contact rapide"><a href="tel:+33783855848"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a><a class="quick-whatsapp" href="https://wa.me/33783855848?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20site%20MR%20Prod%20au%20sujet%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>WhatsApp</a></nav>
-<script src="assets/js/site.js?v=148eacd0" defer></script>
+<script src="assets/js/site.js?v=c942423a" defer></script>
 </body>
 </html>

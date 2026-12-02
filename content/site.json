@@ -16,6 +16,14 @@
   "formEndpoint": "https://formsubmit.co/4b24e9f8f6245bad6a6253cfdf137272",
   "websiteFormEndpoint": "https://formsubmit.co/989c20c1e333828cc489111bf36c0f38",
   "hero": {
+    "displayTitle": ["Films & photos", "au rendu cinéma."],
+    "seoH1Prefix": "MR Prod, vidéaste et photographe sur la Côte d’Azur :",
+    "eyebrowShort": "Vidéaste & photographe · Côte d’Azur",
+    "shortText": "Sport automobile, immobilier de prestige et événementiel haut de gamme. En France et à l’international.",
+    "backgroundImage": "images/mro04283.jpg",
+    "backgroundAlt": "Toyota GT86 en drift sur circuit, fumée des pneus",
+    "showreelLabel": "Showreel",
+    "videoSrc": "",
     "eyebrow": "Maison de production visuelle · Côte d’Azur",
     "title": "Des films et photos au rendu cinéma, pour les projets qui ne se contentent pas de l’ordinaire.",
     "text": "Spécialisé en sport mécanique, immobilier de prestige et événementiel haut de gamme, je transforme vos courses, vos biens d’exception et vos événements en contenus qui continuent de travailler pour vous après le tournage.",
@@ -161,83 +169,333 @@
     }
   ],
   "seo": {
-    "homeTitle": "Vidéaste sport auto, immobilier, événementiel | MR Prod",
-    "homeDescription": "Films et photos au rendu cinéma sur la Côte d’Azur : sport automobile, immobilier de prestige, événementiel haut de gamme.",
+    "homeTitle": "Vidéaste Côte d’Azur – sport auto, immobilier, événementiel | MR Prod",
+    "homeDescription": "Vidéaste et photographe près de Cannes : films et photos au rendu cinéma pour le sport automobile, l’immobilier de prestige et l’événementiel. Réponse sous 48 h.",
     "galleryTitle": "Photos sport auto, immobilier & événementiel | MR Prod",
     "galleryDescription": "Découvrez les photographies MR Prod : sport mécanique, immobilier de prestige et événementiel haut de gamme sur la Côte d’Azur.",
     "videoTitle": "Films & aftermovies Côte d’Azur | MR Prod",
     "videoDescription": "Découvrez les films cinéma et aftermovies MR Prod pour le sport mécanique, l’immobilier de prestige et l’événementiel haut de gamme.",
     "pricingTitle": "Tarifs vidéo & photo premium Côte d’Azur | MR Prod",
-    "pricingDescription": "Trois niveaux de prestation premium pour vos films et photographies : sport mécanique, immobilier de prestige et événementiel haut de gamme.",
+    "pricingDescription": "Tarifs photo et vidéo sur la Côte d’Azur : sport automobile dès 390 €, immobilier et événementiel dès 490 €. Prix TTC, TVA non applicable, devis détaillé.",
     "contactTitle": "Contact vidéaste premium Côte d’Azur | MR Prod",
     "contactDescription": "Présentez votre saison sportive, votre bien de prestige ou votre événement haut de gamme à MR Prod. Réponse sous 24 à 48 heures.",
     "creationTitle": "Création de site web vitrine & portfolio | MR Prod",
     "creationDescription": "Demandez une estimation pour la création d’un site vitrine, portfolio ou e-commerce clair, rapide et adapté à votre activité.",
     "privacyTitle": "Politique de confidentialité | MR Prod",
-    "privacyDescription": "Informations sur le traitement des données envoyées via le site MR Prod.",
+    "privacyDescription": "Politique de confidentialité de MR Prod : données collectées, finalités, durées de conservation, cookies et vos droits (RGPD).",
     "legalTitle": "Mentions légales | MR Prod",
-    "legalDescription": "Mentions légales et informations sur l’éditeur du site MR Prod.",
+    "legalDescription": "Mentions légales du site MR Prod : éditeur (Matteo Roche, entrepreneur individuel), hébergeur, propriété intellectuelle, avis clients et médiation.",
     "thanksTitle": "Message envoyé | MR Prod",
     "thanksDescription": "Confirmation d’envoi du formulaire MR Prod.",
     "notFoundTitle": "Page introuvable | MR Prod",
+    "cgvTitle": "Conditions générales de vente | MR Prod",
+    "cgvDescription": "Conditions générales de vente des prestations photo et vidéo de MR Prod : devis, prix, rétractation, livraison, droits d’auteur et médiation.",
     "notFoundDescription": "La page demandée est introuvable."
+  },
+  "universesSection": {
+    "titleLines": [
+      "Trois univers.",
+      "Une même exigence."
+    ],
+    "text": "Tournage, photo, montage et étalonnage : je m’occupe de tout, de la préparation à la livraison.",
+    "cardLinkLabel": "Découvrir",
+    "items": [
+      {
+        "title": "Sport automobile",
+        "shortText": "Courses, pilotes, teams et sponsors.",
+        "link": "sport-mecanique.html",
+        "image": "images/mro04028.jpg",
+        "imageAlt": "BMW de drift sur un circuit de nuit, flammes à l’échappement",
+        "published": true,
+        "position": 1
+      },
+      {
+        "title": "Immobilier de prestige",
+        "shortText": "Villas et propriétés d’exception.",
+        "link": "immobilier-prestige.html",
+        "image": "images/dji-0327.jpg",
+        "imageAlt": "Vue aérienne nocturne d’une villa avec piscine",
+        "published": true,
+        "position": 2
+      },
+      {
+        "title": "Événementiel",
+        "shortText": "Soirées, lancements et réceptions.",
+        "link": "evenementiel-premium.html",
+        "image": "images/mro08505.jpg",
+        "imageAlt": "Invitées en tenue années 30 lors d’une réception",
+        "published": true,
+        "position": 3
+      }
+    ]
+  },
+  "selectionSection": {
+    "title": "Projets récents",
+    "linkLabel": "",
+    "linkHref": "",
+    "items": [
+      {
+        "src": "images/sp-racedes-15.jpg",
+        "category": "Immobilier de prestige",
+        "place": "Opio",
+        "published": true,
+        "position": 1
+      },
+      {
+        "src": "images/mro03812.jpg",
+        "category": "Sport automobile",
+        "place": "Vesoul",
+        "published": true,
+        "position": 2
+      },
+      {
+        "src": "images/mro09235.jpg",
+        "category": "Événementiel",
+        "place": "Réception privée",
+        "published": true,
+        "position": 3
+      },
+      {
+        "src": "images/sp-racedes-13.jpg",
+        "category": "Immobilier de prestige",
+        "place": "Grasse",
+        "published": true,
+        "position": 4
+      },
+      {
+        "src": "images/mro06288.jpg",
+        "category": "Sport automobile",
+        "place": "Paddock",
+        "published": true,
+        "position": 5
+      }
+    ]
+  },
+  "contactCta": {
+    "eyebrow": "Contact",
+    "titleLines": [
+      "Parlons de",
+      "votre projet."
+    ],
+    "text": "Matteo Roche, réalisateur et photographe basé à Mandelieu-la-Napoule. Réponse sous 24 à 48 heures.",
+    "ctaLabel": "Présenter votre projet",
+    "ctaHref": "contact.html"
+  },
+  "nichePagesEnabled": false,
+  "nichesSection": {
+    "eyebrow": "Ce que je fais",
+    "titleLines": ["Trois univers.", "Une même exigence."],
+    "text": "Tournage, photo, drone, montage et étalonnage : je m’occupe de tout, de la préparation à la livraison.",
+    "quoteLabel": "Demander un devis",
+    "filmLabel": "Voir un film",
+    "pricingLabel": "Voir les tarifs",
+    "deliverablesLabel": "Ce que je livre",
+    "items": [
+      {
+        "anchor": "sport",
+        "slug": "sport-mecanique",
+        "label": "Sport automobile",
+        "title": "Faire ressentir la course. Valoriser toute une saison.",
+        "text": "Films de course, photos d’action et contenus partenaires pour construire une image aussi forte que vos performances.",
+        "audience": "Pilotes, teams, circuits, organisateurs et marques.",
+        "deliverables": ["Aftermovies de course et films sponsors", "Photos d’action, de piste et de paddock", "Formats courts pour les réseaux sociaux", "Une manche ou une saison complète"],
+        "images": ["images/mro04028.jpg", "images/voiture-18.jpg", "images/dsc02062.jpg"],
+        "film": "Y72ye0_GSOg",
+        "filmTitle": "Generation Drift — manche 5",
+        "published": true,
+        "position": 1
+      },
+      {
+        "anchor": "immobilier",
+        "slug": "immobilier-prestige",
+        "label": "Immobilier de prestige",
+        "title": "Faire ressentir un bien d’exception avant la première visite.",
+        "text": "Photos, films immersifs et prises de vue aériennes qui révèlent la lumière, les volumes et les matières d’une propriété.",
+        "audience": "Villas, propriétés d’exception, agences et promoteurs.",
+        "deliverables": ["Photos intérieures et extérieures en lumière naturelle", "Film de visite immersif", "Prises de vue aériennes par drone", "Formats prêts pour les annonces et les réseaux"],
+        "images": ["images/dji-0327.jpg", "images/immo-13.jpg", "images/immo-02.jpg"],
+        "film": "xjHAEpTjFxM",
+        "filmTitle": "Villa de prestige à Super Cannes",
+        "published": true,
+        "position": 2
+      },
+      {
+        "anchor": "evenementiel",
+        "slug": "evenementiel-premium",
+        "label": "Événementiel",
+        "title": "Prolonger l’impact de votre événement bien après la dernière lumière.",
+        "text": "Aftermovies et reportages photo qui restituent la scénographie, les détails, les prises de parole et l’énergie du moment.",
+        "audience": "Soirées de marque, lancements, réceptions et conventions.",
+        "deliverables": ["Aftermovie au rendu cinéma", "Reportage photo des moments clés", "Teasers livrés rapidement après l’événement", "Photo et vidéo coordonnées"],
+        "images": ["images/mro08505.jpg", "images/event-08.jpg", "images/mro08554.jpg"],
+        "film": "5v6EFtdGlaw",
+        "filmTitle": "Réception au JW Marriott Cannes",
+        "published": true,
+        "position": 3
+      }
+    ]
+  },
+  "business": {
+    "legalName": "Matteo Roche",
+    "legalForm": "Entrepreneur individuel (EI)",
+    "tradeName": "MR Prod",
+    "siret": "988 566 568 00016",
+    "address": "182 route de Valbonne, 06370 Mouans-Sartoux (domiciliation)",
+    "officeAddress": {"streetAddress": "21 allée Charles Nungesser", "postalCode": "06210", "addressLocality": "Mandelieu-la-Napoule"},
+    "publicationDirector": "Matteo Roche",
+    "host": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — téléphone : +1 877 448 4820 — https://github.com",
+    "mediator": {
+      "name": "",
+      "address": "",
+      "url": ""
+    }
+  },
+  "areaServedPlaces": ["Mandelieu-la-Napoule", "Cannes", "Nice", "Monaco", "Côte d’Azur", "France"],
+  "faqSection": {
+    "eyebrow": "Questions fréquentes",
+    "titleLines": [
+      "Avant de",
+      "me contacter."
+    ],
+    "text": "Les réponses aux questions qu’on me pose le plus souvent.",
+    "items": [
+      {
+        "q": "Où intervenez-vous ?",
+        "a": "Je suis basé à Mandelieu-la-Napoule et j’interviens sur toute la Côte d’Azur — Cannes, Nice, Monaco — ainsi que partout en France et à l’international. Les déplacements sont inclus dans un rayon de 20 km ; au-delà, ils sont facturés 0,70 € par kilomètre."
+      },
+      {
+        "q": "Combien coûte une prestation ?",
+        "a": "{pricing}"
+      },
+      {
+        "q": "Faites-vous la photo et la vidéo ?",
+        "a": "Oui. Tournage, photo, drone, montage et étalonnage : je m’occupe de tout, de la préparation à la livraison, pour que photos et films gardent la même direction artistique."
+      },
+      {
+        "q": "Comment demander un devis ?",
+        "a": "Par le formulaire de contact, par téléphone au 07 83 85 58 48 ou sur WhatsApp. Je réponds sous 24 à 48 heures avec une première proposition adaptée à votre projet."
+      },
+      {
+        "q": "Travaillez-vous avec les pilotes, les teams et leurs sponsors ?",
+        "a": "Oui. Je repère en amont les partenaires, les livrées et les temps forts à valoriser, pour que les films et les photos servent aussi vos dossiers sponsors, la presse et votre communication de saison — sur une manche ou une saison complète."
+      },
+      {
+        "q": "Quels types de biens immobiliers photographiez-vous et filmez-vous ?",
+        "a": "Villas, appartements haut de gamme, domaines, programmes neufs et propriétés d’exception, sur la Côte d’Azur et au-delà, pour les propriétaires, les agences et les promoteurs."
+      },
+      {
+        "q": "Les prises de vue par drone sont-elles possibles ?",
+        "a": "Oui, lorsque la météo, la réglementation, les autorisations du lieu et la configuration du site le permettent. Je vérifie la faisabilité pendant la préparation du tournage."
+      },
+      {
+        "q": "Quels événements couvrez-vous ?",
+        "a": "Soirées de marque, lancements, conventions, réceptions, événements d’entreprise et fêtes privées dans des lieux d’exception, avec un aftermovie, un reportage photo, ou les deux."
+      },
+      {
+        "q": "Pouvez-vous livrer rapidement après un événement ?",
+        "a": "Oui : une première sélection de photos ou un teaser court peut être livré rapidement après l’événement pour la presse, les partenaires ou les réseaux sociaux. Le délai est fixé ensemble sur le devis."
+      },
+      {
+        "q": "Quels sont vos délais de livraison ?",
+        "a": "Généralement entre 7 et 21 jours selon la complexité du projet. Les fichiers sont livrés par lien de téléchargement sécurisé, et une passe de corrections est incluse."
+      },
+      {
+        "q": "Vos prix incluent-ils la TVA ?",
+        "a": "Mes prix sont nets : TVA non applicable, article 293 B du CGI. Le montant affiché est donc le montant que vous payez."
+      }
+    ]
+  },
+  "marquee": {
+    "ariaLabel": "Domaines : sport automobile, immobilier de prestige, événementiel",
+    "rows": [
+      ["Sport automobile", "Immobilier de prestige", "Événementiel"],
+      ["Films", "Photos", "Drone", "Étalonnage"]
+    ]
+  },
+  "manifesto": {
+    "eyebrow": "L’approche",
+    "text": "Je filme la *vitesse,* la *lumière* et les lieux d’exception — pour en faire des images qu’on *n’oublie* pas.",
+    "signature": "Matteo Roche — MR Prod"
+  },
+  "collageSection": {
+    "titleLines": ["Projets", "récents"],
+    "items": [
+      {"src": "images/mro03812.jpg", "category": "Sport automobile", "place": "Vesoul", "published": true, "position": 1},
+      {"src": "images/sp-racedes-15.jpg", "category": "Immobilier", "place": "Opio", "published": true, "position": 2},
+      {"src": "images/mro09235.jpg", "category": "Événementiel", "place": "Réception privée", "published": true, "position": 3},
+      {"src": "images/voiture-09.jpg", "category": "Rallye", "place": "Neige", "published": true, "position": 4},
+      {"src": "images/dji-0327.jpg", "category": "Immobilier", "place": "Drone", "published": true, "position": 5},
+      {"src": "images/event-22.jpg", "category": "Événementiel", "place": "Dîner en jardin", "published": true, "position": 6},
+      {"src": "images/mro06288.jpg", "category": "Sport automobile", "place": "Paddock", "published": true, "position": 7},
+      {"src": "images/sp-racedes-13.jpg", "category": "Immobilier", "place": "Grasse", "published": true, "position": 8},
+      {"src": "images/voiture-18.jpg", "category": "Rallye", "place": "Montagne", "published": true, "position": 9},
+      {"src": "images/immo-03.jpg", "category": "Immobilier", "place": "Drone", "published": true, "position": 10},
+      {"src": "images/event-04.jpg", "category": "Événementiel", "place": "Dîner", "published": true, "position": 11},
+      {"src": "images/mro02730.jpg", "category": "Drift", "place": "Coucher de soleil", "published": true, "position": 12},
+      {"src": "images/immo-13.jpg", "category": "Immobilier", "place": "Salon", "published": true, "position": 13},
+      {"src": "images/event-21.jpg", "category": "Événementiel", "place": "Réception", "published": true, "position": 14},
+      {"src": "images/voiture-15.jpg", "category": "Rallye", "place": "Neige", "published": true, "position": 15},
+      {"src": "images/immo-11.jpg", "category": "Immobilier", "place": "Bar", "published": true, "position": 16},
+      {"src": "images/voiture-14.jpg", "category": "Rallye", "place": "Montagne", "published": true, "position": 17},
+      {"src": "images/mro08554.jpg", "category": "Événementiel", "place": "Anniversaire", "published": true, "position": 18},
+      {"src": "images/immo-01.jpg", "category": "Immobilier", "place": "Drone", "published": true, "position": 19}
+    ]
   },
   "homeSections": [
     {
       "id": "hero",
-      "type": "hero",
-      "title": "Message principal",
+      "type": "cinemaHero",
+      "title": "Plein écran",
       "published": true,
       "position": 1
     },
     {
-      "id": "services",
-      "type": "services",
-      "title": "Savoir-faire",
+      "id": "marquee",
+      "type": "marquee",
+      "title": "Bandes de texte + signature",
+      "published": true,
+      "position": 1.5
+    },
+    {
+      "id": "manifesto",
+      "type": "manifesto",
+      "title": "Phrase qui s’allume",
+      "published": true,
+      "position": 1.7
+    },
+    {
+      "id": "universes",
+      "type": "niches",
+      "title": "Trois univers",
       "published": true,
       "position": 2
     },
     {
-      "id": "showreel",
-      "type": "showreel",
-      "title": "Showreel",
+      "id": "selection",
+      "type": "collage",
+      "title": "Projets récents (photos flottantes)",
       "published": true,
       "position": 3
-    },
-    {
-      "id": "projects",
-      "type": "projects",
-      "title": "Collections par univers",
-      "published": true,
-      "position": 4
-    },
-    {
-      "id": "about",
-      "type": "about",
-      "title": "À propos",
-      "published": true,
-      "position": 5
     },
     {
       "id": "testimonials",
       "type": "testimonials",
       "title": "Avis clients",
       "published": true,
-      "position": 6
+      "position": 4
     },
     {
-      "id": "process",
-      "type": "process",
-      "title": "Méthode",
+      "id": "faq",
+      "type": "faq",
       "published": true,
-      "position": 7
+      "position": 4.5
     },
     {
-      "id": "final-cta",
-      "type": "finalCta",
-      "title": "Appel à l’action final",
+      "id": "contact",
+      "type": "contactCta",
+      "title": "Contact",
       "published": true,
-      "position": 8
+      "position": 5
     }
   ],
   "testimonials": {
@@ -247,6 +505,14 @@
     "ratingNote": "Note moyenne des avis Google",
     "googleUrl": "https://share.google/z8Cj2RXDCrN56Mic3",
     "googleLinkLabel": "Voir les avis sur Google",
+    "reviewsNote": "Avis publiés par des clients sur la fiche Google de MR Prod et reproduits sans modification. Ils ne font pas l’objet d’une procédure de vérification par MR Prod.",
+    "clientsTitle": "Ils m’ont fait confiance",
+    "clients": [
+      {"name": "Génération Drift", "logo": "images/clients/generation-drift.png", "url": "", "published": true},
+      {"name": "Prisma Riviera", "logo": "images/clients/prisma-riviera.png", "url": "", "published": true},
+      {"name": "Association Hayasa", "logo": "images/clients/hayasa.png", "url": "", "published": true},
+      {"name": "iad Prestige", "logo": "images/clients/iad.png", "url": "", "published": true}
+    ],
     "items": [
       {
         "quote": "Je fais régulièrement appel à Mathéo pour la réalisation des photos et vidéos de mes biens immobiliers et je suis toujours ravie de son travail. Très professionnel, réactif et à l’écoute, il sait parfaitement mettre en valeur chaque maison grâce à son regard, sa créativité et la qualité de ses prises de vue.",
@@ -334,6 +600,7 @@
     "pricing": {
       "eyebrow": "Tarifs indicatifs",
       "title": "Trois univers, trois niveaux d’exigence.",
+      "titleLines": ["Trois univers,", "trois niveaux d’exigence."],
       "highlightLabel": "À retenir",
       "faqEyebrow": "Questions fréquentes",
       "faqTitle": "Avant de demander un devis.",
@@ -439,58 +706,164 @@
     "privacy": {
       "eyebrow": "Données personnelles",
       "title": "Politique de confidentialité",
-      "intro": "Cette page explique quelles informations peuvent être traitées lorsque vous utilisez ce site.",
+      "intro": "Cette page explique, simplement, quelles données sont traitées lorsque vous utilisez ce site ou que vous me contactez, pourquoi, pendant combien de temps, et quels sont vos droits.",
       "sections": [
         {
           "title": "Responsable du traitement",
-          "text": "Matteo Roche — mrprod.contact@gmail.com."
+          "text": "{controller}"
         },
         {
-          "title": "Formulaires",
-          "text": "Les informations envoyées via les formulaires servent uniquement à répondre à votre demande et à préparer, le cas échéant, un devis. Les champs marqués comme obligatoires sont nécessaires au traitement de la demande."
+          "title": "Données collectées",
+          "text": "Uniquement les informations que vous choisissez de transmettre : via les formulaires (nom, email, téléphone facultatif, type de prestation, date ou délai, budget facultatif, message) ou par email, téléphone et WhatsApp. Le site n’utilise ni outil de mesure d’audience, ni publicité, ni cookie de suivi."
         },
         {
-          "title": "Service d’acheminement",
-          "text": "Les formulaires sont transmis par le service FormSubmit. N’envoyez pas de données sensibles dans le champ message."
+          "title": "Finalités et bases légales",
+          "text": "Répondre à votre demande et établir un devis (mesures précontractuelles, article 6.1.b du RGPD) ; réaliser et facturer la prestation (exécution du contrat et obligations légales, articles 6.1.b et 6.1.c du RGPD). Vos données ne sont jamais vendues ni utilisées pour de la prospection sans votre accord."
         },
         {
-          "title": "Vidéos YouTube",
-          "text": "Les miniatures vidéo sont chargées depuis les serveurs de YouTube. Le lecteur interactif n’est chargé qu’après votre clic ; une connexion supplémentaire aux services de YouTube est alors établie."
+          "title": "Destinataires et prestataires",
+          "text": "Vos données sont accessibles uniquement à Matteo Roche et aux prestataires techniques nécessaires : FormSubmit (acheminement des formulaires par email), Google (messagerie Gmail) et GitHub (hébergement du site, qui peut conserver des journaux techniques comme l’adresse IP à des fins de sécurité)."
+        },
+        {
+          "title": "Transferts hors de l’Union européenne",
+          "text": "Ces prestataires peuvent traiter des données aux États-Unis. Ces transferts reposent sur les garanties prévues par le RGPD, comme le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou les clauses contractuelles types de la Commission européenne."
         },
         {
           "title": "Durée de conservation",
-          "text": "Les demandes sont conservées pendant la durée nécessaire aux échanges commerciaux et au respect des obligations administratives applicables."
+          "text": "Demande restée sans suite : 3 ans au maximum après le dernier échange. Client : pendant toute la relation commerciale puis 3 ans ; les factures et pièces comptables sont conservées 10 ans, comme l’exige la loi."
+        },
+        {
+          "title": "Cookies et stockage local",
+          "text": "Le site ne dépose aucun cookie publicitaire ni de mesure d’audience : aucun bandeau de consentement n’est donc nécessaire. Il utilise seulement le stockage de session de votre navigateur pour ne jouer l’animation d’ouverture qu’une fois par visite ; cette information ne contient aucune donnée personnelle et s’efface à la fermeture de l’onglet."
+        },
+        {
+          "title": "Vidéos YouTube",
+          "text": "Les miniatures des vidéos sont chargées depuis les serveurs de YouTube (Google). Le lecteur vidéo n’est chargé qu’après votre clic, en mode « confidentialité renforcée » (youtube-nocookie.com) ; YouTube traite alors des données selon sa propre politique de confidentialité."
+        },
+        {
+          "title": "Liens vers d’autres services",
+          "text": "Les boutons WhatsApp et Instagram ouvrent des services de Meta, soumis à leurs propres règles de confidentialité. Aucune donnée n’est transmise à ces services tant que vous ne cliquez pas."
         },
         {
           "title": "Vos droits",
-          "text": "Vous pouvez demander l’accès, la rectification ou la suppression de vos informations en écrivant à mrprod.contact@gmail.com."
+          "text": "Vous pouvez à tout moment demander l’accès à vos données, leur rectification, leur effacement, la limitation ou l’opposition à leur traitement, leur portabilité, ou retirer votre consentement, en écrivant à mrprod.contact@gmail.com. Une réponse vous est apportée sous un mois au maximum."
+        },
+        {
+          "title": "Réclamation",
+          "text": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (Commission nationale de l’informatique et des libertés), 3 place de Fontenoy, 75007 Paris — www.cnil.fr."
         }
       ],
       "lastUpdatedLabel": "Dernière mise à jour",
-      "lastUpdated": "août 2026"
+      "lastUpdated": "décembre 2026"
     },
     "legal": {
       "eyebrow": "Informations",
       "title": "Mentions légales",
-      "intro": "Informations relatives à l’éditeur, à l’hébergement et à l’utilisation du site MR Prod.",
+      "intro": "Informations légales relatives à l’éditeur, à l’hébergement et à l’utilisation du site mrprod-video.fr.",
       "sections": [
         {
-          "title": "Éditeur",
-          "text": "Matteo Roche, réalisateur, vidéaste et photographe. Contact : mrprod.contact@gmail.com. Téléphone : +33 7 83 85 58 48."
+          "title": "Éditeur du site",
+          "text": "{editor}"
+        },
+        {
+          "title": "Directeur de la publication",
+          "text": "{director}"
         },
         {
           "title": "Hébergement",
-          "text": "Site hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — https://github.com."
+          "text": "{host}"
         },
         {
           "title": "Propriété intellectuelle",
-          "text": "Les photographies, vidéos, textes, éléments graphiques et le logo présents sur ce site sont protégés. Toute reproduction ou utilisation sans autorisation préalable est interdite."
+          "text": "Les photographies, vidéos, textes, éléments graphiques et le logo présents sur ce site sont la propriété de MR Prod, sauf mention contraire, et sont protégés par le Code de la propriété intellectuelle. Toute reproduction ou utilisation sans autorisation écrite préalable est interdite. Les logos des clients restent la propriété de leurs titulaires respectifs."
         },
         {
-          "title": "Responsabilité",
-          "text": "Les informations et tarifs sont fournis à titre indicatif et peuvent évoluer. Un devis personnalisé précise les conditions applicables à chaque prestation."
+          "title": "Avis clients",
+          "text": "Les avis affichés proviennent de la fiche Google de MR Prod et sont reproduits tels que publiés par leurs auteurs, avec leur prénom et l’initiale de leur nom. Ils ne font pas l’objet d’une procédure de vérification par MR Prod."
+        },
+        {
+          "title": "Prix et responsabilité",
+          "text": "Les informations et tarifs présentés sur ce site sont indicatifs et peuvent évoluer. Seul le devis signé fait foi. Les prix affichés sont TTC : TVA non applicable, article 293 B du CGI."
+        },
+        {
+          "title": "Médiation de la consommation",
+          "text": "{mediator}"
+        },
+        {
+          "title": "Données personnelles",
+          "text": "Le traitement des données transmises via ce site est décrit dans la politique de confidentialité."
         }
       ]
+    },
+    "cgv": {
+      "draft": false,
+      "eyebrow": "Informations",
+      "title": "Conditions générales de vente",
+      "intro": "Prestations de photographie, vidéo et drone. Ces conditions sont jointes à chaque devis ; le devis prévaut en cas de différence.",
+      "sections": [
+        {
+          "title": "1. Champ d’application",
+          "text": "Les présentes conditions générales de vente (CGV) s’appliquent à toutes les prestations réalisées par {seller}, ci-après « le Prestataire », dans le domaine de la photographie, de la vidéo et de la prise de vue aérienne par drone, pour tout client professionnel ou particulier. Toute commande implique l’acceptation pleine et entière des présentes CGV."
+        },
+        {
+          "title": "2. Commandes et devis",
+          "text": "Toute prestation fait l’objet d’un devis détaillé. La commande est considérée comme ferme et définitive après la validation écrite du devis par le client (signature ou accord par email) et le versement d’un acompte de 30 % du montant total TTC. Les frais de matériel prévus au devis sont réglés en totalité à cette étape, afin de permettre les achats nécessaires et la confirmation des locations."
+        },
+        {
+          "title": "3. Tarifs et modalités de paiement",
+          "text": "Les prix sont exprimés en euros, TTC : TVA non applicable, article 293 B du CGI. Les tarifs affichés sur le site sont des prix de départ indicatifs ; seul le devis fait foi. Les frais de déplacement sont inclus dans un rayon de 20 km autour du lieu d’activité du Prestataire (Mandelieu-la-Napoule) ; au-delà, ils sont facturés 0,70 € par kilomètre. Le solde est payable à la livraison des contenus, ou au plus tard 30 jours après l’émission de la facture. Aucun escompte n’est accordé en cas de paiement anticipé. Pour un client professionnel, tout retard de paiement entraîne de plein droit, sans mise en demeure préalable, des pénalités calculées sur la base de trois fois le taux de l’intérêt légal en vigueur, ainsi qu’une indemnité forfaitaire de 40 € pour frais de recouvrement (article L441-10 du Code de commerce)."
+        },
+        {
+          "title": "4. Droit de rétractation (clients particuliers)",
+          "text": "Lorsque le contrat est conclu à distance (par exemple par accord par email) ou hors établissement, le client particulier dispose d’un délai de 14 jours à compter de la validation du devis pour se rétracter, sans avoir à se justifier, en l’indiquant par écrit à mrprod.contact@gmail.com (article L221-18 du Code de la consommation). Les sommes versées lui sont alors remboursées dans les 14 jours. Si le client demande expressément que la prestation commence avant la fin de ce délai puis se rétracte, il règle la part de la prestation déjà réalisée (article L221-25). Le droit de rétractation ne peut plus être exercé lorsque la prestation a été entièrement exécutée, avec l’accord du client, avant la fin du délai (article L221-28)."
+        },
+        {
+          "title": "5. Annulation et report",
+          "text": "Toute annulation par le client doit être faite par écrit. Les frais engagés après la signature du devis (location, achat de matériel, frais annexes prévus au devis) restent dus. En cas d’annulation à moins de 7 jours de la prestation, l’acompte est conservé ; à moins de 48 heures, la totalité de la prestation est facturée. En cas de force majeure (intempéries majeures, interdiction administrative, maladie grave…), un report de date est proposé sans frais supplémentaires. Si le Prestataire doit lui-même annuler et qu’aucune nouvelle date ne convient au client, les sommes versées sont intégralement remboursées."
+        },
+        {
+          "title": "6. Déroulement de la prestation et obligations du client",
+          "text": "Le client s’engage à fournir toutes les informations nécessaires au bon déroulement de la mission, à garantir l’accès aux lieux de tournage et à obtenir toutes les autorisations nécessaires (lieux, personnes filmées, droit à l’image, autorisations préfectorales pour le drone si requises). Le Prestataire ne peut être tenu responsable d’un rendu dégradé résultant de conditions indépendantes de sa volonté : météo, luminosité, contraintes techniques du lieu, restrictions réglementaires ou retards du client."
+        },
+        {
+          "title": "7. Spécificités drone",
+          "text": "Les prestations drone sont soumises à la réglementation aérienne française (DGAC). Le Prestataire se réserve le droit d’annuler ou de reporter tout vol en cas de conditions météorologiques défavorables, d’interdiction administrative ou préfectorale, ou de risque pour la sécurité des personnes ou des biens. Aucune réclamation ne pourra être formulée en cas d’impossibilité de vol pour ces motifs ; les prises de vue aériennes sont alors reportées ou remplacées par d’autres plans, en accord avec le client."
+        },
+        {
+          "title": "8. Livraisons",
+          "text": "Les délais de livraison sont indicatifs, généralement compris entre 7 et 21 jours selon la complexité du projet. La livraison se fait par lien de téléchargement sécurisé, ou sur support physique (clé USB, disque dur) si cela est prévu au devis. Les fichiers sources (rushs, fichiers bruts) ne sont jamais fournis, sauf mention contraire explicite au devis."
+        },
+        {
+          "title": "9. Modifications et retouches",
+          "text": "Le prix inclut une seule passe de corrections (modifications légères). Toute demande supplémentaire fait l’objet d’une facturation complémentaire."
+        },
+        {
+          "title": "10. Propriété intellectuelle",
+          "text": "Conformément à l’article L111-1 du Code de la propriété intellectuelle, les œuvres réalisées restent la propriété exclusive du Prestataire. Le client bénéficie d’un droit d’utilisation limité aux usages définis dans le devis, non exclusif, non cessible à des tiers et sans droit de modification sans accord écrit. Toute utilisation non prévue (publicité, revente, diffusion massive, télévision, sponsor…) doit faire l’objet d’une nouvelle cession de droits."
+        },
+        {
+          "title": "11. Droit à l’image",
+          "text": "Le client garantit avoir obtenu l’accord des personnes filmées ou photographiées. Le Prestataire ne pourra être tenu responsable en cas de litige lié à l’exploitation des images par le client."
+        },
+        {
+          "title": "12. Responsabilité",
+          "text": "Pour un client professionnel, la responsabilité du Prestataire est strictement limitée au montant de la prestation facturée, et aucune indemnité ne pourra être réclamée pour un préjudice indirect (perte d’exploitation, manque à gagner, image de marque…). Pour un client particulier, la responsabilité du Prestataire s’applique dans les conditions prévues par la loi."
+        },
+        {
+          "title": "13. Conservation des fichiers",
+          "text": "Les fichiers sont conservés par le Prestataire pendant 30 jours après la livraison. Au-delà, aucune garantie de sauvegarde n’est assurée : il appartient au client de conserver une copie des fichiers livrés."
+        },
+        {
+          "title": "14. Données personnelles",
+          "text": "Les données du client sont traitées conformément à la politique de confidentialité du site."
+        },
+        {
+          "title": "15. Droit applicable et litiges",
+          "text": "Les présentes CGV sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité. {mediator} À défaut d’accord, pour un client professionnel, compétence exclusive est attribuée aux tribunaux du ressort du siège du Prestataire ; un client particulier peut saisir la juridiction de son choix parmi celles prévues par la loi."
+        }
+      ],
+      "lastUpdatedLabel": "Dernière mise à jour",
+      "lastUpdated": "décembre 2026"
     },
     "thanks": {
       "eyebrow": "Message envoyé",
@@ -516,6 +889,7 @@
   "nichePages": [
     {
       "slug": "sport-mecanique",
+      "heroImage": "images/mro04028.jpg",
       "eyebrow": "Sport automobile & compétition",
       "title": "Faire ressentir la course. Valoriser toute une saison.",
       "description": "Vidéaste sport automobile Côte d’Azur : aftermovies de course, films sponsors, contenus paddock et photos d’action pour pilotes et teams.",
@@ -583,6 +957,7 @@
     },
     {
       "slug": "immobilier-prestige",
+      "heroImage": "images/dji-0327.jpg",
       "eyebrow": "Immobilier de prestige",
       "title": "Faire ressentir un bien d’exception avant la première visite.",
       "description": "Films immobiliers de prestige, photographie premium et vues drone pour villas et propriétés de luxe à Cannes, Mandelieu, Nice et Monaco.",
@@ -650,6 +1025,7 @@
     },
     {
       "slug": "evenementiel-premium",
+      "heroImage": "images/mro08554.jpg",
       "eyebrow": "Soirées, lancements & réceptions",
       "title": "Prolonger l’impact de votre événement bien après la dernière lumière.",
       "description": "Vidéaste événementiel haut de gamme à Cannes, Monaco et Côte d’Azur : aftermovies cinéma, photographie premium et contenus de lancement.",
@@ -738,21 +1114,21 @@
         "position": 1
       },
       {
-        "href": "immobilier-prestige.html",
-        "label": "Immobilier",
-        "key": "immobilier",
+        "href": "index.html#sport",
+        "label": "Sport mécanique",
+        "key": "sport",
         "published": true,
         "position": 2
       },
       {
-        "href": "sport-mecanique.html",
-        "label": "Sport mécanique",
-        "key": "sport",
+        "href": "index.html#immobilier",
+        "label": "Immobilier",
+        "key": "immobilier",
         "published": true,
         "position": 3
       },
       {
-        "href": "evenementiel-premium.html",
+        "href": "index.html#evenementiel",
         "label": "Événementiel",
         "key": "evenementiel",
         "published": true,
@@ -792,6 +1168,13 @@
           "published": true,
           "position": 2,
           "secondary": false
+        },
+        {
+          "href": "cgv.html",
+          "label": "CGV",
+          "published": true,
+          "position": 3.5,
+          "requiresPage": "cgv"
         },
         {
           "href": "mentions-legales.html",
@@ -834,7 +1217,14 @@
       "otherCardLabel": "Explorer →"
     },
     "pricing": {
-      "packButtonLabel": "Demander ce pack"
+      "packButtonLabel": "Demander ce pack",
+      "featuredLabel": "Recommandé",
+      "idealLabel": "Idéal pour",
+      "seeWorkLabel": "Voir les réalisations",
+      "tabsLabel": "Choisir un univers",
+      "includedEyebrow": "Dans chaque pack",
+      "includedTitle": "Toujours inclus.",
+      "included": ["Montage et étalonnage soignés", "Photos retouchées, livrées en haute définition", "Formats prêts pour le web et les réseaux sociaux", "Drone quand le lieu et les autorisations le permettent", "Déplacements inclus jusqu’à 20 km de Mandelieu-la-Napoule", "Une passe de corrections incluse"]
     },
     "schema": {
       "addressLocality": "Mandelieu-la-Napoule",
