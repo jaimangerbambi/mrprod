@@ -277,14 +277,17 @@ def professional_schema(site: dict[str, Any], pricing: dict[str, Any] | None = N
         for section in pricing.get("sections", []):
             niche = next((n for n in site.get("nichePages", []) if n.get("slug") == section.get("id")), None)
             for item in section.get("items", []):
-                catalogs.append({
+                offer = {
                     "@type": "Offer",
                     "name": f"{section.get('title','')} — {item.get('name','')}",
-                    "price": item.get("price", ""),
-                    "priceCurrency": "EUR",
                     "url": canonical(site, (niche["slug"] + ".html") if niche else "tarifs.html"),
                     "itemOffered": {"@type": "Service", "name": section.get("title", "")},
-                })
+                }
+                # Google attend un prix numérique : « À partir de 1 050 € » -> minPrice 1050 ; « Sur devis » -> pas de prix.
+                digits = re.sub(r"\D", "", item.get("price", ""))
+                if digits:
+                    offer["priceSpecification"] = {"@type": "PriceSpecification", "minPrice": int(digits), "priceCurrency": "EUR"}
+                catalogs.append(offer)
         if catalogs:
             schema["hasOfferCatalog"] = {
                 "@type": "OfferCatalog",
