@@ -1,0 +1,10 @@
+# Générés localement
+dist/
+backups/
+__pycache__/
+*.pyc
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini

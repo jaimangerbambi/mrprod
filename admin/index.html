@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="mrprod-token" content="__TOKEN__">
+  <title>Éditeur MR Prod</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="admin-brand"><span class="brand-mark">MR</span><div><strong>MR Prod</strong><small>Éditeur local</small></div></div>
+    <nav aria-label="Rubriques">
+      <button class="nav-item active" data-tab="dashboard">Vue d’ensemble</button>
+      <button class="nav-item" data-tab="general">Informations</button>
+      <button class="nav-item" data-tab="homepage">Page d’accueil</button>
+      <button class="nav-item" data-tab="pages">Pages publiques</button>
+      <button class="nav-item" data-tab="complete">Tous les contenus</button>
+      <button class="nav-item" data-tab="gallery">Médias · Photos</button>
+      <button class="nav-item" data-tab="videos">Médias · Vidéos</button>
+      <button class="nav-item" data-tab="pricing">Tarifs</button>
+    </nav>
+    <div class="sidebar-note">Cet outil fonctionne uniquement sur votre ordinateur. Rien n’est enregistré sur InfinityFree avant l’envoi du ZIP.</div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div><p class="breadcrumb">Administration</p><h1 data-page-title>Vue d’ensemble</h1></div>
+      <div class="top-actions">
+        <button class="btn secondary" data-action="save">Enregistrer</button>
+        <button class="btn primary" data-action="build">Générer le site</button>
+      </div>
+    </header>
+
+    <section class="panel active" data-panel="dashboard">
+      <div class="welcome-card">
+        <div><span class="kicker">Site statique</span><h2>Modifiez, prévisualisez, puis publiez.</h2><p>Les pages publiques restent entièrement en HTML pour le référencement. Cet éditeur remplace les modifications manuelles dans les fichiers JSON et les anciennes commandes Python.</p></div>
+        <div class="steps"><div><strong>1</strong><span>Modifiez le contenu</span></div><div><strong>2</strong><span>Générez les pages</span></div><div><strong>3</strong><span>Téléchargez le ZIP</span></div><div><strong>4</strong><span>Envoyez-le sur InfinityFree</span></div></div>
+      </div>
+      <div class="stats" data-stats></div>
+      <div class="dashboard-grid">
+        <article class="card"><h3>Prévisualisation</h3><p>Ouvrez la version générée dans un nouvel onglet avant de la mettre en ligne.</p><a class="btn secondary" href="/preview/index.html" target="_blank" rel="noopener">Ouvrir le site</a></article>
+        <article class="card"><h3>Publication InfinityFree</h3><p>Le ZIP contient uniquement les fichiers à envoyer dans le dossier <code>htdocs</code> de votre hébergement.</p><a class="btn primary" data-download href="#">Télécharger le ZIP</a></article>
+        <article class="card"><h3>Sauvegarde</h3><p>Une sauvegarde automatique est créée à chaque enregistrement. Vous pouvez aussi en créer une maintenant.</p><button class="btn secondary" data-action="backup">Créer une sauvegarde</button></article>
+      </div>
+      <div class="notice"><strong>Important :</strong> ne transférez jamais <code>admin_server.py</code>, le dossier <code>admin</code> ou le dossier <code>content</code> sur InfinityFree. Seul le contenu du ZIP de publication doit être envoyé.</div>
+    </section>
+
+    <section class="panel" data-panel="general">
+      <div class="section-intro"><div><span class="kicker">Identité</span><h2>Informations générales</h2></div><p>Ces données sont utilisées dans le pied de page, les formulaires et les métadonnées de référencement.</p></div>
+      <div class="form-card grid-2" data-general-form></div>
+      <div class="section-intro compact"><div><span class="kicker">Référencement</span><h2>Titres et descriptions</h2></div></div>
+      <div class="form-card" data-seo-form></div>
+    </section>
+
+    <section class="panel" data-panel="homepage">
+      <div class="section-intro"><div><span class="kicker">Accueil</span><h2>Structure de la page</h2></div><div class="inline-actions"><button class="btn primary" data-action="add-home-custom">Ajouter un bloc libre</button></div></div>
+      <div class="notice">Toutes les zones de l’accueil sont maintenant pilotables ici : textes, boutons, images, cartes, étapes, ordre des sections et visibilité.</div>
+      <div class="stack" data-home-structure></div>
+      <div class="section-intro compact"><div><span class="kicker">Accueil</span><h2>Contenu détaillé</h2></div><p>Modifiez les champs section par section. Les boutons ↑ ↓ permettent de réagencer les champs ou les blocs.</p></div>
+      <div class="stack" data-home-editor></div>
+    </section>
+
+    <section class="panel" data-panel="pages">
+      <div class="section-intro"><div><span class="kicker">Pages</span><h2>Textes publics hors accueil</h2></div><p>Pilotez les trois univers, leur thème graphique, leur portfolio mixte, ainsi que les pages tarifs, contact et création de site.</p></div>
+      <div class="stack" data-pages-editor></div>
+    </section>
+
+    <section class="panel" data-panel="complete">
+      <div class="section-intro"><div><span class="kicker">Exhaustif</span><h2>Tous les textes et réglages publics</h2></div><p>Cette rubrique expose chaque texte utilisé par le site, y compris la navigation, le pied de page, les formulaires, les pages légales, les messages système, les textes alternatifs et les libellés d’accessibilité.</p></div>
+      <div class="toolbar"><input type="search" placeholder="Rechercher un champ, un texte ou un chemin…" data-complete-search><span data-complete-count></span></div>
+      <div class="notice"><strong>Garantie d’exhaustivité :</strong> si un texte est présent dans les fichiers de contenu, il apparaît ici. Les rubriques spécialisées restent disponibles pour les modifications courantes.</div>
+      <div class="stack complete-editor" data-complete-editor></div>
+    </section>
+
+    <section class="panel" data-panel="gallery">
+      <div class="section-intro"><div><span class="kicker">Médias par univers</span><h2>Photographies</h2></div><div class="inline-actions"><label class="btn primary upload-label">Ajouter des photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple data-upload hidden></label><button class="btn secondary" data-action="add-gallery">Ajouter une fiche</button></div></div>
+      <div class="toolbar"><input type="search" placeholder="Rechercher une image ou un texte alternatif…" data-gallery-search><select data-gallery-filter><option value="all">Toutes les catégories</option></select><span data-gallery-count></span></div>
+      <div class="gallery-admin" data-gallery-list></div>
+    </section>
+
+    <section class="panel" data-panel="videos">
+      <div class="section-intro"><div><span class="kicker">Médias par univers</span><h2>Films YouTube</h2></div><button class="btn primary" data-action="add-video">Ajouter une vidéo</button></div>
+      <div class="stack" data-video-list></div>
+    </section>
+
+    <section class="panel" data-panel="pricing">
+      <div class="section-intro"><div><span class="kicker">Offres</span><h2>Tarifs et packs</h2></div><button class="btn primary" data-action="add-section">Ajouter une section</button></div>
+      <div class="form-card grid-2" data-pricing-meta></div>
+      <div class="stack" data-pricing-list></div>
+    </section>
+  </main>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <div class="loading" data-loading hidden><div class="spinner"></div><p data-loading-text>Traitement en cours…</p></div>
+  <script src="admin.js"></script>
+</body>
+</html>

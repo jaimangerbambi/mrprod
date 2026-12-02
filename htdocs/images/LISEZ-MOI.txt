@@ -1,0 +1,10 @@
+Cette archive est volontairement livrée sans photographies.
+
+Pour restaurer les images existantes, copiez-les dans ce dossier en conservant exactement les noms référencés dans content/gallery.json et content/site.json.
+
+Vous pouvez aussi lancer l’éditeur, ouvrir « Médias · Photos », importer de nouvelles images et choisir une catégorie :
+- immobilier
+- sportmecanique
+- event
+
+Les photos et vidéos d’une même catégorie sont automatiquement mélangées sur la page de l’univers correspondant.

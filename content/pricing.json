@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "noteShort": "Trois univers, trois niveaux d’exigence. Chaque tarif inclut la réflexion sur les retombées attendues — réseaux, presse et diffusion sponsor — et se construit sur devis selon vos objectifs."
+  },
+  "travel": {
+    "included": "Déplacements inclus dans un rayon de 30 km autour de Mandelieu-la-Napoule.",
+    "extra": "Au-delà, frais calculés au devis.",
+    "delivery": "Livraison web, réseaux et presse selon le pack ; formats supplémentaires disponibles sur devis."
+  },
+  "sections": [
+    {
+      "id": "sport-mecanique",
+      "title": "Sport mécanique",
+      "subtitle": "Pour pilotes, teams, circuits et partenaires.",
+      "items": [
+        {
+          "name": "Essentiel",
+          "price": "À partir de 1 050 €",
+          "details": [
+            "Couverture d’une demi-journée sur place (course, essais ou séance dédiée)",
+            "Film vertical ou horizontal de 45 à 60 secondes, monté et étalonné",
+            "20 photographies retouchées, livrées en haute définition",
+            "Déclinaison prête pour les réseaux sociaux (format carré et story)",
+            "Prises de vue drone lorsque les conditions et autorisations le permettent",
+            "Fichiers livrés en formats web et réseaux, prêts à publier"
+          ],
+          "tags": [
+            "Course",
+            "Pilote",
+            "Réseaux"
+          ]
+        },
+        {
+          "name": "Signature",
+          "price": "À partir de 2 400 €",
+          "details": [
+            "Couverture d’une journée complète sur place",
+            "Aftermovie cinéma de 2 à 3 minutes, montage et étalonnage soignés",
+            "50 photographies retouchées, livrées en haute définition",
+            "3 extraits verticaux dédiés aux réseaux sociaux",
+            "Mise en valeur des sponsors et partenaires dans le montage (logos, livrées, temps forts)",
+            "Drone inclus selon autorisations du site ou du circuit",
+            "Fichiers livrés en formats web, réseaux et presse"
+          ],
+          "tags": [
+            "Team",
+            "Sponsors",
+            "Aftermovie"
+          ]
+        },
+        {
+          "name": "Prestige",
+          "price": "Sur devis",
+          "details": [
+            "Suivi sur plusieurs journées ou sur une saison complète",
+            "Équipe photo et vidéo dédiée",
+            "Film principal et série de contenus courts pour toute la saison",
+            "Interviews, paddock et coulisses",
+            "Livrables presse et partenaires adaptés aux dossiers sponsors",
+            "Drone et FPV selon autorisations",
+            "Accompagnement sur la cohérence visuelle de toute la saison"
+          ],
+          "tags": [
+            "Saison",
+            "Campagne",
+            "Production complète"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "immobilier-prestige",
+      "title": "Immobilier de prestige",
+      "subtitle": "Pour villas, propriétés d’exception, agences et promoteurs.",
+      "items": [
+        {
+          "name": "Essentiel",
+          "price": "À partir de 850 €",
+          "details": [
+            "25 à 30 photographies retouchées, livrées en haute définition",
+            "Film de 45 à 60 secondes, monté et étalonné",
+            "Intérieurs et extérieurs, mise en valeur des volumes et de la lumière",
+            "Déclinaison verticale prête pour les réseaux sociaux",
+            "Drone inclus lorsque les conditions et autorisations le permettent",
+            "Fichiers livrés en formats web et portails immobiliers"
+          ],
+          "tags": [
+            "Villa",
+            "Agence",
+            "Diffusion rapide"
+          ]
+        },
+        {
+          "name": "Signature",
+          "price": "À partir de 1 500 €",
+          "details": [
+            "35 à 45 photographies retouchées, livrées en haute définition",
+            "Film immersif de 1 min 30 à 2 min 30, monté et étalonné",
+            "Tournage en lumière naturelle optimisée (créneaux horaires étudiés)",
+            "Versions horizontale et verticale pour tous vos supports",
+            "Drone inclus",
+            "Fichiers livrés en formats web, portails immobiliers et réseaux sociaux"
+          ],
+          "tags": [
+            "Prestige",
+            "Film immersif",
+            "Multi-format"
+          ]
+        },
+        {
+          "name": "Prestige",
+          "price": "À partir de 2 800 €",
+          "details": [
+            "Préproduction et direction artistique dédiées au bien",
+            "Film cinéma de 3 à 5 minutes, monté, étalonné et sonorisé",
+            "Photographie jour et crépuscule pour révéler toutes les ambiances du bien",
+            "Mise en scène avec talents si nécessaire, sur demande",
+            "Drone et FPV selon faisabilité et autorisations",
+            "Voix off et musique sous licence, adaptées à l’image du bien",
+            "Fichiers livrés en formats web, portails, presse et campagnes internationales"
+          ],
+          "tags": [
+            "Bien d’exception",
+            "Campagne complète",
+            "Cinéma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evenementiel-premium",
+      "title": "Événementiel haut de gamme",
+      "subtitle": "Pour soirées de marque, lancements, réceptions et conventions.",
+      "items": [
+        {
+          "name": "Essentiel",
+          "price": "À partir de 1 200 €",
+          "details": [
+            "Présence jusqu’à 4 heures sur l’événement",
+            "Aftermovie de 60 à 90 secondes, monté et étalonné",
+            "30 photographies retouchées, livrées en haute définition",
+            "Une déclinaison verticale pour les réseaux sociaux",
+            "Livraison optimisée pour le web"
+          ],
+          "tags": [
+            "Lancement",
+            "Réception",
+            "Marque"
+          ]
+        },
+        {
+          "name": "Signature",
+          "price": "À partir de 2 700 €",
+          "details": [
+            "Présence jusqu’à 8 heures sur l’événement",
+            "Un photographe et un vidéaste présents simultanément",
+            "Aftermovie cinéma de 2 à 4 minutes",
+            "60 photographies retouchées, livrées en haute définition",
+            "3 extraits verticaux pour les réseaux sociaux",
+            "Drone inclus lorsque le lieu et les autorisations le permettent"
+          ],
+          "tags": [
+            "Soirée premium",
+            "Partenaires",
+            "Multi-format"
+          ]
+        },
+        {
+          "name": "Prestige",
+          "price": "Sur devis",
+          "details": [
+            "Équipe ajustée à l’ampleur de l’événement",
+            "Couverture complète et multicaméra",
+            "Film principal de 5 à 10 minutes",
+            "Interviews et prises de parole",
+            "100 photographies ou plus, retouchées et livrées en haute définition",
+            "Livraison presse, partenaires et réseaux adaptée à vos usages"
+          ],
+          "tags": [
+            "Convention",
+            "Production complète",
+            "Haut de gamme"
+          ]
+        }
+      ]
+    }
+  ]
+}

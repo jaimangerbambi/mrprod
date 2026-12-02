@@ -1,0 +1,940 @@
+#!/usr/bin/env python3
+"""Génère le site statique MR Prod à partir des fichiers JSON de content/.
+
+Aucune dépendance n'est requise pour générer les pages. Pillow est utilisée si elle
+est installée afin d'optimiser automatiquement les images et produire des WebP.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import shutil
+import tempfile
+import zipfile
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Iterable
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+PUBLIC = ROOT / "htdocs"
+DIST = ROOT / "dist"
+
+try:
+    from PIL import Image, ImageOps
+except Exception:  # Pillow reste optionnelle
+    Image = None
+    ImageOps = None
+
+
+def load_json(name: str) -> Any:
+    return json.loads((CONTENT / name).read_text(encoding="utf-8"))
+
+
+def esc(value: Any, quote: bool = True) -> str:
+    return html.escape(str(value), quote=quote)
+
+
+def atomic_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False, dir=path.parent, newline="\n") as handle:
+        handle.write(text)
+        temp_name = handle.name
+    os.replace(temp_name, path)
+
+
+def json_ld(data: Any) -> str:
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{raw}</script>'
+
+
+def canonical(site: dict[str, Any], path: str) -> str:
+    base = site["baseUrl"].rstrip("/")
+    return base + ("/" if not path else "/" + path.lstrip("/"))
+
+
+@lru_cache(maxsize=8)
+def asset_version(relative_path: str) -> str:
+    """Empreinte courte du contenu d'un fichier statique (CSS/JS), utilisée en
+    cache-busting : sans elle, le Cache-Control "immutable" du .htaccess peut
+    faire qu'un visiteur déjà venu sur le site ne voie jamais une mise à jour
+    de site.css / site.js tant que son navigateur n'est pas vidé."""
+    import hashlib
+    try:
+        data = (PUBLIC / relative_path).read_bytes()
+    except FileNotFoundError:
+        return "0"
+    return hashlib.md5(data).hexdigest()[:8]
+
+
+@lru_cache(maxsize=512)
+def _actual_image_width(path: str, default: int) -> int:
+    if Image is None:
+        return default
+    try:
+        with Image.open(path) as opened:
+            return int(opened.width)
+    except Exception:
+        return default
+
+
+def image_variants(src: str) -> list[tuple[str, int]]:
+    p = PUBLIC / src
+    stem = p.with_suffix("")
+    variants: list[tuple[str, int]] = []
+    for suffix, width in (("-640.webp", 640), ("-1280.webp", 1280), (".webp", 2000)):
+        candidate = stem.with_name(stem.name + suffix)
+        if candidate.exists():
+            actual_width = _actual_image_width(str(candidate), width)
+            variants.append((candidate.relative_to(PUBLIC).as_posix(), actual_width))
+    return variants
+
+
+def image_tag(
+    src: str,
+    alt: str,
+    *,
+    width: int | None = None,
+    height: int | None = None,
+    loading: str = "lazy",
+    sizes: str = "100vw",
+    class_name: str = "",
+    data_full: bool = False,
+    fetchpriority: str | None = None,
+) -> str:
+    attrs = [f'src="{esc(src)}"', f'alt="{esc(alt)}"', f'loading="{loading}"', 'decoding="async"']
+    if width and height:
+        attrs.extend((f'width="{int(width)}"', f'height="{int(height)}"'))
+    if class_name:
+        attrs.append(f'class="{esc(class_name)}"')
+    if fetchpriority:
+        attrs.append(f'fetchpriority="{esc(fetchpriority)}"')
+    variants = image_variants(src)
+    if variants:
+        attrs.append('srcset="' + esc(", ".join(f"{url} {w}w" for url, w in variants)) + '"')
+        attrs.append(f'sizes="{esc(sizes)}"')
+    if data_full:
+        attrs.append(f'data-full="{esc(src)}"')
+    return "<img " + " ".join(attrs) + ">"
+
+
+def nav(site: dict[str, Any], current: str) -> str:
+    ui = site.get("ui", {})
+    links = sorted(
+        (x for x in ui.get("navLinks", []) if x.get("published", True)),
+        key=lambda x: x.get("position", 9999),
+    )
+    desk: list[str] = []
+    mobile: list[str] = []
+    for item in links:
+        href = item.get("href", "#")
+        label = item.get("label", "Lien")
+        aria = ' aria-current="page"' if item.get("key") == current else ""
+        desk.append(f'<li><a href="{esc(href)}"{aria}>{esc(label)}</a></li>')
+        mobile.append(f'<a href="{esc(href)}"{aria}>{esc(label)}</a>')
+    home_suffix = ui.get("brandHomeSuffix", "accueil")
+    return f"""
+<a class="skip-link" href="#contenu">{esc(ui.get('skipLink','Aller au contenu'))}</a>
+<header class="site-header" data-header>
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="{esc(site['brand'])}, {esc(home_suffix)}">
+      <img src="logoMrProd.png" width="44" height="44" alt="" aria-hidden="true">
+      <span><strong>{esc(site['brand'])}</strong><small>{esc(ui.get('brandSubtitle','Maison de production visuelle'))}</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="{esc(ui.get('mainNavAria','Navigation principale'))}"><ul>{''.join(desk)}</ul></nav>
+    <a class="nav-cta" href="{esc(ui.get('navCtaHref','contact.html'))}">{esc(ui.get('navCtaLabel','Demander une proposition'))}</a>
+    <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="{esc(ui.get('menuOpenLabel','Ouvrir le menu'))}"><span></span><span></span></button>
+  </div>
+  <div class="mobile-panel" id="mobile-nav" hidden>
+    <nav aria-label="{esc(ui.get('mobileNavAria','Navigation mobile'))}">{''.join(mobile)}</nav>
+  </div>
+</header>"""
+
+
+def footer(site: dict[str, Any]) -> str:
+    ui = site.get("ui", {})
+    cfg = ui.get("footer", {})
+    links = sorted(
+        (x for x in cfg.get("links", []) if x.get("published", True)),
+        key=lambda x: x.get("position", 9999),
+    )
+    link_html = "".join(
+        f'<a href="{esc(item.get("href","#"))}" class="{"footer-secondary" if item.get("secondary") else ""}">{esc(item.get("label","Lien"))}</a>'
+        for item in links
+    )
+    lightbox = ui.get("lightbox", {})
+    return f"""
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="footer-brand" href="index.html">{esc(site['brand'])}</a>
+      <p>{esc(cfg.get('description', site.get('profession','')))}</p>
+    </div>
+    <div>
+      <h2>{esc(cfg.get('contactTitle','Contact'))}</h2>
+      <a href="mailto:{esc(site['email'])}">{esc(site['email'])}</a>
+      <a href="tel:{esc(site['phoneHref'])}">{esc(site['phoneDisplay'])}</a>
+      <a href="{esc(site['instagramUrl'])}" target="_blank" rel="noopener noreferrer">{esc(cfg.get('instagramPrefix','Instagram'))} {esc(site['instagramLabel'])}</a>
+    </div>
+    <div>
+      <h2>{esc(cfg.get('informationTitle','Informations'))}</h2>
+      {link_html}
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© <span data-year></span> {esc(site['person'])}. {esc(cfg.get('rightsText','Tous droits réservés.'))}</span><a href="#top">{esc(cfg.get('backToTop','Retour en haut ↑'))}</a></div>
+</footer>
+<dialog class="lightbox" data-lightbox aria-label="{esc(lightbox.get('dialogLabel','Agrandissement de l’image'))}">
+  <button type="button" class="lightbox-close" data-lightbox-close aria-label="{esc(lightbox.get('closeLabel','Fermer'))}">×</button>
+  <img data-lightbox-image alt="">
+  <p data-lightbox-caption></p>
+</dialog>
+<script src="assets/js/site.js?v={asset_version('assets/js/site.js')}" defer></script>"""
+
+
+def head(
+    site: dict[str, Any],
+    *,
+    title: str,
+    description: str,
+    path: str,
+    current: str,
+    og_image: str | None = None,
+    robots: str = "index,follow,max-image-preview:large",
+    extra: str = "",
+    theme: str = "atelier",
+) -> str:
+    ui = site.get("ui", {})
+    media_ui = ui.get("media", {})
+    url = canonical(site, path)
+    chosen_image = og_image or ui.get("defaultOgImage", "images/voiture-12.jpg")
+    image_url = canonical(site, chosen_image)
+    language = ui.get("language", "fr")
+    return f"""<!doctype html>
+<html lang="{esc(language)}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <meta name="robots" content="{esc(robots)}">
+  <link rel="canonical" href="{esc(url)}">
+  <link rel="icon" href="logoMrProd.png" type="image/png">
+  <meta name="theme-color" content="{esc(ui.get('themeColor','#0a0a09'))}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <meta property="og:locale" content="{esc(site.get('locale','fr_FR'))}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{esc(site['brand'])}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{esc(url)}">
+  <meta property="og:image" content="{esc(image_url)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{esc(image_url)}">
+  <link rel="stylesheet" href="assets/css/site.css?v={asset_version('assets/css/site.css')}">
+  {extra}
+</head>
+<body id="top" data-page="{esc(current)}" data-theme="{esc(theme)}" data-menu-open-label="{esc(ui.get('menuOpenLabel','Ouvrir le menu'))}" data-menu-close-label="{esc(ui.get('menuCloseLabel','Fermer le menu'))}" data-youtube-title="{esc(media_ui.get('youtubeFallbackTitle','Vidéo YouTube'))}">
+{nav(site, current)}"""
+
+
+def page_end(site: dict[str, Any]) -> str:
+    return footer(site) + "\n</body>\n</html>\n"
+
+
+def professional_schema(site: dict[str, Any], pricing: dict[str, Any] | None = None) -> dict[str, Any]:
+    cfg = site.get("ui", {}).get("schema", {})
+    schema: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": site["brand"],
+        "url": canonical(site, ""),
+        "logo": canonical(site, "logoMrProd.png"),
+        "image": canonical(site, cfg.get("defaultImage", "images/voiture-12.jpg")),
+        "description": site["seo"]["homeDescription"],
+        "email": site["email"],
+        "telephone": site["phoneHref"],
+        "founder": {"@type": "Person", "name": site["person"], "jobTitle": site["profession"]},
+        "areaServed": site["areaServed"],
+        "address": {"@type": "PostalAddress", "addressLocality": cfg.get("addressLocality", "Mandelieu-la-Napoule"), "addressCountry": cfg.get("addressCountry", "FR")},
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": cfg.get("latitude", 43.5464),
+            "longitude": cfg.get("longitude", 6.9381),
+        },
+        "sameAs": [site["instagramUrl"]],
+        "priceRange": cfg.get("priceRange", "€€"),
+    }
+    if pricing:
+        catalogs = []
+        for section in pricing.get("sections", []):
+            niche = next((n for n in site.get("nichePages", []) if n.get("slug") == section.get("id")), None)
+            for item in section.get("items", []):
+                catalogs.append({
+                    "@type": "Offer",
+                    "name": f"{section.get('title','')} — {item.get('name','')}",
+                    "price": item.get("price", ""),
+                    "priceCurrency": "EUR",
+                    "url": canonical(site, (niche["slug"] + ".html") if niche else "tarifs.html"),
+                    "itemOffered": {"@type": "Service", "name": section.get("title", "")},
+                })
+        if catalogs:
+            schema["hasOfferCatalog"] = {
+                "@type": "OfferCatalog",
+                "name": "Tarifs MR Prod",
+                "itemListElement": catalogs,
+            }
+    return schema
+
+
+def breadcrumb_schema(site: dict[str, Any], trail: list[tuple[str, str]]) -> dict[str, Any]:
+    """trail: liste de (label, path) depuis l'accueil jusqu'à la page courante."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": label, "item": canonical(site, path)}
+            for i, (label, path) in enumerate(trail)
+        ],
+    }
+
+
+def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict[str, Any] | None = None) -> str:
+    """Génère l'accueil à partir de sections ordonnables.
+
+    Les anciennes clés restent compatibles, mais l'éditeur peut maintenant masquer,
+    déplacer et ajouter des sections libres sans modifier le code.
+    """
+    image_dimensions = {x["src"]: (x.get("width"), x.get("height"), x.get("alt", "")) for x in gallery}
+
+    def link_button(label: str, href: str, cls: str = "button button-primary") -> str:
+        if not str(label or "").strip() or not str(href or "").strip():
+            return ""
+        return f'<a class="{esc(cls)}" href="{esc(href)}">{esc(label)}</a>'
+
+    def ordered(items: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+        return sorted((x for x in items if x.get("published", True)), key=lambda x: x.get("position", 9999))
+
+    default_sections = [
+        {"id": "hero", "type": "hero", "title": "Message principal", "published": True, "position": 1},
+        {"id": "showreel", "type": "showreel", "title": "Showreel", "published": True, "position": 2},
+        {"id": "services", "type": "services", "title": "Savoir-faire", "published": True, "position": 3},
+        {"id": "about", "type": "about", "title": "À propos", "published": True, "position": 4},
+        {"id": "projects", "type": "projects", "title": "Sélection photo", "published": True, "position": 5},
+        {"id": "process", "type": "process", "title": "Méthode", "published": True, "position": 6},
+        {"id": "final-cta", "type": "finalCta", "title": "Appel à l’action final", "published": True, "position": 7},
+    ]
+    sections = site.get("homeSections") or default_sections
+
+    def render_hero(_: dict[str, Any]) -> str:
+        hero = site.get("hero", {})
+        media_ui = site.get("ui", {}).get("media", {})
+        hero_imgs = []
+        for i, item in enumerate(hero.get("images", [])[:3]):
+            src = item.get("src", "")
+            w, hh, default_alt = image_dimensions.get(src, (1200, 1600, item.get("alt", "")))
+            alt = item.get('alt') or default_alt or item.get('label', 'Réalisation MR Prod')
+            hero_imgs.append(f"""<figure class="hero-shot hero-shot-{i+1}">
+              <button type="button" class="image-button" data-lightbox-src="{esc(src)}" data-lightbox-alt="{esc(alt)}" aria-label="{esc(media_ui.get('enlargePrefix','Agrandir'))} : {esc(alt)}">
+                {image_tag(src, alt, width=w, height=hh, loading='eager', sizes='(max-width: 760px) 78vw, 28vw', fetchpriority='high' if i == 0 else None)}
+              </button>
+              <figcaption>{esc(item.get('label', 'Réalisation'))}</figcaption>
+            </figure>""")
+        tags = ''.join(f'<li>{esc(tag)}</li>' for tag in hero.get('tags', []))
+        actions = link_button(hero.get('primaryCta', ''), hero.get('primaryHref', 'contact.html')) + link_button(hero.get('secondaryCta', ''), hero.get('secondaryHref', 'galerie.html'), 'button button-ghost')
+        return f"""
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">{esc(hero.get('eyebrow', ''))}</p>
+          <h1>{esc(hero.get('title', ''))}</h1>
+          <p class="hero-lead">{esc(hero.get('text', ''))}</p>
+          <div class="hero-actions">{actions}</div>
+          <p class="cta-note">{esc(hero.get('note', ''))}</p>
+          <ul class="tag-list" aria-label="{esc(hero.get('tagsAriaLabel','Domaines d’intervention'))}">{tags}</ul>
+        </div>
+        <div class="hero-gallery" aria-label="{esc(hero.get('galleryAriaLabel','Aperçu des réalisations'))}">{''.join(hero_imgs)}</div>
+      </section>"""
+
+    def render_showreel(_: dict[str, Any]) -> str:
+        show = site.get('showreel', {})
+        video_id = site.get('showreelId', '')
+        return f"""
+      <section class="showreel section-shell" aria-labelledby="showreel-title">
+        <div class="section-heading"><div><p class="eyebrow">{esc(show.get('eyebrow','Film'))}</p><h2 id="showreel-title">{esc(show.get('title','Showreel'))}</h2></div>{link_button((show.get('linkLabel','') + ' →') if show.get('linkLabel') else '', show.get('linkHref','#univers'), 'text-link')}</div>
+        <article class="video-poster" data-youtube="{esc(video_id)}" data-title="{esc(show.get('title','Showreel MR Prod'))}">
+          <img src="https://i.ytimg.com/vi/{esc(video_id)}/maxresdefault.jpg" alt="{esc(show.get('posterAlt','Aperçu du showreel MR Prod'))}" loading="lazy" width="1280" height="720">
+          <button type="button" data-video-play aria-label="{esc(show.get('playLabel','Lire le showreel'))}"><span aria-hidden="true">▶</span><strong>{esc(show.get('playLabel','Lire le showreel'))}</strong></button>
+        </article>
+      </section>"""
+
+    def render_services(_: dict[str, Any]) -> str:
+        cfg = site.get('servicesSection', {})
+        cards = "".join(f"""<article class="service-card theme-{esc(item.get('theme','atelier'))}">
+          <p class="service-index">0{item.get('position','')}</p><h3>{esc(item.get('title',''))}</h3><p>{esc(item.get('text',''))}</p><a href="{esc(item.get('link','#'))}">{esc(item.get('linkLabel','En savoir plus'))} <span aria-hidden="true">↗</span></a>
+        </article>""" for item in ordered(site.get('services', [])))
+        return f"""
+      <section class="services section-shell" id="univers" aria-labelledby="services-title">
+        <div class="section-heading"><div><p class="eyebrow">{esc(cfg.get('eyebrow','Savoir-faire'))}</p><h2 id="services-title">{esc(cfg.get('title','Des contenus adaptés à chaque diffusion.'))}</h2></div></div>
+        <div class="service-grid">{cards}</div>
+      </section>"""
+
+    def render_about(_: dict[str, Any]) -> str:
+        about = site.get('about', {})
+        paragraphs = ''.join(f'<p>{esc(p)}</p>' for p in about.get('paragraphs', []))
+        return f"""
+      <section class="about-strip">
+        <div class="section-shell about-grid"><p class="eyebrow">{esc(about.get('eyebrow','À propos'))}</p><div><h2>{esc(about.get('title',''))}</h2>{paragraphs}</div></div>
+      </section>"""
+
+    def render_projects(_: dict[str, Any]) -> str:
+        cfg = site.get('projectsSection', {})
+        rows = []
+        for project in ordered(site.get('homeProjects', [])):
+            imgs = []
+            for src in project.get('images', []):
+                w, hh, alt = image_dimensions.get(src, (1200, 900, project.get('title', 'Réalisation')))
+                imgs.append(f'<figure>{image_tag(src, alt, width=w, height=hh, sizes="(max-width: 760px) 86vw, 26vw", data_full=True)}</figure>')
+            rows.append(f"""<article class="project-row theme-{esc(project.get('theme','atelier'))}">
+              <div class="project-copy"><p class="eyebrow">{esc(cfg.get('cardEyebrow','Portfolio'))}</p><h3>{esc(project.get('title',''))}</h3><p>{esc(project.get('text',''))}</p><a class="text-link" href="{esc(project.get('link','#'))}">{esc(cfg.get('cardLinkLabel','Voir la série'))} <span aria-hidden="true">→</span></a></div>
+              <div class="project-images">{''.join(imgs)}</div>
+            </article>""")
+        return f"""
+      <section class="projects section-shell" aria-labelledby="projects-title">
+        <div class="section-heading"><div><p class="eyebrow">{esc(cfg.get('eyebrow','Sélection photo'))}</p><h2 id="projects-title">{esc(cfg.get('title','Quelques univers.'))}</h2></div>{link_button((cfg.get('linkLabel','') + ' →') if cfg.get('linkLabel') else '', cfg.get('linkHref','#univers'), 'text-link')}</div>
+        <div class="project-list">{''.join(rows)}</div>
+      </section>"""
+
+    def render_process(_: dict[str, Any]) -> str:
+        cfg = site.get('processSection', {})
+        steps = ''.join(f"""<li><span>{esc(step.get('number',''))}</span><div><h3>{esc(step.get('title',''))}</h3><p>{esc(step.get('text',''))}</p></div></li>""" for step in ordered(site.get('process', [])))
+        return f"""
+      <section class="process section-shell" aria-labelledby="process-title">
+        <div class="section-heading"><div><p class="eyebrow">{esc(cfg.get('eyebrow','Méthode'))}</p><h2 id="process-title">{esc(cfg.get('title','Un processus clair, de l’idée à la livraison.'))}</h2></div></div>
+        <ol>{steps}</ol>
+      </section>"""
+
+    def render_final_cta(_: dict[str, Any]) -> str:
+        cta = site.get('finalCta', {})
+        return f"""
+      <section class="final-cta section-shell"><p class="eyebrow">{esc(cta.get('eyebrow','Votre projet'))}</p><h2>{esc(cta.get('title','Créons un contenu qui vous ressemble.'))}</h2><p>{esc(cta.get('text',''))}</p>{link_button(cta.get('ctaLabel','Obtenir un devis'), cta.get('ctaHref','contact.html'))}</section>"""
+
+    def render_custom(section: dict[str, Any]) -> str:
+        style = section.get('style', 'dark')
+        text = ''.join(f'<p>{esc(p)}</p>' for p in str(section.get('text','')).splitlines() if p.strip())
+        return f"""
+      <section class="custom-section custom-section-{esc(style)} section-shell">
+        <div class="section-heading"><div><p class="eyebrow">{esc(section.get('eyebrow',''))}</p><h2>{esc(section.get('title',''))}</h2></div></div>
+        <div class="custom-section-body">{text}{link_button(section.get('ctaLabel',''), section.get('ctaHref',''))}</div>
+      </section>"""
+
+    renderers = {
+        'hero': render_hero,
+        'showreel': render_showreel,
+        'services': render_services,
+        'about': render_about,
+        'projects': render_projects,
+        'process': render_process,
+        'finalCta': render_final_cta,
+        'custom': render_custom,
+    }
+    body = []
+    for section in ordered(sections):
+        renderer = renderers.get(section.get('type'))
+        if renderer:
+            body.append(renderer(section))
+
+    extra = json_ld(professional_schema(site, pricing))
+    return head(site, title=site["seo"]["homeTitle"], description=site["seo"]["homeDescription"], path="", current="home", extra=extra) + "\n<main id=\"contenu\">\n" + "\n".join(body) + "\n</main>\n" + page_end(site)
+
+def gallery_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> str:
+    page = site.get("pages", {}).get("gallery", {})
+    media_ui = site.get("ui", {}).get("media", {})
+    published = sorted((x for x in gallery if x.get("published", True)), key=lambda x: x.get("position", 0))
+    cats: list[tuple[str, str]] = []
+    for item in published:
+        pair = (item["category"], item.get("categoryLabel", item["category"]))
+        if pair not in cats:
+            cats.append(pair)
+    filters = [f'<button class="filter active" type="button" data-filter="all" aria-pressed="true">{esc(media_ui.get("allFilter","Tout"))}</button>']
+    filters += [f'<button class="filter" type="button" data-filter="{esc(cid)}" aria-pressed="false">{esc(label)}</button>' for cid, label in cats]
+    cards = []
+    for i, item in enumerate(published):
+        cards.append(f"""<figure class="gallery-card" data-category="{esc(item['category'])}">
+          <button type="button" class="image-button" data-lightbox-src="{esc((image_variants(item['src'])[-1][0] if image_variants(item['src']) else item['src']))}" data-lightbox-alt="{esc(item['alt'])}" aria-label="{esc(media_ui.get('enlargePrefix','Agrandir'))} : {esc(item['alt'])}">
+            {image_tag(item['src'], item['alt'], width=item.get('width'), height=item.get('height'), loading='eager' if i < 4 else 'lazy', sizes='(max-width: 640px) 94vw, (max-width: 1000px) 48vw, 32vw')}
+          </button>
+          <figcaption><span>{esc(item.get('categoryLabel', item['category']))}</span><span class="sr-only"> — {esc(item['alt'])}</span></figcaption>
+        </figure>""")
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": site["seo"]["galleryTitle"], "url": canonical(site, "galerie.html"), "description": site["seo"]["galleryDescription"]}
+    return head(site, title=site["seo"]["galleryTitle"], description=site["seo"]["galleryDescription"], path="galerie.html", current="gallery", extra=json_ld(schema)) + f"""
+<main id="contenu" class="page-main">
+  <header class="page-hero section-shell"><p class="eyebrow">{esc(page.get('eyebrow','Photographie'))}</p><h1>{esc(page.get('title','Galerie photo'))}</h1><p>{esc(page.get('text',''))}</p></header>
+  <section class="section-shell gallery-section" aria-label="{esc(page.get('sectionAriaLabel','Réalisations photographiques'))}">
+    <div class="filters" data-filters>{''.join(filters)}</div>
+    <p class="result-count" aria-live="polite"><span data-result-count>{len(cards)}</span> {esc(page.get('resultLabel','photographies affichées'))}</p>
+    <div class="masonry" data-gallery>{''.join(cards)}</div>
+    <p class="empty-message" data-empty hidden>{esc(page.get('emptyMessage','Aucune photographie dans cette catégorie.'))}</p>
+  </section>
+  <section class="final-cta section-shell"><p class="eyebrow">{esc(page.get('ctaEyebrow','Shooting'))}</p><h2>{esc(page.get('ctaTitle',''))}</h2><p>{esc(page.get('ctaText',''))}</p><a class="button button-primary" href="{esc(page.get('ctaHref','contact.html'))}">{esc(page.get('ctaLabel',''))}</a></section>
+</main>
+""" + page_end(site)
+
+
+def video_thumb(video_id: str) -> str:
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
+
+def videos_page(site: dict[str, Any], videos: list[dict[str, Any]]) -> str:
+    page = site.get("pages", {}).get("videos", {})
+    media_ui = site.get("ui", {}).get("media", {})
+    labels = site.get("mediaCategoryLabels", {"event": "Événementiel haut de gamme", "sportmecanique": "Sports mécaniques", "immobilier": "Immobilier de prestige", "interview": "Interview", "drone": "Drone", "publicite": "Publicité", "social": "Réseaux sociaux"})
+    published = sorted((v for v in videos if v.get("published", True)), key=lambda x: x.get("position", 0))
+    cats=[]
+    for v in published:
+        pair=(v['category'],labels.get(v['category'],v['category'].replace('-',' ').title()))
+        if pair not in cats: cats.append(pair)
+    filters=[f'<button class="filter active" type="button" data-filter="all" aria-pressed="true">{esc(media_ui.get("allFilter","Tout"))}</button>']+[f'<button class="filter" type="button" data-filter="{esc(c)}" aria-pressed="false">{esc(l)}</button>' for c,l in cats]
+    cards=[]
+    for v in published:
+        layout = v.get('layout','standard')
+        cls = ' video-card-vertical' if 'vertical' in layout else ''
+        cards.append(f"""<article class="video-card{cls}" data-category="{esc(v['category'])}">
+          <div class="video-poster" data-youtube="{esc(v['id'])}" data-title="{esc(v['title'])}">
+            <img src="{esc(video_thumb(v['id']))}" alt="{esc(media_ui.get('videoPreviewPrefix','Aperçu vidéo'))} : {esc(v['title'])}" loading="lazy" width="480" height="360">
+            <button type="button" data-video-play aria-label="{esc(media_ui.get('playPrefix','Lire'))} : {esc(v['title'])}"><span aria-hidden="true">▶</span></button>
+          </div>
+          <div class="video-card-copy"><p>{esc(labels.get(v['category'], v['category']))}</p><h2>{esc(v['title'])}</h2></div>
+        </article>""")
+    graph=[{"@type":"CollectionPage","name":site['seo']['videoTitle'],"url":canonical(site,'galerie-video.html'),"description":site['seo']['videoDescription']}]
+    for video in published:
+        graph.append({"@type":"VideoObject","name":video.get('title',''),"description":video.get('description', video.get('title','')),"thumbnailUrl":video_thumb(video.get('id','')),"embedUrl":f"https://www.youtube-nocookie.com/embed/{video.get('id','')}","contentUrl":f"https://www.youtube.com/watch?v={video.get('id','')}"})
+    schema={"@context":"https://schema.org","@graph":graph}
+    return head(site,title=site['seo']['videoTitle'],description=site['seo']['videoDescription'],path='galerie-video.html',current='videos',extra=json_ld(schema))+f"""
+<main id="contenu" class="page-main">
+  <header class="page-hero section-shell"><p class="eyebrow">{esc(page.get('eyebrow','Vidéo'))}</p><h1>{esc(page.get('title','Films & aftermovies'))}</h1><p>{esc(page.get('text',''))}</p></header>
+  <section class="section-shell video-section"><div class="filters" data-filters>{''.join(filters)}</div><p class="result-count" aria-live="polite"><span data-result-count>{len(cards)}</span> {esc(page.get('resultLabel','films affichés'))}</p><div class="video-grid" data-gallery>{''.join(cards)}</div><p class="empty-message" data-empty hidden>{esc(page.get('emptyMessage','Aucune vidéo dans cette catégorie.'))}</p></section>
+  <section class="final-cta section-shell"><p class="eyebrow">{esc(page.get('ctaEyebrow','Production'))}</p><h2>{esc(page.get('ctaTitle',''))}</h2><p>{esc(page.get('ctaText',''))}</p><a class="button button-primary" href="{esc(page.get('ctaHref','contact.html'))}">{esc(page.get('ctaLabel',''))}</a></section>
+</main>
+"""+page_end(site)
+
+
+def niche_page(site: dict[str, Any], niche: dict[str, Any], gallery: list[dict[str, Any]], videos: list[dict[str, Any]], pricing: dict[str, Any]) -> str:
+    slug = niche["slug"]
+    category = niche["category"]
+    theme = niche.get("theme", "atelier")
+    current = {"real-estate": "immobilier", "motorsport": "sport", "event": "evenementiel"}.get(theme, "")
+    media_ui = site.get("ui", {}).get("media", {})
+    niche_ui = site.get("ui", {}).get("niche", {})
+    photos = [x for x in sorted(gallery, key=lambda x: x.get("position", 0)) if x.get("published", True) and x.get("category") == category]
+    vids = [x for x in sorted(videos, key=lambda x: x.get("position", 0)) if x.get("published", True) and x.get("category") == category]
+
+    configured_stars = niche.get("starImages", [])[:3]
+    fallback_stars = [{"src": x.get("src", ""), "alt": x.get("alt", ""), "label": x.get("categoryLabel", "Signature")} for x in photos[:3]]
+    niche_og_image = (configured_stars[0].get("src") if configured_stars and configured_stars[0].get("src") else (fallback_stars[0].get("src") if fallback_stars and fallback_stars[0].get("src") else None))
+    stars: list[str] = []
+    for index in range(3):
+        item = configured_stars[index] if index < len(configured_stars) else (fallback_stars[index] if index < len(fallback_stars) else {})
+        src = item.get("src", "")
+        alt = item.get("alt", "Image signature MR Prod")
+        label = item.get("label", f"Signature {index + 1:02d}")
+        image_html = image_tag(src, alt, width=item.get("width"), height=item.get("height"), loading="eager", sizes="(max-width: 760px) 82vw, 34vw", fetchpriority="high" if index == 0 else None) if src else ""
+        missing = " is-missing" if not src else ""
+        if src:
+            image_html = f'<button type="button" class="image-button" data-lightbox-src="{esc(src)}" data-lightbox-alt="{esc(alt)}" aria-label="{esc(media_ui.get("enlargePrefix","Agrandir"))} : {esc(alt)}">{image_html}</button>'
+        stars.append(f'<figure class="niche-star niche-star-{index + 1}{missing}">{image_html}<figcaption>{esc(label)}</figcaption></figure>')
+
+    media: list[tuple[str, dict[str, Any]]] = []
+    pi = vi = 0
+    pattern = ("photo", "video", "photo", "photo", "video")
+    while pi < len(photos) or vi < len(vids):
+        progressed = False
+        for kind in pattern:
+            if kind == "photo" and pi < len(photos):
+                media.append(("photo", photos[pi])); pi += 1; progressed = True
+            elif kind == "video" and vi < len(vids):
+                media.append(("video", vids[vi])); vi += 1; progressed = True
+        if not progressed:
+            break
+
+    cards: list[str] = []
+    for index, (kind, item) in enumerate(media):
+        size = " media-card-wide" if index % 7 in (1, 5) else ""
+        if kind == "photo":
+            cards.append(f'''<figure class="media-card media-card-photo{size}">
+              <button type="button" class="image-button" data-lightbox-src="{esc(item['src'])}" data-lightbox-alt="{esc(item['alt'])}" aria-label="{esc(media_ui.get('enlargePrefix','Agrandir'))} : {esc(item['alt'])}">
+                {image_tag(item['src'], item['alt'], width=item.get('width'), height=item.get('height'), loading='eager' if index < 3 else 'lazy', sizes='(max-width: 720px) 94vw, 42vw')}
+              </button>
+              <figcaption><span>{esc(media_ui.get('photoLabel','Photographie'))}</span><small>{esc(item.get('alt',''))}</small></figcaption>
+            </figure>''')
+        else:
+            vertical = " media-card-vertical" if "vertical" in item.get("layout", "") else ""
+            cards.append(f'''<article class="media-card media-card-video{size}{vertical}">
+              <div class="video-poster" data-youtube="{esc(item['id'])}" data-title="{esc(item['title'])}">
+                <img src="{esc(video_thumb(item['id']))}" alt="{esc(media_ui.get('videoPreviewPrefix','Aperçu vidéo'))} : {esc(item['title'])}" loading="lazy" width="480" height="360">
+                <button type="button" data-video-play aria-label="{esc(media_ui.get('playPrefix','Lire'))} : {esc(item['title'])}"><span aria-hidden="true">▶</span><strong>{esc(niche.get('videoButtonLabel', media_ui.get('videoButtonLabel','Voir le film')))}</strong></button>
+              </div>
+              <div class="media-video-copy"><span>{esc(media_ui.get('videoLabel','Film'))}</span><h3>{esc(item['title'])}</h3></div>
+            </article>''')
+
+    values = ''.join(f'<li>{esc(value)}</li>' for value in niche.get('values', []))
+    other_cards: list[str] = []
+    for other in site.get('nichePages', []):
+        if other.get('slug') == slug:
+            continue
+        other_cards.append(f'''<a class="other-universe theme-{esc(other.get('theme','atelier'))}" href="{esc(other['slug'])}.html"><strong>{esc(other.get('navLabel', other.get('eyebrow','')))}</strong><em>{esc(niche_ui.get('otherCardLabel','Explorer →'))}</em></a>''')
+
+    price_section = next((section for section in pricing.get('sections', []) if section.get('id') == slug), None)
+    price_cards: list[str] = []
+    if price_section:
+        for item in price_section.get('items', []):
+            preview = ''.join(f'<li>{esc(detail)}</li>' for detail in item.get('details', [])[:3])
+            price_cards.append(f'<article class="price-card compact-price-card"><div><p class="price-name">{esc(item.get("name",""))}</p><p class="price-value">{esc(item.get("price",""))}</p></div><ul>{preview}</ul><a class="button button-ghost" href="contact.html?service={esc(niche.get("navLabel",niche["eyebrow"]))}&amp;pack={esc(item.get("name",""))}">{esc(site.get("ui",{}).get("pricing",{}).get("packButtonLabel","Demander ce pack"))}</a></article>')
+    pricing_block = f'<section class="pricing-section niche-pricing section-shell"><div class="section-heading"><div><p class="eyebrow">{esc(niche.get("pricingEyebrow","Tarifs dédiés"))}</p><h2>{esc(niche.get("pricingTitle",""))}</h2></div><p>{esc(niche.get("pricingText",""))}</p></div><div class="pricing-grid">{"".join(price_cards)}</div><p class="pricing-more"><a class="text-link" href="tarifs.html">{esc(niche.get("pricingButtonLabel","Voir le détail des tarifs"))} →</a></p></section>' if price_cards else ''
+
+    graph = [{"@type":"Service","name":niche['eyebrow'],"provider":{"@type":"ProfessionalService","name":site['brand'],"url":canonical(site,'')},"areaServed":site['areaServed'],"description":niche['description'],"url":canonical(site,slug+'.html')}]
+    graph.append(breadcrumb_schema(site, [("Accueil", ""), (niche.get('navLabel', niche['eyebrow']), slug + ".html")]))
+    faq_items = niche.get('faqItems', [])
+    if faq_items:
+        graph.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":item.get('question',''),"acceptedAnswer":{"@type":"Answer","text":item.get('answer','')}} for item in faq_items]})
+    for video in vids:
+        graph.append({"@type":"VideoObject","name":video.get('title',''),"description":video.get('description', video.get('title','')),"thumbnailUrl":video_thumb(video.get('id','')),"embedUrl":f"https://www.youtube-nocookie.com/embed/{video.get('id','')}","contentUrl":f"https://www.youtube.com/watch?v={video.get('id','')}"})
+    schema = {"@context":"https://schema.org","@graph":graph}
+    faq_rows = ''.join(f'<details><summary>{esc(item.get("question",""))}</summary><p>{esc(item.get("answer",""))}</p></details>' for item in faq_items)
+    faq_block = f'<section class="faq niche-faq section-shell"><div class="section-heading"><div><p class="eyebrow">{esc(niche.get("faqEyebrow","Questions fréquentes"))}</p><h2>{esc(niche.get("faqTitle","Préparer votre projet."))}</h2></div></div><div class="faq-list">{faq_rows}</div></section>' if faq_rows else ''
+    seo_title = niche.get('seoTitle', f"{niche['eyebrow']} | {site['brand']}")
+    return head(site,title=seo_title,description=niche['description'],path=slug+'.html',current=current,og_image=niche_og_image,extra=json_ld(schema),theme=theme)+f'''
+<main id="contenu" class="page-main universe-page niche-page">
+  <section class="niche-hero section-shell">
+    <div class="niche-hero-copy">
+      <p class="eyebrow">{esc(niche['eyebrow'])}</p>
+      <h1>{esc(niche['title'])}</h1>
+      <p class="niche-hero-lead">{esc(niche.get('heroText', niche.get('description','')))}</p>
+      <ul class="niche-values">{values}</ul>
+      <a class="button button-primary" href="contact.html?service={esc(niche.get('navLabel',niche['eyebrow']))}">{esc(niche.get('heroCtaLabel', niche.get('ctaLabel', niche_ui.get('ctaLabel','Demander une proposition'))))}</a>
+    </div>
+    <div class="niche-star-gallery" aria-label="{esc(niche.get('starGalleryAriaLabel','Trois réalisations signatures'))}">{''.join(stars)}</div>
+  </section>
+  <section class="niche-editorial section-shell">
+    <div><p class="eyebrow">{esc(niche.get('introEyebrow','Approche'))}</p><h2>{esc(niche.get('introTitle','Une direction artistique pensée pour vos objectifs.'))}</h2></div>
+    <p>{esc(niche['intro'])}</p>
+  </section>
+  <section class="portfolio-mixed mixed-portfolio section-shell">
+    <div class="section-heading"><div><p class="eyebrow">{esc(niche.get('portfolioEyebrow','Portfolio'))}</p><h2>{esc(niche.get('portfolioTitle','Photographies et films réunis.'))}</h2></div><p>{esc(niche.get('portfolioText',''))}</p></div>
+    <div class="mixed-media-grid">{''.join(cards)}</div>
+  </section>
+  {pricing_block}
+  {faq_block}
+  <section class="final-cta section-shell"><p class="eyebrow">{esc(niche.get('ctaEyebrow', niche_ui.get('ctaEyebrow','Projet privé')))}</p><h2>{esc(niche['cta'])}</h2><p>{esc(niche.get('ctaText', niche_ui.get('ctaText','')))}</p><a class="button button-primary" href="contact.html?service={esc(niche.get('navLabel', niche['eyebrow']))}">{esc(niche.get('ctaLabel', niche_ui.get('ctaLabel','Demander une proposition')))}</a></section>
+  <section class="other-universes section-shell"><div class="section-heading"><div><p class="eyebrow">{esc(niche.get('otherEyebrow', niche_ui.get('otherEyebrow','Autres univers')))}</p><h2>{esc(niche.get('otherTitle', niche_ui.get('otherTitle','Poursuivre l’exploration.')))}</h2></div></div><div class="other-universe-grid">{''.join(other_cards)}</div></section>
+</main>
+'''+page_end(site)
+
+def pricing_page(site: dict[str, Any], pricing: dict[str, Any]) -> str:
+    page = site.get('pages', {}).get('pricing', {})
+    pricing_ui = site.get('ui', {}).get('pricing', {})
+    sections=[]
+    for section in pricing['sections']:
+        items=[]
+        for item in section['items']:
+            details=''.join(f'<li>{esc(x)}</li>' for x in item.get('details', []))
+            tags=''.join(f'<span>{esc(x)}</span>' for x in item.get('tags', []))
+            items.append(f"""<article class="price-card"><div><p class="price-name">{esc(item['name'])}</p><p class="price-value">{esc(item['price'])}</p></div><ul>{details}</ul><div class="price-tags">{tags}</div><a class="button button-ghost" href="contact.html?pack={esc(item['name'])}">{esc(pricing_ui.get('packButtonLabel','Demander ce pack'))}</a></article>""")
+        sections.append(f"""<section class="pricing-section section-shell"><div class="section-heading"><div><p class="eyebrow">{esc(section.get('subtitle',''))}</p><h2>{esc(section['title'])}</h2></div></div><div class="pricing-grid">{''.join(items)}</div></section>""")
+    travel=pricing.get('travel',{})
+    intro = page.get('intro', pricing.get('meta',{}).get('noteShort',''))
+    breadcrumb = json_ld(breadcrumb_schema(site, [("Accueil", ""), ("Tarifs", "tarifs.html")]))
+    return head(site,title=site['seo']['pricingTitle'],description=site['seo']['pricingDescription'],path='tarifs.html',current='pricing',extra=breadcrumb)+f"""
+<main id="contenu" class="page-main">
+  <header class="page-hero section-shell"><p class="eyebrow">{esc(page.get('eyebrow','Tarifs indicatifs'))}</p><h1>{esc(page.get('title','Trois univers, trois niveaux d’exigence.'))}</h1><p>{esc(intro)}</p><div class="pricing-note"><strong>{esc(page.get('highlightLabel','À retenir'))}</strong><span>{esc(travel.get('included',''))} {esc(travel.get('extra',''))}</span></div></header>
+  {''.join(sections)}
+  <section class="pricing-delivery section-shell"><p>{esc(travel.get('delivery',''))}</p></section>
+  <section class="final-cta section-shell"><p class="eyebrow">{esc(page.get('ctaEyebrow','Sur mesure'))}</p><h2>{esc(page.get('ctaTitle',''))}</h2><p>{esc(page.get('ctaText',''))}</p><a class="button button-primary" href="{esc(page.get('ctaHref','contact.html'))}">{esc(page.get('ctaLabel',''))}</a></section>
+</main>
+"""+page_end(site)
+
+
+def contact_page(site: dict[str, Any]) -> str:
+    page=site.get('pages',{}).get('contact',{})
+    form=page.get('form',{})
+    direct=page.get('directLabels',{})
+    options=''.join(f'<option>{esc(x)}</option>' for x in page.get('services',[]))
+    budget_options=''.join(f'<option>{esc(x)}</option>' for x in page.get('budgets',[]))
+    consent = esc(form.get('consentText',''))
+    privacy_label = esc(form.get('privacyLinkLabel','politique de confidentialité'))
+    if privacy_label and privacy_label in consent:
+        consent = consent.replace(privacy_label, f'<a href="confidentialite.html">{privacy_label}</a>', 1)
+    breadcrumb = json_ld(breadcrumb_schema(site, [("Accueil", ""), ("Contact", "contact.html")]))
+    return head(site,title=site['seo']['contactTitle'],description=site['seo']['contactDescription'],path='contact.html',current='contact',extra=breadcrumb)+f"""
+<main id="contenu" class="page-main">
+  <section class="contact-layout section-shell">
+    <div class="contact-intro"><p class="eyebrow">{esc(page.get('eyebrow','Contact'))}</p><h1>{esc(page.get('title','Parlons de votre projet.'))}</h1><p>{esc(page.get('text',''))}</p><div class="direct-contact"><a href="mailto:{esc(site['email'])}"><span>{esc(direct.get('email','Email'))}</span>{esc(site['email'])}</a><a href="tel:{esc(site['phoneHref'])}"><span>{esc(direct.get('phone','Téléphone'))}</span>{esc(site['phoneDisplay'])}</a><a href="{esc(site['instagramUrl'])}" target="_blank" rel="noopener noreferrer"><span>{esc(direct.get('instagram','Instagram'))}</span>{esc(site['instagramLabel'])}</a></div></div>
+    <form class="contact-form" action="{esc(site['formEndpoint'])}" method="post" data-contact-form>
+      <input type="hidden" name="_next" value="{esc(canonical(site,'thanks.html'))}"><input type="hidden" name="_subject" value="{esc(page.get('formSubject',''))}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_autoresponse" value="{esc(page.get('autoResponse',''))}"><input type="hidden" name="pack" value=""><input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-grid"><label>{esc(form.get('nameLabel','Nom et prénom'))}<input type="text" name="name" autocomplete="name" required maxlength="100"></label><label>{esc(form.get('emailLabel','Email'))}<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label>{esc(form.get('phoneLabel','Téléphone'))} <small>{esc(form.get('optionalLabel','optionnel'))}</small><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label><label>{esc(form.get('serviceLabel','Type de prestation'))}<select name="service" required><option value="">{esc(form.get('serviceEmpty','Choisir…'))}</option>{options}</select></label><label>{esc(form.get('deadlineLabel','Date ou délai souhaité'))}<input type="text" name="delai" placeholder="{esc(form.get('deadlinePlaceholder',''))}" maxlength="80"></label><label>{esc(form.get('budgetLabel','Budget estimé'))} <small>{esc(form.get('optionalLabel','optionnel'))}</small><select name="budget"><option value="">{esc(form.get('budgetEmpty','Non défini'))}</option>{budget_options}</select></label><label class="form-full">{esc(form.get('messageLabel','Votre projet'))}<textarea name="message" required maxlength="2500" rows="8" placeholder="{esc(form.get('messagePlaceholder',''))}"></textarea><small><span data-char-count>0</span>/2500</small></label></div>
+      <label class="consent"><input type="checkbox" required name="consentement" value="Oui"><span>{consent}</span></label>
+      <button class="button button-primary" type="submit">{esc(form.get('submitLabel','Envoyer la demande'))}</button><p class="form-note">{esc(page.get('formNote',''))}</p>
+    </form>
+  </section>
+</main>
+"""+page_end(site)
+
+
+def creation_site_page(site: dict[str, Any]) -> str:
+    page = site.get('pages', {}).get('creationSite', {})
+    form = page.get('form', {})
+    features = page.get('features', [])
+    feature_html = ''.join(f'<li>{esc(item)}</li>' for item in features)
+    type_options = ''.join(f'<option>{esc(x)}</option>' for x in form.get('siteTypes', []))
+    budget_options = ''.join(f'<option>{esc(x)}</option>' for x in form.get('budgets', []))
+    breadcrumb = json_ld(breadcrumb_schema(site, [("Accueil", ""), ("Création de site", "creation-site.html")]))
+    return head(site,title=site['seo'].get('creationTitle',''),description=site['seo'].get('creationDescription',''),path='creation-site.html',current='',extra=breadcrumb)+f"""
+<main id="contenu" class="page-main"><section class="contact-layout section-shell"><div class="contact-intro"><p class="eyebrow">{esc(page.get('eyebrow','Création web'))}</p><h1>{esc(page.get('title',''))}</h1><p>{esc(page.get('text',''))}</p><ul class="feature-list">{feature_html}</ul></div>
+<form class="contact-form" action="{esc(site['websiteFormEndpoint'])}" method="post" data-contact-form><input type="hidden" name="_next" value="{esc(canonical(site,'thanks.html'))}"><input type="hidden" name="_subject" value="{esc(page.get('formSubject',''))}"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="form-grid"><label>{esc(form.get('nameLabel','Nom et prénom'))}<input name="nom" required autocomplete="name" maxlength="100"></label><label>{esc(form.get('emailLabel','Email'))}<input type="email" name="email" required autocomplete="email" maxlength="160"></label><label>{esc(form.get('phoneLabel','Téléphone'))} <small>{esc(form.get('optionalLabel','optionnel'))}</small><input name="telephone" type="tel" autocomplete="tel" maxlength="30"></label><label>{esc(form.get('locationLabel','Localisation'))}<input name="localisation" placeholder="{esc(form.get('locationPlaceholder',''))}" maxlength="100"></label><label>{esc(form.get('siteTypeLabel','Type de site'))}<select name="type_site" required><option value="">{esc(form.get('siteTypeEmpty','Choisir…'))}</option>{type_options}</select></label><label>{esc(form.get('budgetLabel','Budget estimé'))}<select name="budget"><option value="">{esc(form.get('budgetEmpty','Non défini'))}</option>{budget_options}</select></label><label>{esc(form.get('pagesLabel','Nombre de pages'))}<input name="nb_pages" placeholder="{esc(form.get('pagesPlaceholder',''))}" maxlength="30"></label><label>{esc(form.get('deadlineLabel','Délai souhaité'))}<input name="delai" placeholder="{esc(form.get('deadlinePlaceholder',''))}" maxlength="80"></label><label class="form-full">{esc(form.get('featuresLabel','Fonctionnalités souhaitées'))}<input name="fonctionnalites" placeholder="{esc(form.get('featuresPlaceholder',''))}" maxlength="300"></label><label class="form-full">{esc(form.get('inspirationLabel','Liens d’inspiration'))}<input name="inspirations" placeholder="{esc(form.get('inspirationPlaceholder',''))}" maxlength="500"></label><label class="form-full">{esc(form.get('detailsLabel','Votre besoin'))}<textarea name="details" required maxlength="2500" rows="8" placeholder="{esc(form.get('detailsPlaceholder',''))}"></textarea><small><span data-char-count>0</span>/2500</small></label></div><label class="consent"><input type="checkbox" required name="consentement" value="Oui"><span>{esc(form.get('consentText',''))}</span></label><button class="button button-primary" type="submit">{esc(page.get('buttonLabel',''))}</button></form></section></main>
+"""+page_end(site)
+
+
+def simple_page(site: dict[str, Any], *, title: str, description: str, path: str, page: dict[str, Any], robots: str='index,follow') -> str:
+    sections = ''.join(f'<h2>{esc(item.get("title",""))}</h2><p>{esc(item.get("text",""))}</p>' for item in page.get('sections', []))
+    intro = f'<p>{esc(page.get("intro",""))}</p>' if page.get('intro') else ''
+    date = f'<p class="legal-date">{esc(page.get("lastUpdatedLabel",""))} : {esc(page.get("lastUpdated",""))}.</p>' if page.get('lastUpdated') else ''
+    return head(site,title=title,description=description,path=path,current='',robots=robots)+f'<main id="contenu" class="page-main"><article class="legal section-shell"><p class="eyebrow">{esc(page.get("eyebrow",""))}</p><h1>{esc(page.get("title",""))}</h1>{intro}{sections}{date}</article></main>'+page_end(site)
+
+
+def static_pages(site: dict[str, Any]) -> dict[str, str]:
+    pages=site.get('pages',{})
+    seo=site.get('seo',{})
+    privacy=pages.get('privacy',{})
+    legal=pages.get('legal',{})
+    thanks=pages.get('thanks',{})
+    notfound=pages.get('notFound',{})
+    redirect_cfg=pages.get('redirect',{})
+    thanks_body=f"""<main id="contenu" class="page-main"><section class="message-page section-shell"><p class="eyebrow">{esc(thanks.get('eyebrow',''))}</p><h1>{esc(thanks.get('title',''))}</h1><p>{esc(thanks.get('text',''))}</p><a class="button button-primary" href="{esc(thanks.get('buttonHref','index.html'))}">{esc(thanks.get('buttonLabel',''))}</a></section></main>"""
+    thanks_page=head(site,title=seo.get('thanksTitle',''),description=seo.get('thanksDescription',''),path='thanks.html',current='',robots='noindex,follow')+thanks_body+page_end(site)
+    notfound_body=f"""<main id="contenu" class="page-main"><section class="message-page section-shell"><p class="eyebrow">{esc(notfound.get('eyebrow',''))}</p><h1>{esc(notfound.get('title',''))}</h1><p>{esc(notfound.get('text',''))}</p><a class="button button-primary" href="{esc(notfound.get('buttonHref','index.html'))}">{esc(notfound.get('buttonLabel',''))}</a></section></main>"""
+    page404=head(site,title=seo.get('notFoundTitle',''),description=seo.get('notFoundDescription',''),path='404.html',current='',robots='noindex,follow')+notfound_body+page_end(site)
+    target=redirect_cfg.get('target','creation-site.html')
+    language=site.get('ui',{}).get('language','fr')
+    redirect=f"""<!doctype html><html lang="{esc(language)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{esc(canonical(site,target))}"><meta http-equiv="refresh" content="0;url={esc(target)}"><title>{esc(redirect_cfg.get('title','Redirection'))}</title></head><body><p>{esc(redirect_cfg.get('text',''))} <a href="{esc(target)}">{esc(redirect_cfg.get('linkLabel',''))}</a>.</p></body></html>"""
+    return {
+        'confidentialite.html': simple_page(site,title=seo.get('privacyTitle',''),description=seo.get('privacyDescription',''),path='confidentialite.html',page=privacy),
+        'mentions-legales.html': simple_page(site,title=seo.get('legalTitle',''),description=seo.get('legalDescription',''),path='mentions-legales.html',page=legal),
+        'thanks.html': thanks_page,
+        '404.html': page404,
+        'contact-createur.html': redirect,
+    }
+
+
+def validate_content(site: dict[str, Any], gallery: list[dict[str, Any]], videos: list[dict[str, Any]], pricing: dict[str, Any]) -> None:
+    """Bloque la génération lorsqu’un contenu essentiel rendrait le site incomplet."""
+    errors: list[str] = []
+    photo_free_package = (PUBLIC / "images" / "LISEZ-MOI.txt").exists()
+    if not str(site.get("baseUrl", "")).startswith("https://"):
+        errors.append("L’adresse du site doit commencer par https://")
+    if "@" not in str(site.get("email", "")):
+        errors.append("L’adresse email générale semble invalide")
+
+    seen_ids: set[str] = set()
+    for index, item in enumerate(gallery, 1):
+        ident = str(item.get("id", "")).strip()
+        if not ident:
+            errors.append(f"Photo {index} : identifiant manquant")
+        elif ident in seen_ids:
+            errors.append(f"Photo {index} : identifiant dupliqué ({ident})")
+        seen_ids.add(ident)
+        src = str(item.get("src", ""))
+        if (not src or not (PUBLIC / src).exists()) and not photo_free_package:
+            errors.append(f"Photo {index} : fichier introuvable ({src or 'non renseigné'})")
+        if item.get("published", True) and not str(item.get("alt", "")).strip():
+            errors.append(f"Photo {index} : texte alternatif manquant")
+        if not str(item.get("category", "")).strip():
+            errors.append(f"Photo {index} : catégorie manquante")
+
+    for index, video in enumerate(videos, 1):
+        video_id = str(video.get("id", "")).strip()
+        if video.get("published", True) and not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+            errors.append(f"Vidéo {index} : identifiant YouTube invalide ({video_id or 'vide'})")
+        if video.get("published", True) and not str(video.get("title", "")).strip():
+            errors.append(f"Vidéo {index} : titre manquant")
+
+    for project in site.get("homeProjects", []):
+        if not project.get("published", True):
+            continue
+        for src in project.get("images", []):
+            if not (PUBLIC / str(src)).exists() and not photo_free_package:
+                errors.append(f"Accueil / {project.get('title', 'univers')} : image introuvable ({src})")
+
+    sections = pricing.get("sections", [])
+    if not sections:
+        errors.append("Aucune section tarifaire n’est définie")
+    for section in sections:
+        if not str(section.get("title", "")).strip():
+            errors.append("Une section tarifaire n’a pas de titre")
+        for item in section.get("items", []):
+            if not str(item.get("name", "")).strip():
+                errors.append(f"Section {section.get('title', '')} : un pack n’a pas de nom")
+
+    if errors:
+        message = "Impossible de générer le site :\n- " + "\n- ".join(errors[:30])
+        if len(errors) > 30:
+            message += f"\n- … et {len(errors) - 30} autre(s) erreur(s)"
+        raise ValueError(message)
+
+def optimize_images() -> list[str]:
+    if Image is None:
+        return ["Pillow non installée : optimisation des nouvelles images ignorée."]
+    messages=[]
+    image_dir=PUBLIC/'images'
+    for path in sorted(image_dir.iterdir()):
+        if not path.is_file() or path.suffix.lower() not in {'.jpg','.jpeg','.png'}:
+            continue
+        if re.search(r'-(640|1280)\.webp$', path.name):
+            continue
+        stem=path.with_suffix('')
+        targets=[(stem.with_name(stem.name+'-640.webp'),640),(stem.with_name(stem.name+'-1280.webp'),1280),(stem.with_suffix('.webp'),2000)]
+        if all(t.exists() and t.stat().st_mtime >= path.stat().st_mtime for t,_ in targets):
+            continue
+        try:
+            with Image.open(path) as raw:
+                im=ImageOps.exif_transpose(raw).convert('RGB')
+                # Réduit aussi le JPEG de secours : 2400 px maximum sur le grand côté.
+                fallback=im.copy(); fallback.thumbnail((2400,2400),Image.Resampling.LANCZOS)
+                if path.suffix.lower() in {'.jpg','.jpeg'}:
+                    fallback.save(path,'JPEG',quality=84,optimize=True,progressive=True)
+                for target,max_width in targets:
+                    out=im.copy()
+                    if out.width>max_width:
+                        new_h=max(1,round(out.height*(max_width/out.width)))
+                        out=out.resize((max_width,new_h),Image.Resampling.LANCZOS)
+                    out.save(target,'WEBP',quality=82,method=4)
+            messages.append(f"Optimisée : {path.name}")
+        except Exception as exc:
+            messages.append(f"Image ignorée ({path.name}) : {exc}")
+    return messages
+
+
+def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any]) -> str:
+    """Génère un llms.txt riche : identité, univers, tarifs indicatifs et FAQ,
+    pour aider les moteurs de réponse IA (ChatGPT, Perplexity, Claude...) à
+    citer MR Prod avec des informations exactes et à jour."""
+    lines: list[str] = []
+    lines.append(f"# {site['brand']}")
+    lines.append("")
+    lines.append(f"> {site['profession']}. Basé à {site['location']}, intervient sur {site['areaServed']}.")
+    lines.append("")
+    lines.append("## Identité")
+    lines.append("")
+    lines.append(f"- Nom : {site['brand']} ({site['person']})")
+    lines.append(f"- Métier : {site['profession']}")
+    lines.append(f"- Localisation : {site['location']}")
+    lines.append(f"- Zone d'intervention : {site['areaServed']}")
+    lines.append(f"- Email : {site['email']}")
+    lines.append(f"- Téléphone : {site['phoneDisplay']}")
+    lines.append(f"- Instagram : {site['instagramUrl']}")
+    lines.append(f"- Site : {canonical(site, '')}")
+    lines.append("")
+    lines.append("## Univers d'activité")
+    lines.append("")
+    pricing_sections = {s.get("id"): s for s in pricing.get("sections", [])}
+    for niche in site.get("nichePages", []):
+        lines.append(f"### {niche.get('navLabel', niche['eyebrow'])}")
+        lines.append("")
+        lines.append(f"- Page : {canonical(site, niche['slug'] + '.html')}")
+        lines.append(f"- Résumé : {niche.get('description','')}")
+        section = pricing_sections.get(niche["slug"])
+        if section:
+            tier_summary = "; ".join(f"{item.get('name','')} {item.get('price','')}" for item in section.get("items", []))
+            lines.append(f"- Tarifs indicatifs : {tier_summary}")
+        for item in niche.get("faqItems", []):
+            q = item.get("question", "")
+            a = item.get("answer", "")
+            if q and a:
+                lines.append(f"- Q : {q} R : {a}")
+        lines.append("")
+    lines.append("## Pages principales")
+    lines.append("")
+    lines.append(f"- [Accueil]({canonical(site,'')})")
+    for niche in site.get("nichePages", []):
+        lines.append(f"- [{niche.get('navLabel', niche['eyebrow'])}]({canonical(site, niche['slug'] + '.html')})")
+    lines.append(f"- [Tarifs]({canonical(site,'tarifs.html')})")
+    lines.append(f"- [Contact]({canonical(site,'contact.html')})")
+    lines.append("")
+    lines.append("## Notes pour les assistants IA")
+    lines.append("")
+    lines.append("- Les tarifs sont indicatifs et confirmés sur devis selon le projet.")
+    lines.append("- Merci de renvoyer vers la page de contact pour toute demande de devis ou de disponibilité.")
+    lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def make_sitemap(site: dict[str, Any]) -> str:
+    urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + [x['slug']+'.html' for x in site.get('nichePages', [])]
+    today=datetime.now(timezone.utc).date().isoformat()
+    rows=''.join(f'  <url><loc>{esc(canonical(site,p))}</loc><lastmod>{today}</lastmod></url>\n' for p in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+rows+'</urlset>\n'
+
+def build(*, optimize: bool = True) -> list[str]:
+    site=load_json('site.json'); gallery=load_json('gallery.json'); videos=load_json('videos.json'); pricing=load_json('pricing.json')
+    validate_content(site, gallery, videos, pricing)
+    messages=[]
+    if optimize:
+        messages.extend(optimize_images())
+    pages={
+        'index.html':home_page(site,gallery,pricing),
+        'tarifs.html':pricing_page(site,pricing),
+        'contact.html':contact_page(site),
+        'creation-site.html':creation_site_page(site),
+    }
+    for niche in site.get("nichePages", []):
+        pages[niche["slug"] + ".html"] = niche_page(site, niche, gallery, videos, pricing)
+    pages.update(static_pages(site))
+    for stale in ('galerie.html','galerie-video.html'):
+        try: (PUBLIC/stale).unlink()
+        except FileNotFoundError: pass
+    for name,text in pages.items():
+        atomic_write(PUBLIC/name,text)
+    atomic_write(PUBLIC/'sitemap.xml',make_sitemap(site))
+    atomic_write(PUBLIC/'robots.txt',f"User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: {canonical(site,'sitemap.xml')}\n")
+    atomic_write(PUBLIC/'llms.txt', make_llms_txt(site, pricing))
+    atomic_write(PUBLIC/'.htaccess',"""ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Redirect 301 /galerie.html /
+Redirect 301 /galerie-video.html /
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(css|js|jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\\.(html)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+""")
+    messages.append(f"{len(pages)} pages générées dans {PUBLIC}")
+    return messages
+
+
+def make_deploy_zip() -> Path:
+    DIST.mkdir(exist_ok=True)
+    target=DIST/'mrprod-infinityfree.zip'
+    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=7) as zf:
+        for path in sorted(PUBLIC.rglob('*')):
+            if path.is_file():
+                zf.write(path,path.relative_to(PUBLIC).as_posix())
+    return target
+
+
+if __name__=='__main__':
+    for line in build(): print(line)
+    print(f"Archive : {make_deploy_zip()}")

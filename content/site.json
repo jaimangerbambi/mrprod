@@ -1,0 +1,807 @@
+{
+  "brand": "MR Prod",
+  "person": "Matteo Roche",
+  "profession": "Réalisateur, vidéaste et photographe spécialisé en sport mécanique, immobilier de prestige et événementiel haut de gamme",
+  "baseUrl": "https://mrprod-video.fr",
+  "locale": "fr_FR",
+  "location": "Mandelieu-la-Napoule, Provence-Alpes-Côte d’Azur",
+  "areaServed": "France et international",
+  "email": "mrprod.contact@gmail.com",
+  "phoneDisplay": "+33 7 83 85 58 48",
+  "phoneHref": "+33783855848",
+  "instagramUrl": "https://www.instagram.com/mrpr_od_/",
+  "instagramLabel": "@mrpr_od_",
+  "mapUrl": "https://share.google/uSWzMY1fMEkiVDaeA",
+  "showreelId": "Bc_SDkzAc1o",
+  "formEndpoint": "https://formsubmit.co/4b24e9f8f6245bad6a6253cfdf137272",
+  "websiteFormEndpoint": "https://formsubmit.co/989c20c1e333828cc489111bf36c0f38",
+  "hero": {
+    "eyebrow": "Maison de production visuelle · Côte d’Azur",
+    "title": "Des films et photos au rendu cinéma, pour les projets qui ne se contentent pas de l’ordinaire.",
+    "text": "Spécialisé en sport mécanique, immobilier de prestige et événementiel haut de gamme, je transforme vos courses, vos biens d’exception et vos événements en contenus qui continuent de travailler pour vous après le tournage.",
+    "primaryCta": "Présenter votre projet",
+    "secondaryCta": "Découvrir les univers",
+    "note": "Direction artistique · Production · Post-production",
+    "tags": [
+      "Sport mécanique",
+      "Immobilier de prestige",
+      "Événementiel haut de gamme"
+    ],
+    "images": [
+      {
+        "src": "images/mro04283.jpg",
+        "label": "Sport mécanique",
+        "alt": "Voiture de sport photographiée en action lors d’un événement automobile"
+      },
+      {
+        "src": "images/mro03812.jpg",
+        "label": "Sport mécanique",
+        "alt": "Voiture de rallye photographiée en action sur route enneigée"
+      },
+      {
+        "src": "images/mro08554.jpg",
+        "label": "Événementiel haut de gamme",
+        "alt": "Décoration de réception en extérieur"
+      }
+    ],
+    "primaryHref": "contact.html",
+    "secondaryHref": "#univers",
+    "tagsAriaLabel": "Domaines d’intervention",
+    "galleryAriaLabel": "Aperçu des réalisations"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Une exigence cinéma, de la préparation à la livraison.",
+    "paragraphs": [
+      "Diplômé d’une école d’audiovisuel, j’accompagne chaque projet de la préparation à la post-production : cadrage, lumière, son, montage, étalonnage cinéma et déclinaisons adaptées à la diffusion.",
+      "Je travaille exclusivement sur des projets sport mécanique, immobilier de prestige et événementiel haut de gamme, pour garder une exigence constante sur chaque livraison."
+    ]
+  },
+  "services": [
+    {
+      "title": "Sport mécanique",
+      "text": "Films et photos qui traduisent la vitesse et l’intensité de la compétition — pensés pour vos sponsors, vos réseaux et votre saison entière.",
+      "link": "sport-mecanique.html",
+      "linkLabel": "Découvrir cette expertise",
+      "published": true,
+      "position": 1,
+      "theme": "motorsport"
+    },
+    {
+      "title": "Immobilier de prestige",
+      "text": "Des films immersifs et un book photo qui font vendre vos biens plus vite, avant même la visite.",
+      "link": "immobilier-prestige.html",
+      "linkLabel": "Découvrir cette expertise",
+      "published": true,
+      "position": 2,
+      "theme": "real-estate"
+    },
+    {
+      "title": "Événementiel haut de gamme",
+      "text": "Des aftermovies cinéma qui donnent envie à vos partenaires et invités de revenir à la prochaine édition.",
+      "link": "evenementiel-premium.html",
+      "linkLabel": "Découvrir cette expertise",
+      "published": true,
+      "position": 3,
+      "theme": "event"
+    }
+  ],
+  "homeProjects": [
+    {
+      "id": "sportmecanique",
+      "title": "Sport mécanique",
+      "text": "Une photographie dynamique qui traduit la vitesse, la précision et l’intensité de la compétition.",
+      "link": "sport-mecanique.html",
+      "images": [
+        "images/mro04283.jpg",
+        "images/mro06288.jpg",
+        "images/mro04028.jpg"
+      ],
+      "published": true,
+      "position": 1,
+      "theme": "motorsport"
+    },
+    {
+      "id": "immobilier",
+      "title": "Immobilier de prestige",
+      "text": "Des vues aériennes et intérieures lumineuses pour présenter les volumes, les matières et l’atmosphère d’un lieu.",
+      "link": "immobilier-prestige.html",
+      "images": [
+        "images/dji-0327.jpg",
+        "images/sp-racedes-13.jpg",
+        "images/sp-racedes-15.jpg"
+      ],
+      "published": true,
+      "position": 2,
+      "theme": "real-estate"
+    },
+    {
+      "id": "event",
+      "title": "Événementiel haut de gamme",
+      "text": "Ambiances, détails et instants clés captés avec discrétion pour restituer toute l’énergie de votre événement.",
+      "link": "evenementiel-premium.html",
+      "images": [
+        "images/mro08505.jpg",
+        "images/mro09235.jpg",
+        "images/mro08701.jpg"
+      ],
+      "published": true,
+      "position": 3,
+      "theme": "event"
+    }
+  ],
+  "process": [
+    {
+      "number": "01",
+      "title": "Échange ",
+      "text": "Nous clarifions l’objectif, les formats, le public et les contraintes du projet.\n",
+      "published": true,
+      "position": 1
+    },
+    {
+      "number": "02",
+      "title": "Préparation",
+      "text": "Je construis le déroulé, les choix visuels et l’organisation du tournage.",
+      "published": true,
+      "position": 2
+    },
+    {
+      "number": "03",
+      "title": "Production",
+      "text": "Tournage ou shooting avec une attention constante portée à la lumière, au son et au rythme.",
+      "published": true,
+      "position": 3
+    },
+    {
+      "number": "04",
+      "title": "Livraison",
+      "text": "Montage, retouches et exports optimisés pour le web, les réseaux sociaux ou la diffusion interne.",
+      "published": true,
+      "position": 4
+    }
+  ],
+  "seo": {
+    "homeTitle": "Vidéaste sport auto, immobilier, événementiel | MR Prod",
+    "homeDescription": "Films et photos au rendu cinéma sur la Côte d’Azur : sport automobile, immobilier de prestige, événementiel haut de gamme.",
+    "galleryTitle": "Photos sport auto, immobilier & événementiel | MR Prod",
+    "galleryDescription": "Découvrez les photographies MR Prod : sport mécanique, immobilier de prestige et événementiel haut de gamme sur la Côte d’Azur.",
+    "videoTitle": "Films & aftermovies Côte d’Azur | MR Prod",
+    "videoDescription": "Découvrez les films cinéma et aftermovies MR Prod pour le sport mécanique, l’immobilier de prestige et l’événementiel haut de gamme.",
+    "pricingTitle": "Tarifs vidéo & photo premium Côte d’Azur | MR Prod",
+    "pricingDescription": "Trois niveaux de prestation premium pour vos films et photographies : sport mécanique, immobilier de prestige et événementiel haut de gamme.",
+    "contactTitle": "Contact vidéaste premium Côte d’Azur | MR Prod",
+    "contactDescription": "Présentez votre saison sportive, votre bien de prestige ou votre événement haut de gamme à MR Prod. Réponse sous 24 à 48 heures.",
+    "creationTitle": "Création de site web vitrine & portfolio | MR Prod",
+    "creationDescription": "Demandez une estimation pour la création d’un site vitrine, portfolio ou e-commerce clair, rapide et adapté à votre activité.",
+    "privacyTitle": "Politique de confidentialité | MR Prod",
+    "privacyDescription": "Informations sur le traitement des données envoyées via le site MR Prod.",
+    "legalTitle": "Mentions légales | MR Prod",
+    "legalDescription": "Mentions légales et informations sur l’éditeur du site MR Prod.",
+    "thanksTitle": "Message envoyé | MR Prod",
+    "thanksDescription": "Confirmation d’envoi du formulaire MR Prod.",
+    "notFoundTitle": "Page introuvable | MR Prod",
+    "notFoundDescription": "La page demandée est introuvable."
+  },
+  "homeSections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "title": "Message principal",
+      "published": true,
+      "position": 1
+    },
+    {
+      "id": "services",
+      "type": "services",
+      "title": "Savoir-faire",
+      "published": true,
+      "position": 2
+    },
+    {
+      "id": "showreel",
+      "type": "showreel",
+      "title": "Showreel",
+      "published": true,
+      "position": 3
+    },
+    {
+      "id": "projects",
+      "type": "projects",
+      "title": "Collections par univers",
+      "published": true,
+      "position": 4
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "title": "À propos",
+      "published": true,
+      "position": 5
+    },
+    {
+      "id": "process",
+      "type": "process",
+      "title": "Méthode",
+      "published": true,
+      "position": 6
+    },
+    {
+      "id": "final-cta",
+      "type": "finalCta",
+      "title": "Appel à l’action final",
+      "published": true,
+      "position": 7
+    }
+  ],
+  "showreel": {
+    "eyebrow": "Signature en mouvement",
+    "title": "Showreel",
+    "linkLabel": "",
+    "linkHref": "#univers",
+    "posterAlt": "Aperçu du showreel MR Prod",
+    "playLabel": "Lire le showreel"
+  },
+  "servicesSection": {
+    "eyebrow": "Trois univers",
+    "title": "Une identité visuelle dédiée à chaque marché."
+  },
+  "projectsSection": {
+    "eyebrow": "Collections",
+    "title": "Photos et films réunis par univers.",
+    "linkLabel": "",
+    "linkHref": "#univers",
+    "cardEyebrow": "Portfolio éditorial",
+    "cardLinkLabel": "Entrer dans l’univers"
+  },
+  "processSection": {
+    "eyebrow": "Méthode privée",
+    "title": "Une expérience fluide, du premier échange à la livraison."
+  },
+  "finalCta": {
+    "eyebrow": "Commissionner MR Prod",
+    "title": "Donnons à votre projet une image à sa hauteur.",
+    "text": "Présentez votre contexte, vos ambitions et vos supports de diffusion. Une première orientation vous sera adressée sous 24 à 48 heures.",
+    "ctaLabel": "Demander une proposition privée",
+    "ctaHref": "contact.html"
+  },
+  "pages": {
+    "gallery": {
+      "eyebrow": "Photographie",
+      "title": "Galerie photo",
+      "text": "Sport mécanique, immobilier de prestige et événementiel haut de gamme. Utilisez les filtres pour explorer chaque univers.",
+      "emptyMessage": "Aucune photographie dans cette catégorie.",
+      "ctaEyebrow": "Shooting",
+      "ctaTitle": "Vous avez une idée en tête ?",
+      "ctaText": "Parlons du lieu, du rendu souhaité et des supports de diffusion.",
+      "ctaLabel": "Demander un devis photo",
+      "ctaHref": "contact.html?service=photo",
+      "resultLabel": "photographies affichées",
+      "sectionAriaLabel": "Réalisations photographiques"
+    },
+    "videos": {
+      "eyebrow": "Vidéo",
+      "title": "Films & aftermovies",
+      "text": "Sport mécanique, immobilier de prestige, événementiel haut de gamme. Chaque film est pensé pour être diffusé sur plusieurs formats : site, réseaux, presse.",
+      "emptyMessage": "Aucune vidéo dans cette catégorie.",
+      "ctaEyebrow": "Production",
+      "ctaTitle": "Un film à produire ou des contenus à décliner ?",
+      "ctaText": "Parlons de votre objectif, du rythme, des formats et du calendrier de diffusion.",
+      "ctaLabel": "Parler de votre projet vidéo",
+      "ctaHref": "contact.html?service=video",
+      "resultLabel": "films affichés"
+    },
+    "pricing": {
+      "eyebrow": "Tarifs indicatifs",
+      "title": "Trois univers, trois niveaux d’exigence.",
+      "highlightLabel": "À retenir",
+      "faqEyebrow": "Questions fréquentes",
+      "faqTitle": "Avant de demander un devis.",
+      "ctaEyebrow": "Sur mesure",
+      "ctaTitle": "Recevez une proposition adaptée.",
+      "ctaText": "Décrivez votre objectif, votre délai et les formats souhaités. Vous recevrez une estimation claire et adaptée au niveau de production.",
+      "ctaLabel": "Demander un devis",
+      "ctaHref": "contact.html",
+      "intro": "Chaque tarif inclut la réflexion sur les retombées attendues — réseaux, presse et diffusion sponsor — et se construit sur devis selon vos objectifs."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Parlons de votre projet.",
+      "text": "Décrivez votre événement, votre bien ou votre saison sportive. Je vous réponds sous 24 à 48 heures avec une première proposition adaptée à vos objectifs de diffusion.",
+      "formSubject": "Nouveau projet — MR Prod",
+      "autoResponse": "Merci, votre demande a bien été reçue. Je reviens vers vous rapidement. — MR Prod",
+      "services": [
+        "Sport mécanique",
+        "Immobilier de prestige",
+        "Événementiel haut de gamme",
+        "Autre projet"
+      ],
+      "budgets": [
+        "Moins de 1 000 €",
+        "1 000 à 2 500 €",
+        "2 500 à 5 000 €",
+        "5 000 à 10 000 €",
+        "Plus de 10 000 €"
+      ],
+      "formNote": "Ce formulaire utilise FormSubmit pour acheminer votre message par email.",
+      "directLabels": {
+        "email": "Email",
+        "phone": "Téléphone",
+        "instagram": "Instagram"
+      },
+      "form": {
+        "nameLabel": "Nom et prénom",
+        "emailLabel": "Email",
+        "phoneLabel": "Téléphone",
+        "optionalLabel": "optionnel",
+        "serviceLabel": "Type de prestation",
+        "serviceEmpty": "Choisir…",
+        "deadlineLabel": "Date ou délai souhaité",
+        "deadlinePlaceholder": "Ex. septembre 2026",
+        "budgetLabel": "Budget estimé",
+        "budgetEmpty": "Non défini",
+        "messageLabel": "Votre projet",
+        "messagePlaceholder": "Contexte, objectif, livrables, lieu, date…",
+        "consentText": "J’accepte que les informations saisies soient utilisées pour répondre à ma demande, conformément à la politique de confidentialité.",
+        "privacyLinkLabel": "politique de confidentialité",
+        "submitLabel": "Envoyer la demande"
+      }
+    },
+    "creationSite": {
+      "eyebrow": "Création web",
+      "title": "Un site clair, rapide et à votre image.",
+      "text": "Présentez votre activité, vos objectifs et les fonctions attendues. Vous recevrez une première estimation sous 24 à 48 heures.",
+      "features": [
+        "Site vitrine ou portfolio",
+        "Design responsive",
+        "Référencement technique",
+        "Accompagnement à la mise en ligne"
+      ],
+      "formSubject": "Nouvelle demande de site — MR Prod",
+      "buttonLabel": "Demander une estimation",
+      "form": {
+        "nameLabel": "Nom et prénom",
+        "emailLabel": "Email",
+        "phoneLabel": "Téléphone",
+        "optionalLabel": "optionnel",
+        "locationLabel": "Localisation",
+        "locationPlaceholder": "Ville, pays",
+        "siteTypeLabel": "Type de site",
+        "siteTypeEmpty": "Choisir…",
+        "siteTypes": [
+          "Site vitrine",
+          "Portfolio",
+          "Site e-commerce",
+          "Refonte d’un site existant",
+          "Autre"
+        ],
+        "budgetLabel": "Budget estimé",
+        "budgetEmpty": "Non défini",
+        "budgets": [
+          "Moins de 1 000 €",
+          "1 000 à 2 500 €",
+          "2 500 à 5 000 €",
+          "Plus de 5 000 €"
+        ],
+        "pagesLabel": "Nombre de pages",
+        "pagesPlaceholder": "Ex. 5",
+        "deadlineLabel": "Délai souhaité",
+        "deadlinePlaceholder": "Ex. dans 2 mois",
+        "featuresLabel": "Fonctionnalités souhaitées",
+        "featuresPlaceholder": "Formulaire, réservation, boutique, blog…",
+        "inspirationLabel": "Liens d’inspiration",
+        "inspirationPlaceholder": "Une ou plusieurs adresses de sites",
+        "detailsLabel": "Votre besoin",
+        "detailsPlaceholder": "Activité, public, objectifs, contenus disponibles…",
+        "consentText": "J’accepte l’utilisation de ces informations pour traiter ma demande."
+      }
+    },
+    "privacy": {
+      "eyebrow": "Données personnelles",
+      "title": "Politique de confidentialité",
+      "intro": "Cette page explique quelles informations peuvent être traitées lorsque vous utilisez ce site.",
+      "sections": [
+        {
+          "title": "Responsable du traitement",
+          "text": "Matteo Roche — mrprod.contact@gmail.com."
+        },
+        {
+          "title": "Formulaires",
+          "text": "Les informations envoyées via les formulaires servent uniquement à répondre à votre demande et à préparer, le cas échéant, un devis. Les champs marqués comme obligatoires sont nécessaires au traitement de la demande."
+        },
+        {
+          "title": "Service d’acheminement",
+          "text": "Les formulaires sont transmis par le service FormSubmit. N’envoyez pas de données sensibles dans le champ message."
+        },
+        {
+          "title": "Vidéos YouTube",
+          "text": "Les miniatures vidéo sont chargées depuis les serveurs de YouTube. Le lecteur interactif n’est chargé qu’après votre clic ; une connexion supplémentaire aux services de YouTube est alors établie."
+        },
+        {
+          "title": "Durée de conservation",
+          "text": "Les demandes sont conservées pendant la durée nécessaire aux échanges commerciaux et au respect des obligations administratives applicables."
+        },
+        {
+          "title": "Vos droits",
+          "text": "Vous pouvez demander l’accès, la rectification ou la suppression de vos informations en écrivant à mrprod.contact@gmail.com."
+        }
+      ],
+      "lastUpdatedLabel": "Dernière mise à jour",
+      "lastUpdated": "août 2026"
+    },
+    "legal": {
+      "eyebrow": "Informations",
+      "title": "Mentions légales",
+      "intro": "Informations relatives à l’éditeur, à l’hébergement et à l’utilisation du site MR Prod.",
+      "sections": [
+        {
+          "title": "Éditeur",
+          "text": "Matteo Roche, réalisateur, vidéaste et photographe. Contact : mrprod.contact@gmail.com. Téléphone : +33 7 83 85 58 48."
+        },
+        {
+          "title": "Hébergement",
+          "text": "Site hébergé par Matteo Roche (auto-hébergement), Mandelieu-la-Napoule, France. Contact : mrprod.contact@gmail.com."
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "text": "Les photographies, vidéos, textes, éléments graphiques et le logo présents sur ce site sont protégés. Toute reproduction ou utilisation sans autorisation préalable est interdite."
+        },
+        {
+          "title": "Responsabilité",
+          "text": "Les informations et tarifs sont fournis à titre indicatif et peuvent évoluer. Un devis personnalisé précise les conditions applicables à chaque prestation."
+        }
+      ]
+    },
+    "thanks": {
+      "eyebrow": "Message envoyé",
+      "title": "Merci pour votre demande.",
+      "text": "Votre message a bien été transmis. Une réponse vous sera envoyée dès que possible.",
+      "buttonLabel": "Retour à l’accueil",
+      "buttonHref": "index.html"
+    },
+    "notFound": {
+      "eyebrow": "Erreur 404",
+      "title": "Cette page n’existe pas.",
+      "text": "Le lien est peut-être ancien ou l’adresse comporte une erreur.",
+      "buttonLabel": "Revenir à l’accueil",
+      "buttonHref": "index.html"
+    },
+    "redirect": {
+      "title": "Redirection",
+      "text": "Cette page a changé d’adresse.",
+      "linkLabel": "Continuer",
+      "target": "creation-site.html"
+    }
+  },
+  "nichePages": [
+    {
+      "slug": "sport-mecanique",
+      "eyebrow": "Sport automobile & compétition",
+      "title": "Faire ressentir la course. Valoriser toute une saison.",
+      "description": "Vidéaste sport automobile Côte d’Azur : aftermovies de course, films sponsors, contenus paddock et photos d’action pour pilotes et teams.",
+      "intro": "Une saison de sport automobile se raconte à travers l’intensité en piste, la précision du pilotage et les émotions du paddock. Basé à Mandelieu-la-Napoule, MR Prod intervient à Cannes, Nice, Monaco, sur les circuits de la région et partout en France pour produire des films sport automobile au rendu cinéma. Chaque tournage est préparé selon vos objectifs : convaincre de futurs sponsors, valoriser les partenaires existants ou documenter une course. La production associe photographies d’action, plans embarqués, images de paddock, interviews et aftermovie. Le montage met en valeur la vitesse sans perdre la lisibilité des marques et des messages partenaires. Les livrables sont déclinés pour le site, les réseaux sociaux, la presse et les dossiers sponsors. Cette approche convient aux pilotes, teams, constructeurs, circuits et organisateurs qui veulent transformer leurs performances en actifs de communication durables.",
+      "category": "sportmecanique",
+      "cta": "Préparer votre prochaine course",
+      "theme": "motorsport",
+      "navLabel": "Sport mécanique",
+      "signature": "Noir carbone · métal · rouge profond",
+      "portfolioEyebrow": "Piste, paddock & partenaires",
+      "portfolioTitle": "Trois images fortes, puis toute l’intensité de la course.",
+      "portfolioText": "La sélection mêle photographies et films dans un rythme éditorial pensé pour les sponsors, les réseaux, la presse et la communication de saison.",
+      "values": [
+        "Vitesse maîtrisée",
+        "Présence sponsor",
+        "Étalonnage cinéma"
+      ],
+      "seoTitle": "Vidéaste sport automobile Côte d’Azur | MR Prod",
+      "ctaEyebrow": "Votre prochaine course",
+      "ctaText": "Présentez le championnat, les dates, les partenaires à valoriser et les formats attendus.",
+      "ctaLabel": "Préparer la production",
+      "otherEyebrow": "Autres univers",
+      "otherTitle": "Poursuivre l’exploration.",
+      "pricingEyebrow": "Tarifs dédiés",
+      "pricingTitle": "Trois niveaux de production pour votre projet.",
+      "pricingText": "Choisissez un niveau de départ ; chaque proposition est ensuite ajustée à vos objectifs, au calendrier et aux livrables attendus.",
+      "pricingButtonLabel": "Voir le détail des tarifs",
+      "heroText": "Films de course, photographies d’action et contenus partenaires conçus pour les pilotes, teams, circuits et marques qui veulent construire une image aussi forte que leurs performances.",
+      "introEyebrow": "Une saison, une identité",
+      "introTitle": "Transformer la performance en contenu durable.",
+      "starImages": [
+        {
+          "src": "images/mro03812",
+          "alt": "toyota gt86 de drift a vesoul ",
+          "label": "Piste"
+        },
+        {
+          "src": "images/voiture-08.jpg",
+          "alt": "Voiture de rallye photographiée en mouvement",
+          "label": "Mouvement"
+        },
+        {
+          "src": "images/voiture-14.jpg",
+          "alt": "Voiture de rallye en mouvement sur une route de montagne",
+          "label": "Paddock"
+        }
+      ],
+      "starGalleryAriaLabel": "Trois réalisations signatures",
+      "faqEyebrow": "Questions fréquentes",
+      "faqTitle": "Préparer votre projet.",
+      "faqItems": [
+        {
+          "question": "Quels contenus pouvez-vous produire pendant une course ?",
+          "answer": "La couverture peut réunir photographies d’action, images de paddock, interviews, plans embarqués, prises de vue drone selon les autorisations, aftermovie et formats verticaux pour les réseaux sociaux."
+        },
+        {
+          "question": "Travaillez-vous avec les sponsors et les teams ?",
+          "answer": "Oui. La préparation identifie les partenaires, les livrées, les messages et les temps forts à valoriser afin que les contenus servent aussi les dossiers sponsors, la presse et la communication de saison."
+        },
+        {
+          "question": "Pouvez-vous suivre plusieurs manches ou une saison complète ?",
+          "answer": "Oui. Un dispositif récurrent permet de maintenir une direction artistique cohérente, de documenter la progression sportive et de constituer une bibliothèque de contenus durable pour le pilote ou le team."
+        }
+      ]
+    },
+    {
+      "slug": "immobilier-prestige",
+      "eyebrow": "Immobilier de prestige",
+      "title": "Faire ressentir un bien d’exception avant la première visite.",
+      "description": "Films immobiliers de prestige, photographie premium et vues drone pour villas et propriétés de luxe à Cannes, Mandelieu, Nice et Monaco.",
+      "intro": "Un bien de prestige mérite davantage qu’une simple visite filmée. MR Prod conçoit des films immobiliers immersifs et des photographies premium qui révèlent volumes, lumière, matières et environnement d’une propriété. Basé à Mandelieu-la-Napoule, j’accompagne agences, promoteurs, architectes et propriétaires à Cannes, Mougins, Nice, Monaco et sur toute la Côte d’Azur. Le tournage peut associer plans d’architecture, détails de décoration, vues aériennes par drone, séquences crépusculaires et mise en scène. Chaque image est pensée pour renforcer la perception de valeur avant même la première visite. Les livrables sont adaptés aux portails immobiliers, au site de l’agence et aux campagnes internationales, avec une direction artistique cohérente sur tous les supports. Cette approche aide à différencier les mandats exclusifs et à présenter villas, domaines ou programmes neufs avec l’exigence attendue par une clientèle haut de gamme.",
+      "category": "immobilier",
+      "cta": "Mettre en valeur votre bien",
+      "theme": "real-estate",
+      "navLabel": "Immobilier",
+      "signature": "Ivoire · or brossé · pierre claire",
+      "portfolioEyebrow": "Architecture, lumière & matières",
+      "portfolioTitle": "Trois images signatures, puis une visite complète.",
+      "portfolioText": "La photographie et le mouvement sont réunis dans une même narration pour différencier le mandat, séduire avant la visite et soutenir une diffusion haut de gamme.",
+      "values": [
+        "Lumière naturelle",
+        "Matières révélées",
+        "Diffusion internationale"
+      ],
+      "seoTitle": "Vidéo immobilier de luxe Côte d’Azur | MR Prod",
+      "ctaEyebrow": "Votre propriété",
+      "ctaText": "Indiquez le type de bien, sa localisation, les délais de commercialisation et les supports de diffusion.",
+      "ctaLabel": "Organiser le shooting",
+      "otherEyebrow": "Autres univers",
+      "otherTitle": "Poursuivre l’exploration.",
+      "pricingEyebrow": "Tarifs dédiés",
+      "pricingTitle": "Trois niveaux de production pour votre projet.",
+      "pricingText": "Choisissez un niveau de départ ; chaque proposition est ensuite ajustée à vos objectifs, au calendrier et aux livrables attendus.",
+      "pricingButtonLabel": "Voir le détail des tarifs",
+      "heroText": "Photographies premium, films immersifs et prises de vue aériennes pour révéler la lumière, les volumes et les matières d’une propriété avec une direction artistique cohérente.",
+      "introEyebrow": "Valeur perçue",
+      "introTitle": "Présenter une propriété comme une expérience.",
+      "starImages": [
+        {
+          "src": "images/immo-02.jpg",
+          "alt": "Vue aérienne d’une villa entourée d’oliviers",
+          "label": "Architecture"
+        },
+        {
+          "src": "images/immo-06.jpg",
+          "alt": "Salle de billard dans une villa contemporaine",
+          "label": "Matières"
+        },
+        {
+          "src": "images/dji-0327.jpg",
+          "alt": "Vue aérienne nocturne d’une villa avec piscine à Magagnosc",
+          "label": "Vue aérienne"
+        }
+      ],
+      "starGalleryAriaLabel": "Trois réalisations signatures",
+      "faqEyebrow": "Questions fréquentes",
+      "faqTitle": "Préparer votre projet.",
+      "faqItems": [
+        {
+          "question": "Quels types de biens photographiez-vous et filmez-vous ?",
+          "answer": "MR Prod accompagne les villas, appartements haut de gamme, domaines, hôtels particuliers, programmes neufs et propriétés d’exception sur la Côte d’Azur et au-delà."
+        },
+        {
+          "question": "Les prises de vue drone sont-elles incluses ?",
+          "answer": "Elles peuvent être intégrées lorsque la météo, la réglementation locale, les autorisations et la configuration du bien le permettent. La faisabilité est vérifiée pendant la préparation."
+        },
+        {
+          "question": "Comment préparez-vous un shooting immobilier ?",
+          "answer": "Le travail commence par l’étude des volumes, de l’orientation, de la lumière, des matières, de l’environnement et du profil des acquéreurs visés afin de construire un ordre de prise de vue cohérent."
+        }
+      ]
+    },
+    {
+      "slug": "evenementiel-premium",
+      "eyebrow": "Soirées, lancements & réceptions",
+      "title": "Prolonger l’impact de votre événement bien après la dernière lumière.",
+      "description": "Vidéaste événementiel haut de gamme à Cannes, Monaco et Côte d’Azur : aftermovies cinéma, photographie premium et contenus de lancement.",
+      "intro": "Une soirée de marque, un lancement ou une réception haut de gamme continue d’exister grâce aux images qui en restent. MR Prod réalise des aftermovies cinéma et des reportages photo qui restituent l’atmosphère, la scénographie et l’énergie des invités sans perturber leur expérience. J’interviens à Cannes, Mandelieu, Nice, Antibes, Saint-Tropez et Monaco, seul ou avec une équipe ajustée à l’ampleur de la production. La préparation tient compte du déroulé, des partenaires à valoriser, des contraintes du lieu et des usages prévus après l’événement. Vous recevez un film principal au rendu cinéma, une sélection photographique cohérente et, selon le projet, des extraits verticaux ou des contenus presse. Cette approche convient aux maisons de luxe, hôtels, lieux d’exception, agences événementielles et institutions qui souhaitent transformer une expérience éphémère en contenu durable, prêt à soutenir la prochaine édition.",
+      "category": "event",
+      "cta": "Imaginer votre aftermovie",
+      "theme": "event",
+      "navLabel": "Événementiel",
+      "signature": "Blanc · noir · bleu nuit",
+      "portfolioEyebrow": "Atmosphère, détails & temps forts",
+      "portfolioTitle": "Trois images signatures, puis le récit de l’événement.",
+      "portfolioText": "Photographies et films s’enchaînent dans une sélection élégante, pensée pour la presse, les partenaires, les invités et la communication de la prochaine édition.",
+      "values": [
+        "Présence discrète",
+        "Moments décisifs",
+        "Livraison multi-format"
+      ],
+      "seoTitle": "Aftermovie événement haut de gamme | MR Prod",
+      "ctaEyebrow": "Votre événement",
+      "ctaText": "Partagez le lieu, le déroulé, les partenaires, le nombre d’invités et les formats de livraison souhaités.",
+      "ctaLabel": "Imaginer l’aftermovie",
+      "otherEyebrow": "Autres univers",
+      "otherTitle": "Poursuivre l’exploration.",
+      "pricingEyebrow": "Tarifs dédiés",
+      "pricingTitle": "Trois niveaux de production pour votre projet.",
+      "pricingText": "Choisissez un niveau de départ ; chaque proposition est ensuite ajustée à vos objectifs, au calendrier et aux livrables attendus.",
+      "pricingButtonLabel": "Voir le détail des tarifs",
+      "heroText": "Aftermovies cinéma et reportages photographiques pour restituer la scénographie, les détails, les prises de parole et l’énergie d’une réception, d’un lancement ou d’une soirée de marque.",
+      "introEyebrow": "Une expérience qui demeure",
+      "introTitle": "Transformer un moment éphémère en image de marque.",
+      "starImages": [
+        {
+          "src": "images/event-04.jpg",
+          "alt": "Ambiance lumineuse d’un dîner événementiel",
+          "label": "Atmosphère"
+        },
+        {
+          "src": "images/event-16.jpg",
+          "alt": "Tables rondes dressées pour une réception en extérieur",
+          "label": "Scénographie"
+        },
+        {
+          "src": "images/event-08.jpg",
+          "alt": "Table de réception dressée sous des luminaires",
+          "label": "Temps fort"
+        }
+      ],
+      "starGalleryAriaLabel": "Trois réalisations signatures",
+      "faqEyebrow": "Questions fréquentes",
+      "faqTitle": "Préparer votre projet.",
+      "faqItems": [
+        {
+          "question": "Quels événements couvrez-vous ?",
+          "answer": "MR Prod intervient sur les soirées de marque, lancements, conventions, réceptions haut de gamme, événements corporate et rendez-vous organisés dans des lieux d’exception."
+        },
+        {
+          "question": "Pouvez-vous livrer des formats rapidement après l’événement ?",
+          "answer": "Une livraison accélérée de premières photographies ou de formats courts peut être prévue au devis pour répondre aux besoins de presse, de partenaires ou de communication immédiate."
+        },
+        {
+          "question": "La couverture peut-elle associer photo et vidéo ?",
+          "answer": "Oui. Une équipe ajustée au projet peut produire simultanément un aftermovie, une sélection photographique, des interviews et plusieurs déclinaisons verticales dans une direction artistique commune."
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "language": "fr",
+    "themeColor": "#0a0a09",
+    "defaultOgImage": "images/voiture-12.jpg",
+    "skipLink": "Aller au contenu",
+    "brandSubtitle": "Maison de production visuelle",
+    "brandHomeSuffix": "accueil",
+    "mainNavAria": "Navigation principale",
+    "mobileNavAria": "Navigation mobile",
+    "menuOpenLabel": "Ouvrir le menu",
+    "menuCloseLabel": "Fermer le menu",
+    "navCtaLabel": "Demander une proposition",
+    "navCtaHref": "contact.html",
+    "navLinks": [
+      {
+        "href": "index.html",
+        "label": "Accueil",
+        "key": "home",
+        "published": true,
+        "position": 1
+      },
+      {
+        "href": "immobilier-prestige.html",
+        "label": "Immobilier",
+        "key": "immobilier",
+        "published": true,
+        "position": 2
+      },
+      {
+        "href": "sport-mecanique.html",
+        "label": "Sport mécanique",
+        "key": "sport",
+        "published": true,
+        "position": 3
+      },
+      {
+        "href": "evenementiel-premium.html",
+        "label": "Événementiel",
+        "key": "evenementiel",
+        "published": true,
+        "position": 4
+      },
+      {
+        "href": "tarifs.html",
+        "label": "Tarifs",
+        "key": "pricing",
+        "published": true,
+        "position": 5
+      },
+      {
+        "href": "contact.html",
+        "label": "Contact",
+        "key": "contact",
+        "published": true,
+        "position": 6
+      }
+    ],
+    "footer": {
+      "description": "Réalisateur, vidéaste et photographe spécialisé en sport mécanique, immobilier de prestige et événementiel haut de gamme, basé à Mandelieu-la-Napoule. Disponible en France et à l’international.",
+      "contactTitle": "Contact",
+      "instagramPrefix": "Instagram",
+      "informationTitle": "Informations",
+      "links": [
+        {
+          "href": "tarifs.html",
+          "label": "Tarifs indicatifs",
+          "published": true,
+          "position": 1,
+          "secondary": false
+        },
+        {
+          "href": "confidentialite.html",
+          "label": "Confidentialité",
+          "published": true,
+          "position": 2,
+          "secondary": false
+        },
+        {
+          "href": "mentions-legales.html",
+          "label": "Mentions légales",
+          "published": true,
+          "position": 3,
+          "secondary": false
+        },
+        {
+          "href": "creation-site.html",
+          "label": "Création de site web",
+          "published": true,
+          "position": 4,
+          "secondary": true
+        }
+      ],
+      "rightsText": "Tous droits réservés.",
+      "backToTop": "Retour en haut ↑"
+    },
+    "lightbox": {
+      "dialogLabel": "Agrandissement de l’image",
+      "closeLabel": "Fermer"
+    },
+    "media": {
+      "allFilter": "Tout",
+      "photoLabel": "Photographie",
+      "videoLabel": "Film",
+      "enlargePrefix": "Agrandir",
+      "playPrefix": "Lire",
+      "youtubeFallbackTitle": "Vidéo YouTube",
+      "videoPreviewPrefix": "Aperçu vidéo",
+      "videoButtonLabel": "Voir le film"
+    },
+    "niche": {
+      "ctaEyebrow": "Projet privé",
+      "ctaText": "Présentez vos objectifs, votre calendrier et les supports de diffusion prévus.",
+      "ctaLabel": "Demander une proposition",
+      "otherEyebrow": "Autres univers",
+      "otherTitle": "Poursuivre l’exploration.",
+      "otherCardLabel": "Explorer →"
+    },
+    "pricing": {
+      "packButtonLabel": "Demander ce pack"
+    },
+    "schema": {
+      "addressLocality": "Mandelieu-la-Napoule",
+      "addressCountry": "FR",
+      "priceRange": "€€",
+      "defaultImage": "images/voiture-12.jpg",
+      "latitude": 43.5464,
+      "longitude": 6.9381
+    }
+  }
+}
