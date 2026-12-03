@@ -207,13 +207,17 @@ def footer(site: dict[str, Any]) -> str:
         for item in links
     )
     lightbox = ui.get("lightbox", {})
+    metiers = "".join(f'<a href="{esc(x["slug"])}.html">{esc(x.get("footerLabel", x.get("navLabel", "")))}</a>' for x in site.get("metierPages", []))
+    if metiers:
+        metiers = f'<div><h2>{esc(cfg.get("servicesTitle", "Prestations"))}</h2>{metiers}<a href="a-propos.html">{esc(cfg.get("aboutLabel", "À propos"))}</a></div>'
     return f"""
 <footer class="site-footer">
-  <div class="footer-grid">
+  <div class="footer-grid{' footer-grid-4' if metiers else ''}">
     <div>
       <a class="footer-brand" href="index.html">{esc(site['brand'])}</a>
       <p>{esc(cfg.get('description', site.get('profession','')))}</p>
     </div>
+    {metiers}
     <div>
       <h2>{esc(cfg.get('contactTitle','Contact'))}</h2>
       <a href="mailto:{esc(site['email'])}">{esc(site['email'])}</a>
@@ -434,7 +438,7 @@ def professional_schema(site: dict[str, Any], pricing: dict[str, Any] | None = N
 FAQ_PRICE_LABELS = {"sport-mecanique": "le sport automobile", "immobilier-prestige": "l’immobilier de prestige", "evenementiel-premium": "l’événementiel"}
 
 
-def faq_items(site: dict[str, Any], pricing: dict[str, Any] | None) -> list[tuple[str, str]]:
+def faq_items(site: dict[str, Any], pricing: dict[str, Any] | None, general_only: bool = False) -> list[tuple[str, str]]:
     """Questions/réponses de l'accueil ; « {pricing} » est remplacé par les prix de départ réels."""
     parts = []
     for section in (pricing or {}).get("sections", []):
@@ -445,6 +449,8 @@ def faq_items(site: dict[str, Any], pricing: dict[str, Any] | None) -> list[tupl
                   "Les prix sont TTC (TVA non applicable, article 293 B du CGI), et chaque projet a son devis détaillé.") if parts else ""
     out = []
     for x in site.get("faqSection", {}).get("items", []):
+        if general_only and x.get("metier"):
+            continue
         a = x.get("a", "").replace("{pricing}", price_text)
         if x.get("q") and a:
             out.append((x["q"], a))
@@ -488,14 +494,15 @@ def home_graph(site: dict[str, Any], pricing: dict[str, Any] | None) -> dict[str
             "@type": "Service", "name": f"Vidéaste et photographe – {item.get('label', '')}", "serviceType": item.get("label", ""),
             "description": f"{item.get('text', '')} Pour : {item.get('audience', '')}",
             "provider": {"@id": base + "#entreprise"}, "areaServed": business["areaServed"],
-            "url": base + "#" + item.get("anchor", ""),
+            "url": canonical(site, item.get("slug", "") + ".html") if site.get("metierPages") else base + "#" + item.get("anchor", ""),
             "image": canonical(site, (item.get("images") or [""])[0]),
         }
         nums = [int(re.sub(r"\D", "", x.get("price", ""))) for x in sections.get(item.get("slug"), {}).get("items", []) if re.sub(r"\D", "", x.get("price", ""))]
         if nums:
             svc["offers"] = {"@type": "AggregateOffer", "lowPrice": min(nums), "highPrice": max(nums), "priceCurrency": "EUR", "url": canonical(site, "tarifs.html") + "#" + item.get("slug", "")}
         graph.append(svc)
-    qa = faq_items(site, pricing)
+    faq_on = any(x.get("type") == "faq" and x.get("published", True) for x in site.get("homeSections", []))
+    qa = faq_items(site, pricing) if faq_on else []
     if qa:
         graph.append({"@type": "FAQPage", "@id": base + "#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
@@ -591,6 +598,21 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
       <section class="services section-shell" id="univers" aria-labelledby="services-title">
         <div class="section-heading"><div><p class="eyebrow">{esc(cfg.get('eyebrow','Savoir-faire'))}</p><h2 id="services-title">{esc(cfg.get('title','Des contenus adaptés à chaque diffusion.'))}</h2></div></div>
         <div class="service-grid">{cards}</div>
+      </section>"""
+
+    def render_about_home(_: dict[str, Any]) -> str:
+        about = site.get('about', {})
+        src = about.get('image', '')
+        w, hh, default_alt = image_dimensions.get(src, (1600, 2000, ''))
+        img = f'<figure class="ah-fig">{image_tag(src, about.get("imageAlt") or default_alt, width=w, height=hh, sizes="(max-width: 760px) 92vw, 40vw")}</figure>' if src else ''
+        paragraphs = ''.join(f'<p>{esc(p)}</p>' for p in about.get('paragraphs', []))
+        return f"""
+      <section class="cine-section tex ah" id="a-propos" aria-labelledby="ah-title">
+        <div class="section-shell ah-grid">
+          {img}
+          <div class="ah-copy"><p class="eyebrow">{esc(about.get('eyebrow', 'Qui je suis'))}</p><h2 id="ah-title" class="sub-title">{lines_html(about.get('titleLines') or [about.get('title', '')])}</h2>{paragraphs}
+            <div class="cine-actions"><a class="button button-ghost" href="a-propos.html">{esc(about.get('linkLabel', 'En savoir plus sur moi'))}</a></div></div>
+        </div>
       </section>"""
 
     def render_about(_: dict[str, Any]) -> str:
@@ -842,7 +864,7 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
               <p class="nb-sub">{esc(cfg.get('deliverablesLabel', 'Ce que je livre'))}</p>
               <ul class="nb-list">{deliverables}</ul>
               <div class="cine-actions">{link_button(cfg.get('quoteLabel', 'Demander un devis'), 'contact.html')}{film}</div>
-              <a class="text-link nb-pricing" href="tarifs.html#{esc(item.get('slug', ''))}">{esc(cfg.get('pricingLabel', 'Voir les tarifs'))} <span aria-hidden="true">→</span></a>
+              <p class="nb-links">{f'<a class="text-link nb-page" href="{esc(item["slug"])}.html">{esc(item["pageLinkLabel"])} <span aria-hidden="true">→</span></a>' if item.get('pageLinkLabel') and item.get('slug') else ''}<a class="text-link nb-pricing" href="tarifs.html#{esc(item.get('slug', ''))}">{esc(cfg.get('pricingLabel', 'Voir les tarifs'))} <span aria-hidden="true">→</span></a></p>
             </div>
           </article>""")
         lines = cfg.get('titleLines') or [cfg.get('title', '')]
@@ -885,6 +907,7 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
         'showreel': render_showreel,
         'services': render_services,
         'about': render_about,
+        'aboutHome': render_about_home,
         'projects': render_projects,
         'process': render_process,
         'testimonials': lambda _: testimonials_section(site),
@@ -1096,6 +1119,295 @@ def niche_page(site: dict[str, Any], niche: dict[str, Any], gallery: list[dict[s
 </main>
 '''+page_end(site)
 
+TP_CHECK = '<svg class="tp-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>'
+
+
+def tp_cards(site: dict[str, Any], section: dict[str, Any]) -> list[str]:
+    """Cartes de prix d'un domaine (même rendu sur Tarifs et sur la page métier)."""
+    pricing_ui = site.get('ui', {}).get('pricing', {})
+    items = section['items']
+    featured = next((i for i, x in enumerate(items) if x.get('featured')), 1 if len(items) == 3 else -1)
+    cards = []
+    for i, item in enumerate(items):
+        price = item.get('price', '')
+        prefix = ''
+        for pre in ('À partir de ', 'A partir de '):
+            if price.startswith(pre):
+                prefix, price = pre.strip(), price[len(pre):]
+        details = ''.join(f'<li>{TP_CHECK}<span>{esc(x)}</span></li>' for x in item.get('details', []))
+        tags = ' · '.join(esc(x) for x in item.get('tags', []))
+        is_feat = i == featured
+        badge = f'<p class="tp-badge">{esc(pricing_ui.get("featuredLabel", "Recommandé"))}</p>' if is_feat else ''
+        btn = 'button button-primary' if is_feat else 'button button-ghost'
+        small = f'<small>{esc(prefix)}</small>' if prefix else ''
+        ideal = f'<p class="tp-for">{esc(pricing_ui.get("idealLabel", "Idéal pour"))} : {tags}</p>' if tags else ''
+        cards.append(f"""<article class="tp-card{' is-featured' if is_feat else ''}">{badge}
+          <p class="tp-name">{esc(item['name'])}</p>
+          <p class="tp-price">{small}<strong>{esc(price)}{'<em> TTC</em>' if any(c.isdigit() for c in price) else ''}</strong></p>
+          {ideal}
+          <ul class="tp-list">{details}</ul>
+          <a class="{btn}" href="contact.html?pack={url_quote(section['title'] + ' — ' + item['name'])}">{esc(pricing_ui.get('packButtonLabel', 'Demander ce pack'))}</a>
+        </article>""")
+    return cards
+
+
+def min_price(pricing: dict[str, Any], section_id: str) -> int | None:
+    section = next((x for x in pricing.get('sections', []) if x.get('id') == section_id), {})
+    nums = [int(re.sub(r"\D", "", x.get("price", ""))) for x in section.get("items", []) if re.sub(r"\D", "", x.get("price", ""))]
+    return min(nums) if nums else None
+
+
+def lines_html(lines: list[str], alt: str = 'line-muted') -> str:
+    return ' '.join(f'<span class="line{(" " + alt) if i else ""}">{esc(l)}</span>' for i, l in enumerate(lines))
+
+
+def fq_block(cfg: dict[str, Any], qa: list[tuple[str, str]], anchor: str = 'faq') -> str:
+    if not qa:
+        return ''
+    lines = cfg.get('titleLines') or [cfg.get('title', 'Questions fréquentes')]
+    items = ''.join(f'<details class="fq-item"><summary><h3>{esc(q)}</h3><span class="fq-icon" aria-hidden="true"></span></summary><p>{esc(a)}</p></details>' for q, a in qa)
+    btn = f'<a class="button button-ghost" href="{esc(cfg.get("ctaHref", "contact.html"))}">{esc(cfg.get("ctaLabel", "Demander un devis"))}</a>'
+    return f"""
+  <section class="cine-section fq" id="{esc(anchor)}" aria-labelledby="{esc(anchor)}-title">
+    <div class="section-shell fq-grid">
+      <div class="fq-head"><p class="eyebrow">{esc(cfg.get('eyebrow', 'Questions fréquentes'))}</p><h2 id="{esc(anchor)}-title" class="sub-title">{lines_html(lines)}</h2><p>{esc(cfg.get('text', ''))}</p>{btn}</div>
+      <div class="fq-list">{items}</div>
+    </div>
+  </section>"""
+
+
+def contact_band(site: dict[str, Any], title_lines: list[str], text: str, label: str, href: str) -> str:
+    wa = re.sub(r"\D", "", site.get('quickContact', {}).get('whatsappNumber') or site['phoneHref'])
+    wa_msg = site.get('quickContact', {}).get('whatsappMessage', 'Bonjour, je vous contacte depuis le site MR Prod au sujet d’un projet.')
+    title = ' '.join(f'<span class="line{" line-alt" if i else ""}">{esc(l)}</span>' for i, l in enumerate(title_lines))
+    return f"""
+  <section class="cine-section tex-warm cine-contact" aria-labelledby="contact-band-title">
+    <div class="section-shell">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-band-title" class="display">{title}</h2>
+      <p class="cine-lead">{esc(text)}</p>
+      <div class="cine-actions"><a class="button button-primary" href="{esc(href)}">{esc(label)}</a><a class="button button-ghost" href="https://wa.me/{esc(wa)}?text={esc(url_quote(wa_msg))}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+      <p class="cine-direct"><a href="tel:{esc(site['phoneHref'])}">{esc(site['phoneDisplay'])}</a><a href="mailto:{esc(site['email'])}">{esc(site['email'])}</a><a href="{esc(site['instagramUrl'])}" target="_blank" rel="noopener noreferrer">Instagram {esc(site['instagramLabel'])}</a></p>
+    </div>
+  </section>"""
+
+
+def zones_html(title: str, places: list[str], note: str) -> str:
+    chips = ''.join(f'<li>{esc(p)}</li>' for p in places)
+    return f'<div class="mt-zones"><p class="eyebrow">{esc(title)}</p><ul>{chips}</ul><p>{esc(note)}</p></div>'
+
+
+def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str, Any]], videos: list[dict[str, Any]], pricing: dict[str, Any]) -> str:
+    """Page métier (sport, immobilier, événementiel) : même direction artistique que l'accueil."""
+    slug = m['slug']
+    label = m.get('navLabel', '')
+    service = m.get('serviceParam', label)
+    contact_href = f"contact.html?service={url_quote(service)}"
+    niche = next((x for x in site.get('nichesSection', {}).get('items', []) if x.get('slug') == slug), {})
+    dims = {x['src']: x for x in gallery}
+    photos = [x for x in sorted(gallery, key=lambda x: x.get('position', 0)) if x.get('published', True) and x.get('category') == m['category']]
+    vids = [x for x in sorted(videos, key=lambda x: x.get('position', 0)) if x.get('published', True) and x.get('category') == m['category']]
+    main_film = niche.get('film')
+    vids.sort(key=lambda v: 0 if v.get('id') == main_film else 1)
+
+    hero_src = m.get('heroImage', '')
+    hd = dims.get(hero_src, {})
+    hero_alt = m.get('heroImageAlt') or hd.get('alt', '')
+    hero_bg = image_tag(hero_src, hero_alt, width=hd.get('width'), height=hd.get('height'), loading='eager', sizes='100vw', class_name='cine-bg', fetchpriority='high') if hero_src else ''
+    film_btn = ''
+    if main_film:
+        film_btn = (f'<button type="button" class="button button-ghost" data-showreel="{esc(main_film)}" data-title="{esc(niche.get("filmTitle", label))}">'
+                    f'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{esc(m.get("filmButtonLabel", "Voir le film"))}</button>')
+
+    paragraphs = ''.join(f'<p>{esc(p)}</p>' for p in m.get('intro', []))
+    deliverables = ''.join(f'<li>{TP_CHECK}<span>{esc(d)}</span></li>' for d in niche.get('deliverables', []))
+    zones = zones_html(m.get('zonesTitle', 'Où je travaille'), m.get('zones', []), m.get('zonesNote', ''))
+
+    cols: list[list[str]] = [[], [], []]
+    heights = [0.0, 0.18, 0.08]
+    for i, p in enumerate(photos):
+        t = heights.index(min(heights))
+        heights[t] += (p.get('height') or 1) / (p.get('width') or 1) + 0.05
+        cols[t].append(f'<figure class="mt-photo"><button type="button" class="image-button" data-lightbox-src="{esc(p["src"])}" data-lightbox-alt="{esc(p.get("alt", ""))}" aria-label="Agrandir : {esc(p.get("alt", ""))}">{image_tag(p["src"], p.get("alt", ""), width=p.get("width"), height=p.get("height"), loading="lazy", sizes="(max-width: 760px) 46vw, 31vw")}</button></figure>')
+    photo_cols = ''.join(f'<div class="mt-col">{"".join(c)}</div>' for c in cols)
+
+    film_cards = []
+    for v in vids:
+        vertical = 'vertical' in v.get('layout', '') or 'vertical' in v.get('title', '').lower()
+        film_cards.append(f"""<article class="mt-film{' mt-film-v' if vertical else ''}">
+        <div class="video-poster" data-youtube="{esc(v['id'])}" data-title="{esc(v['title'])}">
+          <img src="{esc(video_thumb(v['id']))}" alt="Aperçu vidéo : {esc(v['title'])}" loading="lazy" width="480" height="360">
+          <button type="button" data-video-play aria-label="Lire : {esc(v['title'])}"><span aria-hidden="true">▶</span></button>
+        </div>
+        <h3>{esc(v['title'])}</h3>
+      </article>""")
+    films_block = f"""
+  <section class="cine-section" id="films" aria-labelledby="films-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">{esc(m.get('filmsEyebrow', 'Vidéo'))}</p><h2 id="films-title" class="sub-title">{lines_html(m.get('filmsTitleLines', ['Les films.']))}</h2></div><p>{esc(m.get('filmsText', ''))}</p></div>
+      <div class="mt-films">{''.join(film_cards)}</div>
+    </div>
+  </section>""" if film_cards else ''
+
+    section = next((x for x in pricing.get('sections', []) if x.get('id') == slug), None)
+    pricing_block = ''
+    if section:
+        pricing_block = f"""
+  <section class="cine-section tex mt-pricing" id="tarifs" aria-labelledby="mt-tarifs-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">{esc(m.get('pricingEyebrow', 'Tarifs'))}</p><h2 id="mt-tarifs-title" class="sub-title">{lines_html(m.get('pricingTitleLines', ['Les tarifs.']))}</h2></div><p>{esc(section.get('subtitle', ''))} {esc(pricing.get('meta', {}).get('vatNote', ''))}</p></div>
+      <div class="tp-grid">{''.join(tp_cards(site, section))}</div>
+      <p class="mt-note">{esc(pricing.get('travel', {}).get('included', ''))} {esc(pricing.get('travel', {}).get('extra', ''))} <a class="text-link" href="tarifs.html#{esc(slug)}">Voir tous les tarifs <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>"""
+
+    low = min_price(pricing, slug)
+    price_answer = (f"Les formules commencent à {low:,} € TTC (TVA non applicable, article 293 B du CGI). Le détail de chaque formule est plus haut sur cette page, et chaque projet a son devis.".replace(',', ' ')) if low else ''
+    qa = [(x['q'], x['a'].replace('{pricing}', price_answer)) for x in m.get('faq', []) if x.get('q') and x.get('a')]
+    faq_cfg = {'eyebrow': 'Questions fréquentes', 'titleLines': m.get('faqTitleLines', ['Vos questions.']), 'text': m.get('faqText', ''), 'ctaLabel': 'Demander un devis', 'ctaHref': contact_href}
+
+    others = []
+    for o in site.get('metierPages', []):
+        if o['slug'] == slug:
+            continue
+        od = dims.get(o.get('heroImage', ''), {})
+        others.append((o['slug'] + '.html', o.get('navLabel', ''), o.get('cardText', ''), o.get('heroImage', ''), od))
+    about = site.get('aboutPage', {})
+    others.append(('a-propos.html', 'À propos', about.get('cardText', 'Qui je suis et comment je travaille.'), about.get('cardImage', ''), dims.get(about.get('cardImage', ''), {})))
+    other_cards = ''.join(f"""<a class="uni-card" href="{esc(href)}">
+          {image_tag(img, '', width=d.get('width'), height=d.get('height'), sizes='(max-width: 760px) 92vw, 31vw') if img else ''}
+          <span class="uni-shade" aria-hidden="true"></span>
+          <span class="uni-copy"><span class="uni-title">{esc(t)}</span><span class="uni-text">{esc(txt)}</span><span class="uni-more">Découvrir <span aria-hidden="true">→</span></span></span>
+        </a>""" for href, t, txt, img, d in others)
+
+    base = canonical(site, '')
+    url = canonical(site, slug + '.html')
+    places = site.get('areaServedPlaces') or []
+    graph: list[dict[str, Any]] = [{
+        "@type": "Service", "@id": url + "#service", "name": m.get('schemaName', m.get('seoTitle', label)), "serviceType": m.get('serviceTypes', [label]),
+        "description": m.get('description', ''), "url": url, "image": canonical(site, hero_src) if hero_src else None,
+        "provider": {"@type": "ProfessionalService", "@id": base + "#entreprise", "name": site['brand'], "url": base, "telephone": site['phoneHref'],
+                     "address": {"@type": "PostalAddress", "addressLocality": "Mandelieu-la-Napoule", "postalCode": "06210", "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"}},
+        "areaServed": [{"@type": "Country" if p == "France" else "Place", "name": p} for p in dict.fromkeys(m.get('zones', []) + places)],
+    }]
+    if section and low:
+        nums = [int(re.sub(r"\D", "", x.get("price", ""))) for x in section['items'] if re.sub(r"\D", "", x.get("price", ""))]
+        graph[0]["offers"] = {"@type": "AggregateOffer", "lowPrice": min(nums), "highPrice": max(nums), "priceCurrency": "EUR", "url": url + "#tarifs"}
+    graph[0] = {k: v for k, v in graph[0].items() if v is not None}
+    if qa:
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
+    for v in vids:
+        graph.append({"@type": "VideoObject", "name": v.get('title', ''), "description": v.get('description') or f"{v.get('title', '')}, {label.lower()} par MR Prod", "thumbnailUrl": video_thumb(v.get('id', '')), "uploadDate": v.get('uploadDate', '2025-06-01'), "embedUrl": f"https://www.youtube-nocookie.com/embed/{v.get('id', '')}", "contentUrl": f"https://www.youtube.com/watch?v={v.get('id', '')}"})
+    graph.append(breadcrumb_schema(site, [("Accueil", ""), (label, slug + ".html")]))
+    for g in graph:
+        g.pop('@context', None)
+    schema = {"@context": "https://schema.org", "@graph": graph}
+
+    return head(site, title=m['seoTitle'], description=m['description'], path=slug + '.html', current=m.get('navKey', ''), og_image=hero_src or None, extra=json_ld(schema)) + f"""
+<main id="contenu" class="page-main metier">
+  <section class="cine-hero cine-hero-niche mt-hero" aria-labelledby="mt-title">
+    {hero_bg}
+    <div class="cine-shade" aria-hidden="true"></div>
+    <div class="section-shell cine-hero-inner">
+      <nav class="mt-crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>{esc(label)}</span></nav>
+      <p class="eyebrow">{esc(m.get('eyebrow', ''))}</p>
+      <h1 id="mt-title" class="display niche-title">{lines_html(m.get('h1Lines', [label]), 'line-alt')}</h1>
+      <div class="cine-hero-row">
+        <p class="cine-lead">{esc(m.get('heroText', ''))}</p>
+        <div class="cine-actions"><a class="button button-primary" href="{esc(contact_href)}">Demander un devis</a>{film_btn}</div>
+      </div>
+    </div>
+  </section>
+  <section class="cine-section tex mt-intro" aria-labelledby="mt-intro-title">
+    <div class="section-shell mt-intro-grid">
+      <div><p class="eyebrow">{esc(m.get('introEyebrow', ''))}</p><h2 id="mt-intro-title" class="sub-title">{lines_html(m.get('introTitleLines', []))}</h2>{zones}</div>
+      <div class="mt-intro-text">{paragraphs}<p class="nb-sub">{esc(m.get('deliverablesLabel', 'Ce que je livre'))}</p><ul class="tp-list mt-deliv">{deliverables}</ul></div>
+    </div>
+  </section>
+  <section class="cine-section mt-gallery" id="photos" aria-labelledby="photos-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">{esc(m.get('photosEyebrow', 'Photographie'))}</p><h2 id="photos-title" class="sub-title">{lines_html(m.get('photosTitleLines', ['Les photos.']))}</h2></div><p>{esc(m.get('photosText', ''))}</p></div>
+      <div class="mt-cols">{photo_cols}</div>
+    </div>
+  </section>
+  {films_block}
+  {testimonials_section(site, slug)}
+  {pricing_block}
+  {fq_block(faq_cfg, qa)}
+  {contact_band(site, m.get('ctaTitleLines', ['Parlons de', 'votre projet.']), m.get('ctaText', ''), 'Demander un devis', contact_href)}
+  <section class="cine-section tex" aria-labelledby="mt-more-title">
+    <div class="section-shell">
+      <div class="cine-heading"><h2 id="mt-more-title" class="sub-title"><span class="line">Voir aussi.</span></h2></div>
+      <div class="uni-grid">{other_cards}</div>
+    </div>
+  </section>
+</main>
+""" + page_end(site)
+
+
+def about_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict[str, Any]) -> str:
+    a = site.get('aboutPage', {})
+    dims = {x['src']: x for x in gallery}
+    img = a.get('image', '')
+    d = dims.get(img, {})
+    figure = f'<figure class="ab-fig">{image_tag(img, a.get("imageAlt") or d.get("alt", ""), width=d.get("width"), height=d.get("height"), loading="eager", sizes="(max-width: 760px) 92vw, 42vw", fetchpriority="high")}{f'<figcaption class="ab-credit">{esc(a["imageCredit"])}</figcaption>' if a.get('imageCredit') else ''}</figure>' if img else ''
+    story = ''.join(f'<p>{esc(p)}</p>' for p in a.get('story', []))
+    steps = ''.join(f'<li><span class="ab-num">{i + 1:02d}</span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(a.get('steps', [])))
+    metiers = ''.join(f'<li><a href="{esc(x["slug"])}.html"><strong>{esc(x.get("navLabel", ""))}</strong><span>{esc(x.get("cardText", ""))}</span><em aria-hidden="true">→</em></a></li>' for x in site.get('metierPages', []))
+    zones = zones_html(a.get('zonesTitle', 'Où je travaille'), a.get('zones', []), a.get('zonesNote', ''))
+    qa = faq_items(site, pricing, general_only=True)
+    base = canonical(site, '')
+    url = canonical(site, 'a-propos.html')
+    person = {"@type": "Person", "@id": base + "#matteo-roche", "name": site['person'], "jobTitle": "Vidéaste et photographe",
+              "description": site['profession'], "url": url, "sameAs": [site['instagramUrl']],
+              "worksFor": {"@type": "ProfessionalService", "@id": base + "#entreprise", "name": site['brand'], "url": base},
+              "workLocation": {"@type": "Place", "name": "Mandelieu-la-Napoule", "address": {"@type": "PostalAddress", "addressLocality": "Mandelieu-la-Napoule", "postalCode": "06210", "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"}},
+              "knowsAbout": ["Vidéo", "Photographie", "Drone", "Montage vidéo", "Étalonnage", "Sport automobile", "Immobilier de prestige", "Événementiel"]}
+    graph: list[dict[str, Any]] = [{"@type": "AboutPage", "@id": url, "url": url, "name": a.get('seoTitle', ''), "mainEntity": {"@id": base + "#matteo-roche"}}, person]
+    if qa:
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in qa]})
+    graph.append({k: v for k, v in breadcrumb_schema(site, [("Accueil", ""), ("À propos", "a-propos.html")]).items() if k != '@context'})
+    faq_cfg = dict(site.get('faqSection', {}))
+    faq_cfg.update({'titleLines': a.get('faqTitleLines', ['Questions', 'fréquentes.']), 'text': a.get('faqText', faq_cfg.get('text', '')), 'ctaLabel': 'Demander un devis', 'ctaHref': 'contact.html'})
+    return head(site, title=a.get('seoTitle', ''), description=a.get('description', ''), path='a-propos.html', current='about', og_image=img or None, extra=json_ld({"@context": "https://schema.org", "@graph": graph})) + f"""
+<main id="contenu" class="page-main apropos">
+  <section class="cine-section tex ab-hero" aria-labelledby="ab-title">
+    <div class="section-shell ab-grid">
+      <div class="ab-copy">
+        <nav class="mt-crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>À propos</span></nav>
+        <p class="eyebrow">{esc(a.get('eyebrow', 'À propos'))}</p>
+        <h1 id="ab-title" class="display ab-title">{lines_html(a.get('h1Lines', []), 'line-alt')}</h1>
+        <p class="cine-lead">{esc(a.get('lead', ''))}</p>
+        <div class="cine-actions"><a class="button button-primary" href="contact.html">Présenter votre projet</a>{f'<button type="button" class="button button-ghost" data-showreel="{esc(site["showreelId"])}" data-title="Showreel"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Showreel</button>' if site.get('showreelId') else ''}</div>
+      </div>
+      {figure}
+    </div>
+  </section>
+  <section class="cine-section mt-intro" aria-labelledby="ab-story-title">
+    <div class="section-shell mt-intro-grid">
+      <div><p class="eyebrow">{esc(a.get('storyEyebrow', 'Mon parcours'))}</p><h2 id="ab-story-title" class="sub-title">{lines_html(a.get('storyTitleLines', []))}</h2>{zones}</div>
+      <div class="mt-intro-text">{story}</div>
+    </div>
+  </section>
+  <section class="cine-section tex" aria-labelledby="ab-metiers-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">Ce que je fais</p><h2 id="ab-metiers-title" class="sub-title">{lines_html(a.get('metiersTitleLines', ['Trois métiers.']))}</h2></div><p>{esc(a.get('metiersText', ''))}</p></div>
+      <ul class="ab-metiers">{metiers}</ul>
+    </div>
+  </section>
+  <section class="cine-section" aria-labelledby="ab-steps-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">Méthode</p><h2 id="ab-steps-title" class="sub-title">{lines_html(a.get('stepsTitleLines', ['Comment je travaille.']))}</h2></div></div>
+      <ol class="ab-steps">{steps}</ol>
+    </div>
+  </section>
+  {testimonials_section(site)}
+  {fq_block(faq_cfg, qa)}
+  {contact_band(site, ['Parlons de', 'votre projet.'], site.get('contactCta', {}).get('text', ''), 'Présenter votre projet', 'contact.html')}
+</main>
+""" + page_end(site)
+
+
 def pricing_page(site: dict[str, Any], pricing: dict[str, Any]) -> str:
     page = site.get('pages', {}).get('pricing', {})
     pricing_ui = site.get('ui', {}).get('pricing', {})
@@ -1107,32 +1419,10 @@ def pricing_page(site: dict[str, Any], pricing: dict[str, Any]) -> str:
         niche = niches.get(sid, {})
         short = niche.get('label') or section['title']
         tabs.append(f'<a href="#{esc(sid)}" data-tab="{esc(sid)}"><span>{n + 1:02d}</span>{esc(short)}</a>')
-        items = section['items']
-        featured = next((i for i, x in enumerate(items) if x.get('featured')), 1 if len(items) == 3 else -1)
-        cards = []
-        for i, item in enumerate(items):
-            price = item.get('price', '')
-            prefix = ''
-            for pre in ('À partir de ', 'A partir de '):
-                if price.startswith(pre):
-                    prefix, price = pre.strip(), price[len(pre):]
-            details = ''.join(f'<li>{check}<span>{esc(x)}</span></li>' for x in item.get('details', []))
-            tags = ' · '.join(esc(x) for x in item.get('tags', []))
-            is_feat = i == featured
-            badge = f'<p class="tp-badge">{esc(pricing_ui.get("featuredLabel", "Recommandé"))}</p>' if is_feat else ''
-            btn = 'button button-primary' if is_feat else 'button button-ghost'
-            small = f'<small>{esc(prefix)}</small>' if prefix else ''
-            ideal = f'<p class="tp-for">{esc(pricing_ui.get("idealLabel", "Idéal pour"))} : {tags}</p>' if tags else ''
-            cards.append(f"""<article class="tp-card{' is-featured' if is_feat else ''}">{badge}
-          <p class="tp-name">{esc(item['name'])}</p>
-          <p class="tp-price">{small}<strong>{esc(price)}{'<em> TTC</em>' if any(c.isdigit() for c in price) else ''}</strong></p>
-          {ideal}
-          <ul class="tp-list">{details}</ul>
-          <a class="{btn}" href="contact.html?pack={url_quote(section['title'] + ' — ' + item['name'])}">{esc(pricing_ui.get('packButtonLabel', 'Demander ce pack'))}</a>
-        </article>""")
+        cards = tp_cards(site, section)
         img = (niche.get('images') or [''])[0]
         band = f'<div class="tp-band" aria-hidden="true">{image_tag(img, "", width=1600, height=1000, sizes="100vw")}</div>' if img else ''
-        work = f'<a class="text-link" href="index.html#{esc(niche.get("anchor", ""))}">{esc(pricing_ui.get("seeWorkLabel", "Voir les réalisations"))} <span aria-hidden="true">→</span></a>' if niche else ''
+        work = f'<a class="text-link" href="{esc(sid)}.html">{esc(pricing_ui.get("seeWorkLabel", "Voir les réalisations"))} <span aria-hidden="true">→</span></a>' if niche else ''
         sections.append(f"""
   <section class="tp-section" id="{esc(sid)}" aria-labelledby="tp-{esc(sid)}">
     {band}
@@ -1426,7 +1716,7 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
         for v in vids:
             lines.append(f"- {v.get('title','')} : https://www.youtube.com/watch?v={v.get('id','')}")
         lines.append("")
-    qa = faq_items(site, pricing)
+    qa = faq_items(site, pricing, general_only=bool(site.get('metierPages')))
     if qa:
         lines.append("## Questions fréquentes")
         lines.append("")
@@ -1436,26 +1726,32 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
     lines.append("## Univers d'activité")
     lines.append("")
     pricing_sections = {s.get("id"): s for s in pricing.get("sections", [])}
-    for niche in site.get("nichePages", []):
-        lines.append(f"### {niche.get('navLabel', niche['eyebrow'])}")
+    for niche in site.get("metierPages") or site.get("nichePages", []):
+        lines.append(f"### {niche.get('navLabel', niche.get('eyebrow', ''))}")
         lines.append("")
-        lines.append(f"- Page : {niche_url(site, niche)}")
+        lines.append(f"- Page : {canonical(site, niche['slug'] + '.html') if site.get('metierPages') else niche_url(site, niche)}")
         lines.append(f"- Résumé : {niche.get('description','')}")
+        if niche.get('zones'):
+            lines.append(f"- Zones : {', '.join(niche['zones'])}")
         section = pricing_sections.get(niche["slug"])
         if section:
             tier_summary = "; ".join(f"{item.get('name','')} {item.get('price','')}" for item in section.get("items", []))
             lines.append(f"- Tarifs indicatifs : {tier_summary}")
-        for item in niche.get("faqItems", []):
-            q = item.get("question", "")
-            a = item.get("answer", "")
-            if q and a:
+        for item in niche.get("faq") or niche.get("faqItems", []):
+            q = item.get("q") or item.get("question", "")
+            a = (item.get("a") or item.get("answer", "")).replace("{pricing}", f"À partir de {min_price(pricing, niche['slug'])} € TTC.")
+            if q and a and '{' not in a:
                 lines.append(f"- Q : {q} R : {a}")
         lines.append("")
     lines.append("## Pages principales")
     lines.append("")
     lines.append(f"- [Accueil]({canonical(site,'')})")
-    for niche in site.get("nichePages", []):
+    for niche in ([] if site.get('metierPages') else site.get("nichePages", [])):
         lines.append(f"- [{niche.get('navLabel', niche['eyebrow'])}]({niche_url(site, niche)})")
+    for m in site.get('metierPages', []):
+        lines.append(f"- [{m.get('navLabel', '')}]({canonical(site, m['slug'] + '.html')}) : {m.get('description', '')}")
+    if site.get('aboutPage'):
+        lines.append(f"- [À propos]({canonical(site, 'a-propos.html')}) : {site['aboutPage'].get('description', '')}")
     lines.append(f"- [Tarifs]({canonical(site,'tarifs.html')})")
     lines.append(f"- [Contact]({canonical(site,'contact.html')})")
     lines.append(f"- [Mentions légales]({canonical(site,'mentions-legales.html')})")
@@ -1477,7 +1773,7 @@ def niche_url(site: dict[str, Any], niche: dict[str, Any]) -> str:
 
 
 def make_sitemap(site: dict[str, Any]) -> str:
-    urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])
+    urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + ([x['slug']+'.html' for x in site.get('metierPages', [])] or ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])) + (['a-propos.html'] if site.get('aboutPage') else [])
     if site.get('pages', {}).get('cgv') and not site['pages']['cgv'].get('draft'):
         urls.append('cgv.html')
     today=datetime.now(timezone.utc).date().isoformat()
@@ -1506,7 +1802,12 @@ def build(*, optimize: bool = True) -> list[str]:
     }
     niche_anchor = {x.get('slug'): x.get('anchor') for x in site.get('nichesSection', {}).get('items', [])}
     niche_enabled = site.get('nichePagesEnabled', True)
-    for niche in site.get("nichePages", []):
+    metiers = site.get('metierPages', [])
+    for m in metiers:
+        pages[m['slug'] + '.html'] = metier_page(site, m, gallery, videos, pricing)
+    if site.get('aboutPage'):
+        pages['a-propos.html'] = about_page(site, gallery, pricing)
+    for niche in ([] if metiers else site.get("nichePages", [])):
         if niche_enabled:
             pages[niche["slug"] + ".html"] = niche_page(site, niche, gallery, videos, pricing)
         else:

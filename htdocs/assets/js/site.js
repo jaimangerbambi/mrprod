@@ -400,9 +400,11 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
   const zoomTiles = (vh, y) => {
     const rt = geo.collage.top - y;
     if (rt > vh * 1.2 || rt + geo.collage.h < -vh * 0.2) return;
-    geo.tiles.forEach(({ t, c, col }) => {
-      const focal = vh * (desktop.matches ? [0.36, 0.52, 0.68][col] : [0.42, 0.6][col] || 0.5);
-      const k = Math.max(0, 1 - Math.abs(c - y - focal) / (vh * 0.42));
+    geo.tiles.forEach(({ t, c }) => {
+      // La photo grossit en entrant par le bas, reste en grand tant qu'elle
+      // est dans la zone centrale de l'écran, puis rapetisse en sortant en haut.
+      const p = (c - y) / vh;
+      const k = p > 0.78 ? Math.max(0, 1 - (p - 0.78) / 0.3) : p < 0.22 ? Math.max(0, 1 - (0.22 - p) / 0.3) : 1;
       const e = k * k * (3 - 2 * k);
       const st = zoomState.get(t) || { cur: 0.6, shown: -1 };
       st.target = 0.6 + 0.4 * e;

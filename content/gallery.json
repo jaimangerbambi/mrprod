@@ -944,5 +944,16 @@
     "alt": "Chambre d’une grande maison à Magagnosc, près de Grasse",
     "published": true,
     "position": 86
+  },
+  {
+    "id": "matteo-roche-videaste",
+    "src": "images/matteo-roche-videaste.jpg",
+    "category": "apropos",
+    "categoryLabel": "À propos",
+    "alt": "Matteo Roche, vidéaste et photographe à Mandelieu-la-Napoule, réglant sa caméra Sony sur un stabilisateur",
+    "width": 1500,
+    "height": 2000,
+    "published": false,
+    "position": 999
   }
 ]

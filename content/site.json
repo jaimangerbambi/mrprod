@@ -16,8 +16,11 @@
   "formEndpoint": "https://formsubmit.co/4b24e9f8f6245bad6a6253cfdf137272",
   "websiteFormEndpoint": "https://formsubmit.co/989c20c1e333828cc489111bf36c0f38",
   "hero": {
-    "displayTitle": ["Films & photos", "au rendu cinéma."],
-    "seoH1Prefix": "MR Prod, vidéaste et photographe sur la Côte d’Azur :",
+    "displayTitle": [
+      "Films & photos",
+      "au rendu cinéma."
+    ],
+    "seoH1Prefix": "MR Prod, photographe et vidéaste à Cannes et sur la Côte d’Azur :",
     "eyebrowShort": "Vidéaste & photographe · Côte d’Azur",
     "shortText": "Je filme et photographie le sport automobile, l’immobilier de prestige et les événements. Basé à Mandelieu-la-Napoule, je me déplace partout en France et à l’étranger.",
     "backgroundImage": "images/mro04283.jpg",
@@ -59,12 +62,18 @@
     "galleryAriaLabel": "Aperçu des réalisations"
   },
   "about": {
-    "eyebrow": "À propos",
-    "title": "Une exigence cinéma, de la préparation à la livraison.",
+    "eyebrow": "Qui je suis",
+    "titleLines": [
+      "Matteo Roche,",
+      "vidéaste et photographe."
+    ],
     "paragraphs": [
-      "Diplômé d’une école d’audiovisuel, j’accompagne chaque projet de la préparation à la post-production : cadrage, lumière, son, montage, étalonnage cinéma et déclinaisons adaptées à la diffusion.",
-      "Je travaille exclusivement sur des projets sport mécanique, immobilier de prestige et événementiel haut de gamme, pour garder une exigence constante sur chaque livraison."
-    ]
+      "Je suis diplômé d’une école d’audiovisuel et basé à Mandelieu-la-Napoule, près de Cannes. Je fais la photo, la vidéo, le drone, le montage et l’étalonnage moi-même.",
+      "Je travaille sur trois domaines, le sport automobile, l’immobilier de prestige et l’événementiel, sur toute la Côte d’Azur et partout en France."
+    ],
+    "image": "images/matteo-roche-videaste.jpg",
+    "imageAlt": "Matteo Roche, vidéaste et photographe à Mandelieu-la-Napoule, réglant sa caméra Sony sur un stabilisateur",
+    "linkLabel": "En savoir plus sur moi"
   },
   "services": [
     {
@@ -170,16 +179,16 @@
     }
   ],
   "seo": {
-    "homeTitle": "Vidéaste Côte d’Azur : sport auto, immobilier, événementiel | MR Prod",
-    "homeDescription": "Vidéaste et photographe près de Cannes : films et photos au rendu cinéma pour le sport automobile, l’immobilier de prestige et l’événementiel. Réponse sous 48 h.",
+    "homeTitle": "Photographe et vidéaste à Cannes, Côte d’Azur | MR Prod",
+    "homeDescription": "Photographe et vidéaste à Mandelieu-la-Napoule, près de Cannes, Nice et Monaco : sport automobile, immobilier de prestige et événementiel. Réponse sous 48 h.",
     "galleryTitle": "Photos sport auto, immobilier & événementiel | MR Prod",
     "galleryDescription": "Découvrez les photographies MR Prod : sport mécanique, immobilier de prestige et événementiel haut de gamme sur la Côte d’Azur.",
     "videoTitle": "Films & aftermovies Côte d’Azur | MR Prod",
     "videoDescription": "Découvrez les films cinéma et aftermovies MR Prod pour le sport mécanique, l’immobilier de prestige et l’événementiel haut de gamme.",
-    "pricingTitle": "Tarifs vidéo & photo premium Côte d’Azur | MR Prod",
+    "pricingTitle": "Tarifs photographe et vidéaste à Cannes | MR Prod",
     "pricingDescription": "Tarifs photo et vidéo sur la Côte d’Azur : sport automobile dès 390 €, immobilier et événementiel dès 490 €. Prix TTC, TVA non applicable, devis détaillé.",
-    "contactTitle": "Contact vidéaste premium Côte d’Azur | MR Prod",
-    "contactDescription": "Présentez votre saison sportive, votre bien de prestige ou votre événement haut de gamme à MR Prod. Réponse sous 24 à 48 heures.",
+    "contactTitle": "Contacter un photographe et vidéaste à Cannes | MR Prod",
+    "contactDescription": "Contactez Matteo Roche, photographe et vidéaste à Mandelieu-la-Napoule, près de Cannes : sport automobile, immobilier, événementiel. Réponse sous 24 à 48 heures.",
     "creationTitle": "Création de site web vitrine & portfolio | MR Prod",
     "creationDescription": "Demandez une estimation pour la création d’un site vitrine, d’un portfolio ou d’une boutique en ligne, rapide et adapté à votre activité.",
     "privacyTitle": "Politique de confidentialité | MR Prod",
@@ -278,14 +287,17 @@
       "Parlons de",
       "votre projet."
     ],
-    "text": "Matteo Roche, vidéaste et photographe à Mandelieu-la-Napoule. Je réponds sous 24 à 48 heures.",
+    "text": "Matteo Roche, photographe et vidéaste à Mandelieu-la-Napoule, près de Cannes. Je réponds sous 24 à 48 heures.",
     "ctaLabel": "Présenter votre projet",
     "ctaHref": "contact.html"
   },
-  "nichePagesEnabled": false,
+  "nichePagesEnabled": true,
   "nichesSection": {
     "eyebrow": "Ce que je fais",
-    "titleLines": ["Sport, immobilier", "et événementiel."],
+    "titleLines": [
+      "Sport, immobilier",
+      "et événementiel."
+    ],
     "text": "Je m’occupe du tournage, des photos, du drone, du montage et de l’étalonnage. Vous avez un seul interlocuteur, de la préparation à la livraison.",
     "quoteLabel": "Demander un devis",
     "filmLabel": "Voir un film",
@@ -299,12 +311,22 @@
         "title": "Des images de course pour vos fans et vos sponsors.",
         "text": "Je tourne en piste, dans le paddock et dans les stands, et je place vos partenaires là où on les voit. Films, photos d’action et formats courts pour les réseaux.",
         "audience": "Pilotes, teams, circuits, organisateurs et marques.",
-        "deliverables": ["Aftermovies de course et films sponsors", "Photos d’action, de piste et de paddock", "Formats courts pour les réseaux sociaux", "Une manche ou une saison complète"],
-        "images": ["images/mro04028.jpg", "images/voiture-18.jpg", "images/dsc02062.jpg"],
+        "deliverables": [
+          "Aftermovies de course et films sponsors",
+          "Photos d’action, de piste et de paddock",
+          "Formats courts pour les réseaux sociaux",
+          "Une manche ou une saison complète"
+        ],
+        "images": [
+          "images/mro04028.jpg",
+          "images/voiture-18.jpg",
+          "images/dsc02062.jpg"
+        ],
         "film": "Y72ye0_GSOg",
         "filmTitle": "Generation Drift — manche 5",
         "published": true,
-        "position": 1
+        "position": 1,
+        "pageLinkLabel": "Voir les réalisations sport automobile"
       },
       {
         "anchor": "immobilier",
@@ -313,12 +335,22 @@
         "title": "Donner envie de visiter avant le premier rendez-vous.",
         "text": "Photos, film de visite et vues aériennes par drone. Je choisis l’heure du tournage selon l’orientation de la maison, pour montrer ses volumes dans la meilleure lumière.",
         "audience": "Villas, propriétés d’exception, agences et promoteurs.",
-        "deliverables": ["Photos intérieures et extérieures en lumière naturelle", "Film de visite", "Prises de vue aériennes par drone", "Formats prêts pour les annonces et les réseaux"],
-        "images": ["images/dji-0327.jpg", "images/immo-13.jpg", "images/immo-02.jpg"],
+        "deliverables": [
+          "Photos intérieures et extérieures en lumière naturelle",
+          "Film de visite",
+          "Prises de vue aériennes par drone",
+          "Formats prêts pour les annonces et les réseaux"
+        ],
+        "images": [
+          "images/dji-0327.jpg",
+          "images/immo-13.jpg",
+          "images/immo-02.jpg"
+        ],
         "film": "xjHAEpTjFxM",
         "filmTitle": "Villa de prestige à Super Cannes",
         "published": true,
-        "position": 2
+        "position": 2,
+        "pageLinkLabel": "Voir les réalisations immobilières"
       },
       {
         "anchor": "evenementiel",
@@ -327,12 +359,22 @@
         "title": "Revivre votre événement, et le partager vite.",
         "text": "Aftermovie et reportage photo : la décoration, les discours, les invités. Un premier teaser peut partir sur vos réseaux peu après la soirée.",
         "audience": "Soirées de marque, lancements, réceptions et conventions.",
-        "deliverables": ["Aftermovie au rendu cinéma", "Reportage photo des moments clés", "Teasers livrés rapidement après l’événement", "Photo et vidéo par la même personne"],
-        "images": ["images/mro08505.jpg", "images/event-08.jpg", "images/mro08554.jpg"],
+        "deliverables": [
+          "Aftermovie au rendu cinéma",
+          "Reportage photo des moments clés",
+          "Teasers livrés rapidement après l’événement",
+          "Photo et vidéo par la même personne"
+        ],
+        "images": [
+          "images/mro08505.jpg",
+          "images/event-08.jpg",
+          "images/mro08554.jpg"
+        ],
         "film": "5v6EFtdGlaw",
         "filmTitle": "Réception au JW Marriott Cannes",
         "published": true,
-        "position": 3
+        "position": 3,
+        "pageLinkLabel": "Voir les réalisations événementielles"
       }
     ]
   },
@@ -342,7 +384,11 @@
     "tradeName": "MR Prod",
     "siret": "988 566 568 00016",
     "address": "182 route de Valbonne, 06370 Mouans-Sartoux (domiciliation)",
-    "officeAddress": {"streetAddress": "21 allée Charles Nungesser", "postalCode": "06210", "addressLocality": "Mandelieu-la-Napoule"},
+    "officeAddress": {
+      "streetAddress": "21 allée Charles Nungesser",
+      "postalCode": "06210",
+      "addressLocality": "Mandelieu-la-Napoule"
+    },
     "publicationDirector": "Matteo Roche",
     "host": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — téléphone : +1 877 448 4820 — https://github.com",
     "mediator": {
@@ -351,7 +397,23 @@
       "url": ""
     }
   },
-  "areaServedPlaces": ["Mandelieu-la-Napoule", "Cannes", "Nice", "Monaco", "Côte d’Azur", "France"],
+  "areaServedPlaces": [
+    "Mandelieu-la-Napoule",
+    "Cannes",
+    "Le Cannet",
+    "Mougins",
+    "Grasse",
+    "Antibes",
+    "Nice",
+    "Monaco",
+    "Saint-Raphaël",
+    "Fréjus",
+    "Saint-Tropez",
+    "Alpes-Maritimes",
+    "Var",
+    "Côte d’Azur",
+    "France"
+  ],
   "faqSection": {
     "eyebrow": "Questions fréquentes",
     "titleLines": [
@@ -378,23 +440,28 @@
       },
       {
         "q": "Travaillez-vous avec les pilotes, les teams et leurs sponsors ?",
-        "a": "Oui. Avant le tournage, je note vos partenaires, vos livrées et les moments à ne pas rater. Les images servent ensuite à vos dossiers sponsors, à la presse et à votre communication, sur une manche ou sur toute la saison."
+        "a": "Oui. Avant le tournage, je note vos partenaires, vos livrées et les moments à ne pas rater. Les images servent ensuite à vos dossiers sponsors, à la presse et à votre communication, sur une manche ou sur toute la saison.",
+        "metier": true
       },
       {
         "q": "Quels types de biens immobiliers photographiez-vous et filmez-vous ?",
-        "a": "Villas, appartements haut de gamme, domaines, programmes neufs et propriétés de prestige, sur la Côte d’Azur et ailleurs. Je travaille pour des propriétaires, des agences et des promoteurs."
+        "a": "Villas, appartements haut de gamme, domaines, programmes neufs et propriétés de prestige, sur la Côte d’Azur et ailleurs. Je travaille pour des propriétaires, des agences et des promoteurs.",
+        "metier": true
       },
       {
         "q": "Les prises de vue par drone sont-elles possibles ?",
-        "a": "Oui, si la météo, la réglementation et le lieu le permettent. Je vérifie les autorisations pendant la préparation du tournage."
+        "a": "Oui, si la météo, la réglementation et le lieu le permettent. Je vérifie les autorisations pendant la préparation du tournage.",
+        "metier": true
       },
       {
         "q": "Quels événements couvrez-vous ?",
-        "a": "Soirées de marque, lancements, conventions, réceptions, événements d’entreprise et fêtes privées. Je livre un aftermovie, un reportage photo, ou les deux."
+        "a": "Soirées de marque, lancements, conventions, réceptions, événements d’entreprise et fêtes privées. Je livre un aftermovie, un reportage photo, ou les deux.",
+        "metier": true
       },
       {
         "q": "Pouvez-vous livrer rapidement après un événement ?",
-        "a": "Oui. Je peux livrer une première sélection de photos ou un teaser court juste après l’événement, pour la presse, vos partenaires ou vos réseaux. On fixe le délai ensemble dans le devis."
+        "a": "Oui. Je peux livrer une première sélection de photos ou un teaser court juste après l’événement, pour la presse, vos partenaires ou vos réseaux. On fixe le délai ensemble dans le devis.",
+        "metier": true
       },
       {
         "q": "Quels sont vos délais de livraison ?",
@@ -409,8 +476,17 @@
   "marquee": {
     "ariaLabel": "Domaines : sport automobile, immobilier de prestige, événementiel",
     "rows": [
-      ["Sport automobile", "Immobilier de prestige", "Événementiel"],
-      ["Films", "Photos", "Drone", "Étalonnage"]
+      [
+        "Sport automobile",
+        "Immobilier de prestige",
+        "Événementiel"
+      ],
+      [
+        "Films",
+        "Photos",
+        "Drone",
+        "Étalonnage"
+      ]
     ]
   },
   "manifesto": {
@@ -419,27 +495,144 @@
     "signature": "Matteo Roche, MR Prod"
   },
   "collageSection": {
-    "titleLines": ["Projets", "récents"],
+    "titleLines": [
+      "Projets",
+      "récents"
+    ],
     "items": [
-      {"src": "images/mro03812.jpg", "category": "Sport automobile", "place": "Vesoul", "published": true, "position": 1},
-      {"src": "images/sp-racedes-15.jpg", "category": "Immobilier", "place": "Opio", "published": true, "position": 2},
-      {"src": "images/mro09235.jpg", "category": "Événementiel", "place": "Réception privée", "published": true, "position": 3},
-      {"src": "images/voiture-09.jpg", "category": "Rallye", "place": "Neige", "published": true, "position": 4},
-      {"src": "images/dji-0327.jpg", "category": "Immobilier", "place": "Drone", "published": true, "position": 5},
-      {"src": "images/event-22.jpg", "category": "Événementiel", "place": "Dîner en jardin", "published": true, "position": 6},
-      {"src": "images/mro06288.jpg", "category": "Sport automobile", "place": "Paddock", "published": true, "position": 7},
-      {"src": "images/sp-racedes-13.jpg", "category": "Immobilier", "place": "Grasse", "published": true, "position": 8},
-      {"src": "images/voiture-18.jpg", "category": "Rallye", "place": "Montagne", "published": true, "position": 9},
-      {"src": "images/immo-03.jpg", "category": "Immobilier", "place": "Drone", "published": true, "position": 10},
-      {"src": "images/event-04.jpg", "category": "Événementiel", "place": "Dîner", "published": true, "position": 11},
-      {"src": "images/mro02730.jpg", "category": "Drift", "place": "Coucher de soleil", "published": true, "position": 12},
-      {"src": "images/immo-13.jpg", "category": "Immobilier", "place": "Salon", "published": true, "position": 13},
-      {"src": "images/event-21.jpg", "category": "Événementiel", "place": "Réception", "published": true, "position": 14},
-      {"src": "images/voiture-15.jpg", "category": "Rallye", "place": "Neige", "published": true, "position": 15},
-      {"src": "images/immo-11.jpg", "category": "Immobilier", "place": "Bar", "published": true, "position": 16},
-      {"src": "images/voiture-14.jpg", "category": "Rallye", "place": "Montagne", "published": true, "position": 17},
-      {"src": "images/mro08554.jpg", "category": "Événementiel", "place": "Anniversaire", "published": true, "position": 18},
-      {"src": "images/immo-01.jpg", "category": "Immobilier", "place": "Drone", "published": true, "position": 19}
+      {
+        "src": "images/mro03812.jpg",
+        "category": "Sport automobile",
+        "place": "Vesoul",
+        "published": true,
+        "position": 1
+      },
+      {
+        "src": "images/sp-racedes-15.jpg",
+        "category": "Immobilier",
+        "place": "Opio",
+        "published": true,
+        "position": 2
+      },
+      {
+        "src": "images/mro09235.jpg",
+        "category": "Événementiel",
+        "place": "Réception privée",
+        "published": true,
+        "position": 3
+      },
+      {
+        "src": "images/voiture-09.jpg",
+        "category": "Rallye",
+        "place": "Neige",
+        "published": true,
+        "position": 4
+      },
+      {
+        "src": "images/dji-0327.jpg",
+        "category": "Immobilier",
+        "place": "Drone",
+        "published": true,
+        "position": 5
+      },
+      {
+        "src": "images/event-22.jpg",
+        "category": "Événementiel",
+        "place": "Dîner en jardin",
+        "published": true,
+        "position": 6
+      },
+      {
+        "src": "images/mro06288.jpg",
+        "category": "Sport automobile",
+        "place": "Paddock",
+        "published": true,
+        "position": 7
+      },
+      {
+        "src": "images/sp-racedes-13.jpg",
+        "category": "Immobilier",
+        "place": "Grasse",
+        "published": true,
+        "position": 8
+      },
+      {
+        "src": "images/voiture-18.jpg",
+        "category": "Rallye",
+        "place": "Montagne",
+        "published": true,
+        "position": 9
+      },
+      {
+        "src": "images/immo-03.jpg",
+        "category": "Immobilier",
+        "place": "Drone",
+        "published": true,
+        "position": 10
+      },
+      {
+        "src": "images/event-04.jpg",
+        "category": "Événementiel",
+        "place": "Dîner",
+        "published": true,
+        "position": 11
+      },
+      {
+        "src": "images/mro02730.jpg",
+        "category": "Drift",
+        "place": "Coucher de soleil",
+        "published": true,
+        "position": 12
+      },
+      {
+        "src": "images/immo-13.jpg",
+        "category": "Immobilier",
+        "place": "Salon",
+        "published": true,
+        "position": 13
+      },
+      {
+        "src": "images/event-21.jpg",
+        "category": "Événementiel",
+        "place": "Réception",
+        "published": true,
+        "position": 14
+      },
+      {
+        "src": "images/voiture-15.jpg",
+        "category": "Rallye",
+        "place": "Neige",
+        "published": true,
+        "position": 15
+      },
+      {
+        "src": "images/immo-11.jpg",
+        "category": "Immobilier",
+        "place": "Bar",
+        "published": true,
+        "position": 16
+      },
+      {
+        "src": "images/voiture-14.jpg",
+        "category": "Rallye",
+        "place": "Montagne",
+        "published": true,
+        "position": 17
+      },
+      {
+        "src": "images/mro08554.jpg",
+        "category": "Événementiel",
+        "place": "Anniversaire",
+        "published": true,
+        "position": 18
+      },
+      {
+        "src": "images/immo-01.jpg",
+        "category": "Immobilier",
+        "place": "Drone",
+        "published": true,
+        "position": 19
+      }
     ]
   },
   "homeSections": [
@@ -488,7 +681,7 @@
     {
       "id": "faq",
       "type": "faq",
-      "published": true,
+      "published": false,
       "position": 4.5
     },
     {
@@ -497,6 +690,13 @@
       "title": "Contact",
       "published": true,
       "position": 5
+    },
+    {
+      "id": "about",
+      "type": "aboutHome",
+      "title": "Qui je suis",
+      "published": true,
+      "position": 3.5
     }
   ],
   "testimonials": {
@@ -509,17 +709,39 @@
     "reviewsNote": "Avis publiés par des clients sur la fiche Google de MR Prod et reproduits sans modification. Ils ne font pas l’objet d’une procédure de vérification par MR Prod.",
     "clientsTitle": "Ils ont fait appel à moi",
     "clients": [
-      {"name": "Génération Drift", "logo": "images/clients/generation-drift.png", "url": "https://generation-drift.sumupstore.com", "published": true},
-      {"name": "Prisma Riviera", "logo": "images/clients/prisma-riviera.png", "url": "https://prisma-riviera.com", "published": true},
-      {"name": "Association Hayasa", "logo": "images/clients/hayasa.png", "url": "", "published": true},
-      {"name": "iad Prestige", "logo": "images/clients/iad.png", "url": "https://www.iadfrance.fr/conseiller-immobilier/veronique.hecquet#about", "published": true}
+      {
+        "name": "Génération Drift",
+        "logo": "images/clients/generation-drift.webp",
+        "url": "https://generation-drift.sumupstore.com",
+        "published": true
+      },
+      {
+        "name": "Prisma Riviera",
+        "logo": "images/clients/prisma-riviera.webp",
+        "url": "https://prisma-riviera.com",
+        "published": true
+      },
+      {
+        "name": "Association Hayasa",
+        "logo": "images/clients/hayasa.webp",
+        "url": "",
+        "published": true
+      },
+      {
+        "name": "iad Prestige",
+        "logo": "images/clients/iad.webp",
+        "url": "https://www.iadfrance.fr/conseiller-immobilier/veronique.hecquet#about",
+        "published": true
+      }
     ],
     "items": [
       {
         "quote": "Je fais régulièrement appel à Mathéo pour la réalisation des photos et vidéos de mes biens immobiliers et je suis toujours ravie de son travail. Très professionnel, réactif et à l’écoute, il sait parfaitement mettre en valeur chaque maison grâce à son regard, sa créativité et la qualité de ses prises de vue.",
         "author": "Véronique H.",
         "context": "Immobilier",
-        "pages": ["immobilier-prestige"],
+        "pages": [
+          "immobilier-prestige"
+        ],
         "published": true,
         "position": 1
       },
@@ -527,7 +749,9 @@
         "quote": "A réalisé ma vision pour les photos de ma moto. Grand merci à lui et je reprendrais un shooting dans un avenir proche.",
         "author": "Winston P.",
         "context": "Shooting moto",
-        "pages": ["sport-mecanique"],
+        "pages": [
+          "sport-mecanique"
+        ],
         "published": true,
         "position": 2
       },
@@ -601,7 +825,10 @@
     "pricing": {
       "eyebrow": "Prix de départ, Côte d’Azur et France",
       "title": "Tarifs photo et vidéo.",
-      "titleLines": ["Tarifs photo", "et vidéo."],
+      "titleLines": [
+        "Tarifs photo",
+        "et vidéo."
+      ],
       "highlightLabel": "À retenir",
       "faqEyebrow": "Questions fréquentes",
       "faqTitle": "Avant de demander un devis.",
@@ -1151,7 +1378,7 @@
       }
     ],
     "footer": {
-      "description": "Vidéaste et photographe à Mandelieu-la-Napoule, sur la Côte d’Azur : sport mécanique, immobilier de prestige et événementiel. Je me déplace partout en France et à l’étranger.",
+      "description": "Photographe et vidéaste à Mandelieu-la-Napoule, près de Cannes : sport automobile, immobilier de prestige et événementiel. Je me déplace sur toute la Côte d’Azur, en France et à l’étranger.",
       "contactTitle": "Contact",
       "instagramPrefix": "Instagram",
       "informationTitle": "Informations",
@@ -1193,7 +1420,9 @@
         }
       ],
       "rightsText": "Tous droits réservés.",
-      "backToTop": "Retour en haut ↑"
+      "backToTop": "Retour en haut ↑",
+      "servicesTitle": "Prestations",
+      "aboutLabel": "À propos"
     },
     "lightbox": {
       "dialogLabel": "Agrandissement de l’image",
@@ -1225,7 +1454,14 @@
       "tabsLabel": "Choisir un univers",
       "includedEyebrow": "Dans chaque pack",
       "includedTitle": "Toujours inclus.",
-      "included": ["Montage et étalonnage", "Photos retouchées, livrées en haute définition", "Formats prêts pour le web et les réseaux sociaux", "Drone quand le lieu et les autorisations le permettent", "Déplacements inclus jusqu’à 20 km de Mandelieu-la-Napoule", "Une passe de corrections incluse"]
+      "included": [
+        "Montage et étalonnage",
+        "Photos retouchées, livrées en haute définition",
+        "Formats prêts pour le web et les réseaux sociaux",
+        "Drone quand le lieu et les autorisations le permettent",
+        "Déplacements inclus jusqu’à 20 km de Mandelieu-la-Napoule",
+        "Une passe de corrections incluse"
+      ]
     },
     "schema": {
       "addressLocality": "Mandelieu-la-Napoule",
@@ -1235,5 +1471,366 @@
       "latitude": 43.5464,
       "longitude": 6.9381
     }
+  },
+  "metierPages": [
+    {
+      "slug": "sport-mecanique",
+      "category": "sportmecanique",
+      "navKey": "sport",
+      "navLabel": "Sport mécanique",
+      "serviceParam": "Sport mécanique",
+      "footerLabel": "Vidéaste sport automobile",
+      "seoTitle": "Vidéaste sport automobile et drift, Côte d’Azur | MR Prod",
+      "description": "Vidéaste et photographe sport automobile à Mandelieu, près de Cannes et Nice : drift, rallye, circuit et moto. Films de course, photos d’action et reels, dès 390 €.",
+      "schemaName": "Vidéaste et photographe sport automobile sur la Côte d’Azur",
+      "serviceTypes": [
+        "Vidéaste sport automobile",
+        "Photographe sport automobile",
+        "Vidéaste drift",
+        "Photographe rallye",
+        "Photographe moto"
+      ],
+      "eyebrow": "Sport automobile · Côte d’Azur et toute la France",
+      "h1Lines": [
+        "Vidéaste et photographe",
+        "sport automobile."
+      ],
+      "heroImage": "images/mro04028.jpg",
+      "heroText": "Drift, rallye, circuit et moto. Je filme et je photographie vos courses, vos essais et vos séances dédiées, depuis Mandelieu-la-Napoule jusqu’aux circuits de toute la France.",
+      "cardText": "Drift, rallye, circuit et moto, pour les pilotes, les teams et leurs sponsors.",
+      "introEyebrow": "Pilotes, teams et sponsors",
+      "introTitleLines": [
+        "Des images qui servent",
+        "aussi vos partenaires."
+      ],
+      "intro": [
+        "Je suis vidéaste et photographe à Mandelieu-la-Napoule, entre Cannes et Saint-Raphaël. Je travaille avec des pilotes, des teams et des organisateurs en drift, en rallye, sur circuit et en moto, sur la Côte d’Azur et partout en France, de Nice à Vesoul.",
+        "Avant le tournage, je note vos sponsors, vos livrées et les moments à ne pas rater. Sur place, je passe de la piste au paddock et aux stands. Au montage, je garde les logos lisibles et le rythme de la course.",
+        "Vous recevez des photos d’action retouchées, un film monté et étalonné et des formats verticaux pour Instagram et TikTok. Les images servent ensuite à vos réseaux, à la presse et à vos dossiers sponsors, pour une manche ou pour toute la saison."
+      ],
+      "zonesTitle": "Où je tourne",
+      "zones": [
+        "Mandelieu-la-Napoule",
+        "Cannes",
+        "Nice",
+        "Antibes",
+        "Grasse",
+        "Monaco",
+        "Fréjus",
+        "Saint-Raphaël",
+        "Var",
+        "Alpes-Maritimes",
+        "Toute la France"
+      ],
+      "zonesNote": "Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 € par kilomètre. Je me déplace partout en France et à l’étranger.",
+      "photosTitleLines": [
+        "Photos de",
+        "sport automobile."
+      ],
+      "photosText": "Drift, rallye, circuit et moto, en piste et au paddock. Cliquez sur une photo pour l’agrandir.",
+      "filmsTitleLines": [
+        "Les films."
+      ],
+      "filmsText": "Aftermovies de course, films verticaux et rolling shots.",
+      "pricingTitleLines": [
+        "Tarifs",
+        "sport automobile."
+      ],
+      "faqTitleLines": [
+        "Vos questions",
+        "sur le sport auto."
+      ],
+      "faqText": "Ce que les pilotes et les teams me demandent avant un devis.",
+      "faq": [
+        {
+          "q": "Que pouvez-vous filmer et photographier pendant une course ?",
+          "a": "Des photos d’action, le paddock et les stands, un aftermovie, des plans au drone quand c’est autorisé et des formats verticaux pour les réseaux. On choisit ensemble selon votre budget et vos besoins."
+        },
+        {
+          "q": "Pouvez-vous suivre une saison complète ?",
+          "a": "Oui. Je peux couvrir une seule manche ou toute la saison. Sur plusieurs dates, vos images gardent le même style, et vous gardez une banque d’images pour vos partenaires."
+        },
+        {
+          "q": "Faites-vous des shootings voiture ou moto hors course ?",
+          "a": "Oui. Je fais des séances dédiées pour une voiture ou une moto, sur route ou dans un lieu choisi ensemble, avec des photos et des rolling shots en vidéo."
+        },
+        {
+          "q": "Vous déplacez-vous sur les circuits hors de la Côte d’Azur ?",
+          "a": "Je me déplace partout en France et à l’étranger. Les déplacements sont inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule ; au-delà, je facture 0,70 € par kilomètre."
+        },
+        {
+          "q": "Combien coûte une couverture de course ?",
+          "a": "{pricing}"
+        }
+      ],
+      "ctaTitleLines": [
+        "Votre prochaine",
+        "course ?"
+      ],
+      "ctaText": "Envoyez-moi le championnat, les dates, vos partenaires et les formats que vous voulez. Je réponds sous 24 à 48 heures."
+    },
+    {
+      "slug": "immobilier-prestige",
+      "category": "immobilier",
+      "navKey": "immobilier",
+      "navLabel": "Immobilier",
+      "serviceParam": "Immobilier",
+      "footerLabel": "Photographe immobilier",
+      "seoTitle": "Photographe et vidéaste immobilier à Cannes | MR Prod",
+      "description": "Photographe immobilier et vidéaste à Cannes, Mougins, Mandelieu, Antibes et Grasse : photos, film de visite et drone pour villas et biens de prestige, dès 490 €.",
+      "schemaName": "Photographe et vidéaste immobilier à Cannes et sur la Côte d’Azur",
+      "serviceTypes": [
+        "Photographe immobilier",
+        "Vidéaste immobilier",
+        "Photographie immobilière par drone",
+        "Film de visite immobilière"
+      ],
+      "eyebrow": "Immobilier de prestige · Cannes, Mougins, Grasse, Antibes",
+      "h1Lines": [
+        "Photographe et vidéaste",
+        "immobilier."
+      ],
+      "heroImage": "images/dji-0327.jpg",
+      "heroText": "Photos, film de visite et vues aériennes par drone pour les villas, appartements et propriétés de la Côte d’Azur. Pour les agences, les promoteurs et les propriétaires.",
+      "cardText": "Photos, film de visite et drone pour les villas et les biens de prestige.",
+      "introEyebrow": "Agences, promoteurs, propriétaires",
+      "introTitleLines": [
+        "Donner envie de visiter",
+        "avant le premier rendez-vous."
+      ],
+      "intro": [
+        "Je photographie et je filme des biens à Cannes, Super Cannes, Mougins, Mandelieu-la-Napoule, Théoule-sur-Mer, Antibes, Grasse, Magagnosc, Opio et Nice. Villas, appartements haut de gamme, domaines et programmes neufs.",
+        "Je choisis l’heure du tournage selon l’orientation du bien, pour que la lumière entre dans les pièces et que les volumes se lisent. Le drone montre le terrain, la piscine, la vue et le quartier, si la météo et la réglementation le permettent.",
+        "Vous recevez des photos retouchées aux bons formats pour vos annonces et votre site, un film de visite et des versions courtes pour Instagram. Des conseillers immobiliers, dont une conseillère iad Prestige, me confient déjà leurs biens."
+      ],
+      "zonesTitle": "Où je photographie",
+      "zones": [
+        "Cannes",
+        "Super Cannes",
+        "Le Cannet",
+        "Mougins",
+        "Mandelieu-la-Napoule",
+        "Théoule-sur-Mer",
+        "Antibes",
+        "Grasse",
+        "Opio",
+        "Valbonne",
+        "Nice",
+        "Saint-Raphaël"
+      ],
+      "zonesNote": "Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 € par kilomètre. Je me déplace partout en France et à l’étranger.",
+      "photosTitleLines": [
+        "Photos",
+        "immobilières."
+      ],
+      "photosText": "Intérieurs, extérieurs et vues aériennes, de Magagnosc à Super Cannes. Cliquez sur une photo pour l’agrandir.",
+      "filmsTitleLines": [
+        "Films de visite."
+      ],
+      "filmsText": "Des visites filmées au rythme du bien, avec des plans au drone.",
+      "pricingTitleLines": [
+        "Tarifs",
+        "immobilier."
+      ],
+      "faqTitleLines": [
+        "Vos questions",
+        "sur l’immobilier."
+      ],
+      "faqText": "Ce que les agences et les propriétaires me demandent avant un shooting.",
+      "faq": [
+        {
+          "q": "Quels biens photographiez-vous et filmez-vous ?",
+          "a": "Villas, appartements haut de gamme, domaines, programmes neufs et propriétés de prestige, à Cannes, Mougins, Grasse, Antibes, Nice et ailleurs. Je travaille pour des propriétaires, des agences et des promoteurs."
+        },
+        {
+          "q": "Le drone est-il possible partout ?",
+          "a": "Non, ça dépend de la zone. Près des aéroports de Cannes-Mandelieu et de Nice, et au-dessus de certaines zones habitées, le vol est limité. Je vérifie les autorisations avant le tournage et je vous dis ce qui est faisable."
+        },
+        {
+          "q": "Comment préparer le bien avant le shooting ?",
+          "a": "Rangez les objets personnels, ouvrez les volets, allumez les lumières et sortez les voitures de l’allée. Une piscine propre et un jardin entretenu font aussi la différence. On en parle au moment de fixer la date."
+        },
+        {
+          "q": "Quand recevez-vous les photos et le film ?",
+          "a": "En général sous 7 à 21 jours selon le projet, par lien de téléchargement sécurisé. Si la mise en vente est urgente, dites-le au moment du devis et on fixe le délai ensemble."
+        },
+        {
+          "q": "Combien coûte un shooting immobilier ?",
+          "a": "{pricing}"
+        }
+      ],
+      "ctaTitleLines": [
+        "Un bien à",
+        "mettre en valeur ?"
+      ],
+      "ctaText": "Indiquez le type de bien, la ville et vos dates. Je réponds sous 24 à 48 heures."
+    },
+    {
+      "slug": "evenementiel-premium",
+      "category": "event",
+      "navKey": "evenementiel",
+      "navLabel": "Événementiel",
+      "serviceParam": "Événementiel",
+      "footerLabel": "Vidéaste événementiel",
+      "seoTitle": "Vidéaste et photographe événementiel à Cannes | MR Prod",
+      "description": "Vidéaste et photographe événementiel à Cannes, Nice, Monaco et Antibes : aftermovie, reportage photo et teaser pour soirées, lancements et réceptions, dès 490 €.",
+      "schemaName": "Vidéaste et photographe événementiel à Cannes, Nice et Monaco",
+      "serviceTypes": [
+        "Vidéaste événementiel",
+        "Photographe événementiel",
+        "Aftermovie",
+        "Reportage photo d’entreprise"
+      ],
+      "eyebrow": "Événementiel · Cannes, Monaco, Nice, Saint-Tropez",
+      "h1Lines": [
+        "Vidéaste et photographe",
+        "événementiel."
+      ],
+      "heroImage": "images/mro08554.jpg",
+      "heroText": "Soirées de marque, lancements, réceptions, conventions et fêtes privées. Un aftermovie, un reportage photo, ou les deux, par la même personne.",
+      "cardText": "Aftermovie et reportage photo pour les soirées, lancements et réceptions.",
+      "introEyebrow": "Marques, hôtels, agences, particuliers",
+      "introTitleLines": [
+        "Revivre votre événement,",
+        "et le partager vite."
+      ],
+      "intro": [
+        "Je couvre des événements à Cannes, Mandelieu-la-Napoule, Antibes, Nice, Monaco et Saint-Tropez, dans les hôtels, les villas, les restaurants et les lieux de réception. J’ai par exemple filmé une réception au JW Marriott Cannes.",
+        "Avant l’événement, on regarde ensemble le déroulé, les discours, les partenaires à montrer et les contraintes du lieu. Le jour même, je reste discret : les invités profitent de la soirée et je garde les moments qui comptent.",
+        "Vous recevez un aftermovie monté et étalonné, une sélection de photos retouchées et, si vous le voulez, un teaser court peu après la soirée pour vos réseaux, la presse et vos partenaires."
+      ],
+      "zonesTitle": "Où je couvre vos événements",
+      "zones": [
+        "Cannes",
+        "Mandelieu-la-Napoule",
+        "Antibes",
+        "Juan-les-Pins",
+        "Mougins",
+        "Nice",
+        "Monaco",
+        "Saint-Tropez",
+        "Saint-Raphaël",
+        "Grasse"
+      ],
+      "zonesNote": "Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 € par kilomètre. Je me déplace partout en France et à l’étranger.",
+      "photosTitleLines": [
+        "Photos",
+        "d’événements."
+      ],
+      "photosText": "Décoration, tables, discours et invités. Cliquez sur une photo pour l’agrandir.",
+      "filmsTitleLines": [
+        "Aftermovies."
+      ],
+      "filmsText": "Réceptions, traiteurs et soirées, montés au rythme de l’événement.",
+      "pricingTitleLines": [
+        "Tarifs",
+        "événementiel."
+      ],
+      "faqTitleLines": [
+        "Vos questions",
+        "sur l’événementiel."
+      ],
+      "faqText": "Ce que les organisateurs me demandent avant un devis.",
+      "faq": [
+        {
+          "q": "Quels événements couvrez-vous ?",
+          "a": "Soirées de marque, lancements, conventions, réceptions, événements d’entreprise et fêtes privées, à Cannes, Nice, Monaco et sur toute la Côte d’Azur. Je livre un aftermovie, un reportage photo, ou les deux."
+        },
+        {
+          "q": "Pouvez-vous livrer un teaser juste après l’événement ?",
+          "a": "Oui. Je peux livrer une première sélection de photos ou un teaser court peu après la soirée, pour la presse, vos partenaires ou vos réseaux. On fixe le délai ensemble dans le devis."
+        },
+        {
+          "q": "Faites-vous la photo et la vidéo pendant le même événement ?",
+          "a": "Oui, je fais les deux, et vos photos et votre film ont le même style. Pour un grand événement où il faut être à plusieurs endroits en même temps, on prévoit une équipe plus large dans le devis."
+        },
+        {
+          "q": "Vous déplacez-vous à Monaco, Saint-Tropez ou plus loin ?",
+          "a": "Je me déplace partout en France et à l’étranger. Les déplacements sont inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule ; au-delà, je facture 0,70 € par kilomètre."
+        },
+        {
+          "q": "Combien coûte un aftermovie ?",
+          "a": "{pricing}"
+        }
+      ],
+      "ctaTitleLines": [
+        "Un événement",
+        "en préparation ?"
+      ],
+      "ctaText": "Indiquez le lieu, la date, le nombre d’invités et ce que vous voulez recevoir. Je réponds sous 24 à 48 heures."
+    }
+  ],
+  "aboutPage": {
+    "seoTitle": "Matteo Roche, vidéaste et photographe près de Cannes | MR Prod",
+    "description": "Matteo Roche, vidéaste et photographe diplômé en audiovisuel, basé à Mandelieu-la-Napoule près de Cannes : sport automobile, immobilier de prestige et événementiel.",
+    "eyebrow": "À propos · Mandelieu-la-Napoule",
+    "h1Lines": [
+      "Matteo Roche,",
+      "vidéaste et photographe."
+    ],
+    "lead": "Je suis basé à Mandelieu-la-Napoule, entre Cannes et Saint-Raphaël. De votre premier message à la livraison, vous parlez à la même personne : je prépare, je tourne, je monte et je livre.",
+    "image": "images/matteo-roche-videaste.jpg",
+    "imageAlt": "Matteo Roche, vidéaste et photographe à Mandelieu-la-Napoule, réglant sa caméra Sony sur un stabilisateur",
+    "cardImage": "images/matteo-roche-videaste.jpg",
+    "cardText": "Qui je suis, où je travaille et comment se passe un projet.",
+    "storyEyebrow": "Mon parcours",
+    "storyTitleLines": [
+      "Qui je suis."
+    ],
+    "story": [
+      "Je suis diplômé d’une école d’audiovisuel. J’y ai appris le cadrage, la lumière, le son, le montage et l’étalonnage, et je fais tout cela moi-même sur chaque projet.",
+      "J’ai créé MR Prod à Mandelieu-la-Napoule pour travailler sur trois domaines : le sport automobile, l’immobilier de prestige et l’événementiel. En me limitant à ces trois métiers, je connais leurs contraintes : les horaires d’une course, la lumière d’une villa, le déroulé d’une soirée.",
+      "Je fais la photo et la vidéo, avec un drone quand le lieu le permet. Vos photos et vos films ont donc le même style, et vous n’avez qu’un seul interlocuteur.",
+      "Je travaille surtout sur la Côte d’Azur, à Cannes, Nice, Antibes, Grasse et Monaco, et je me déplace partout en France et à l’étranger quand le projet le demande."
+    ],
+    "zonesTitle": "Où je travaille",
+    "zones": [
+      "Mandelieu-la-Napoule",
+      "Cannes",
+      "Le Cannet",
+      "Mougins",
+      "Grasse",
+      "Antibes",
+      "Nice",
+      "Monaco",
+      "Saint-Raphaël",
+      "Fréjus",
+      "Saint-Tropez",
+      "Toute la France"
+    ],
+    "zonesNote": "Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 € par kilomètre. Je me déplace partout en France et à l’étranger.",
+    "metiersTitleLines": [
+      "Trois métiers,",
+      "un seul interlocuteur."
+    ],
+    "metiersText": "Chaque domaine a sa page, avec des photos, des films, les tarifs et les questions fréquentes.",
+    "stepsTitleLines": [
+      "Comment se passe",
+      "un projet."
+    ],
+    "steps": [
+      {
+        "title": "On échange",
+        "text": "Vous me décrivez votre projet par le formulaire, par téléphone ou sur WhatsApp. Je réponds sous 24 à 48 heures avec une première proposition."
+      },
+      {
+        "title": "Je prépare",
+        "text": "On fixe le déroulé, les images à ne pas rater, les formats à livrer et l’organisation du jour J. Le devis détaille tout."
+      },
+      {
+        "title": "Je tourne",
+        "text": "Photo, vidéo et drone si le lieu le permet, avec une attention constante à la lumière et au rythme."
+      },
+      {
+        "title": "Je livre",
+        "text": "Montage, étalonnage et retouches, puis livraison sous 7 à 21 jours par lien sécurisé, aux formats web, réseaux et presse. Une passe de corrections est incluse."
+      }
+    ],
+    "faqTitleLines": [
+      "Questions",
+      "fréquentes."
+    ],
+    "faqText": "Les réponses aux questions qu’on me pose le plus souvent avant un devis.",
+    "imageCredit": "Photo : KM Visuals"
   }
 }
