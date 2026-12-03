@@ -1584,3 +1584,10 @@ body::before { filter: none; will-change: transform; }
   width: max(100%, calc(100svh * var(--yt-ar, 2.4))); height: auto; aspect-ratio: 16 / 9;
   transform: translate(-50%, -50%) scale(1.04); opacity: 0; transition: opacity 1.4s ease; }
 .cine-yt.is-playing iframe { opacity: 1; }
+
+/* Cadre « Sur mesure » (tarifs) : fond sombre presque opaque pour détacher le texte
+   des courbes du fond (pas de flou : il serait recalculé à chaque défilement) */
+main section.final-cta { background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200,164,106,.14), transparent 70%), rgba(10,10,9,.9) !important;
+  border-color: rgba(200,164,106,.45); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.final-cta h2 { max-width: 20ch; }
+.final-cta p:not(.eyebrow) { color: #d8d4cb; }

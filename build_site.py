@@ -441,8 +441,8 @@ def faq_items(site: dict[str, Any], pricing: dict[str, Any] | None) -> list[tupl
         nums = [int(re.sub(r"\D", "", x.get("price", ""))) for x in section.get("items", []) if re.sub(r"\D", "", x.get("price", ""))]
         if nums:
             parts.append(f"{min(nums):,} € pour {FAQ_PRICE_LABELS.get(section.get('id'), section.get('title', '').lower())}".replace(",", " "))
-    price_text = ("Les offres démarrent à " + ", ".join(parts[:-1]) + (" et " if len(parts) > 1 else "") + parts[-1] + ". "
-                  "Tous les prix sont TTC (TVA non applicable, article 293 B du CGI) et chaque projet fait l’objet d’un devis détaillé.") if parts else ""
+    price_text = ("Les offres commencent à " + ", ".join(parts[:-1]) + (" et " if len(parts) > 1 else "") + parts[-1] + ". "
+                  "Les prix sont TTC (TVA non applicable, article 293 B du CGI), et chaque projet a son devis détaillé.") if parts else ""
     out = []
     for x in site.get("faqSection", {}).get("items", []):
         a = x.get("a", "").replace("{pricing}", price_text)
@@ -917,7 +917,7 @@ def gallery_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> str:
           <button type="button" class="image-button" data-lightbox-src="{esc((image_variants(item['src'])[-1][0] if image_variants(item['src']) else item['src']))}" data-lightbox-alt="{esc(item['alt'])}" aria-label="{esc(media_ui.get('enlargePrefix','Agrandir'))} : {esc(item['alt'])}">
             {image_tag(item['src'], item['alt'], width=item.get('width'), height=item.get('height'), loading='eager' if i < 4 else 'lazy', sizes='(max-width: 640px) 94vw, (max-width: 1000px) 48vw, 32vw')}
           </button>
-          <figcaption><span>{esc(item.get('categoryLabel', item['category']))}</span><span class="sr-only"> — {esc(item['alt'])}</span></figcaption>
+          <figcaption><span>{esc(item.get('categoryLabel', item['category']))}</span><span class="sr-only"> : {esc(item['alt'])}</span></figcaption>
         </figure>""")
     schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": site["seo"]["galleryTitle"], "url": canonical(site, "galerie.html"), "description": site["seo"]["galleryDescription"]}
     return head(site, title=site["seo"]["galleryTitle"], description=site["seo"]["galleryDescription"], path="galerie.html", current="gallery", extra=json_ld(schema)) + f"""
@@ -1390,7 +1390,7 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
     lines.append(f"- Instagram : {site['instagramUrl']}")
     lines.append(f"- Site : {canonical(site, '')}")
     biz = site.get("business", {})
-    lines.append(f"- Statut : {biz.get('legalForm', 'Entrepreneur individuel')} — TVA non applicable (article 293 B du CGI) : les prix affichés sont TTC")
+    lines.append(f"- Statut : {biz.get('legalForm', 'Entrepreneur individuel')}, TVA non applicable (article 293 B du CGI) : les prix affichés sont TTC")
     off = biz.get("officeAddress")
     if off:
         lines.append(f"- Bureaux : {off['streetAddress']}, {off['postalCode']} {off['addressLocality']}")
@@ -1417,7 +1417,7 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
         lines.append(f"### {section.get('title','')}")
         lines.append("")
         for item in section.get("items", []):
-            lines.append(f"- {item.get('name','')} — {item.get('price','')} : {'; '.join(item.get('details', []))}")
+            lines.append(f"- {item.get('name','')}, {item.get('price','')[:1].lower() + item.get('price','')[1:]} : {'; '.join(item.get('details', []))}")
         lines.append("")
     vids = [v for v in videos if v.get("published", True)] if videos else []
     if vids:

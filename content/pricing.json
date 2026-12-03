@@ -1,7 +1,7 @@
 {
   "meta": {
-    "noteShort": "Trois univers, trois niveaux d’exigence. Chaque tarif inclut la réflexion sur les retombées attendues — réseaux, presse et diffusion sponsor — et se construit sur devis selon vos objectifs.",
-    "vatNote": "Prix TTC — TVA non applicable, article 293 B du CGI."
+    "noteShort": "Quatre formules par domaine, de la plus simple à la production complète. Prix de départ en TTC ; le devis final dépend de votre projet.",
+    "vatNote": "Prix TTC. TVA non applicable, article 293 B du CGI."
   },
   "travel": {
     "included": "Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule.",
@@ -51,10 +51,10 @@
           "price": "À partir de 2 390 €",
           "details": [
             "Couverture d’une journée complète sur place",
-            "Aftermovie cinéma de 2 à 3 minutes, montage et étalonnage soignés",
+            "Aftermovie de 2 à 3 minutes, monté et étalonné",
             "50 photographies retouchées, livrées en haute définition",
             "3 extraits verticaux dédiés aux réseaux sociaux",
-            "Mise en valeur des sponsors et partenaires dans le montage (logos, livrées, temps forts)",
+            "Vos sponsors bien visibles dans le montage (logos, livrées, temps forts)",
             "Drone inclus selon autorisations du site ou du circuit",
             "Fichiers livrés en formats web, réseaux et presse"
           ],
@@ -73,9 +73,9 @@
             "Équipe photo et vidéo dédiée",
             "Film principal et série de contenus courts pour toute la saison",
             "Interviews, paddock et coulisses",
-            "Livrables presse et partenaires adaptés aux dossiers sponsors",
+            "Fichiers pour la presse et vos dossiers sponsors",
             "Drone et FPV selon autorisations",
-            "Accompagnement sur la cohérence visuelle de toute la saison"
+            "Un même style visuel sur toute la saison"
           ],
           "tags": [
             "Saison",
@@ -111,7 +111,7 @@
           "details": [
             "25 à 30 photographies retouchées, livrées en haute définition",
             "Film de 45 à 60 secondes, monté et étalonné",
-            "Intérieurs et extérieurs, mise en valeur des volumes et de la lumière",
+            "Intérieurs et extérieurs",
             "Déclinaison verticale prête pour les réseaux sociaux",
             "Drone inclus lorsque les conditions et autorisations le permettent",
             "Fichiers livrés en formats web et portails immobiliers"
@@ -127,15 +127,15 @@
           "price": "À partir de 1 890 €",
           "details": [
             "35 à 45 photographies retouchées, livrées en haute définition",
-            "Film immersif de 1 min 30 à 2 min 30, monté et étalonné",
-            "Tournage en lumière naturelle optimisée (créneaux horaires étudiés)",
+            "Film de visite de 1 min 30 à 2 min 30, monté et étalonné",
+            "Tournage aux heures où la lumière naturelle est la meilleure",
             "Versions horizontale et verticale pour tous vos supports",
             "Drone inclus",
             "Fichiers livrés en formats web, portails immobiliers et réseaux sociaux"
           ],
           "tags": [
             "Prestige",
-            "Film immersif",
+            "Film de visite",
             "Multi-format"
           ],
           "featured": true
@@ -144,12 +144,12 @@
           "name": "Prestige",
           "price": "À partir de 3 490 €",
           "details": [
-            "Préproduction et direction artistique dédiées au bien",
+            "Préparation et direction artistique propres au bien",
             "Film cinéma de 3 à 5 minutes, monté, étalonné et sonorisé",
-            "Photographie jour et crépuscule pour révéler toutes les ambiances du bien",
-            "Mise en scène avec talents si nécessaire, sur demande",
+            "Photos de jour et au crépuscule",
+            "Mise en scène avec figurants, sur demande",
             "Drone et FPV selon faisabilité et autorisations",
-            "Voix off et musique sous licence, adaptées à l’image du bien",
+            "Voix off et musique sous licence",
             "Fichiers livrés en formats web, portails, presse et campagnes internationales"
           ],
           "tags": [
@@ -172,7 +172,7 @@
             "Présence de 2 heures sur l’événement",
             "25 photographies retouchées, livrées en haute définition",
             "Un reel vertical de 30 secondes pour les réseaux sociaux",
-            "Livraison optimisée pour le web"
+            "Fichiers prêts pour le web"
           ],
           "tags": [
             "Petit événement",
@@ -188,7 +188,7 @@
             "Aftermovie de 60 à 90 secondes, monté et étalonné",
             "30 photographies retouchées, livrées en haute définition",
             "Une déclinaison verticale pour les réseaux sociaux",
-            "Livraison optimisée pour le web"
+            "Fichiers prêts pour le web"
           ],
           "tags": [
             "Lancement",
@@ -218,12 +218,12 @@
           "name": "Prestige",
           "price": "Sur devis",
           "details": [
-            "Équipe ajustée à l’ampleur de l’événement",
+            "Équipe adaptée à la taille de l’événement",
             "Couverture complète et multicaméra",
             "Film principal de 5 à 10 minutes",
             "Interviews et prises de parole",
             "100 photographies ou plus, retouchées et livrées en haute définition",
-            "Livraison presse, partenaires et réseaux adaptée à vos usages"
+            "Fichiers pour la presse, vos partenaires et vos réseaux"
           ],
           "tags": [
             "Convention",
