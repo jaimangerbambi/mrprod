@@ -509,10 +509,10 @@
     "reviewsNote": "Avis publiés par des clients sur la fiche Google de MR Prod et reproduits sans modification. Ils ne font pas l’objet d’une procédure de vérification par MR Prod.",
     "clientsTitle": "Ils ont fait appel à moi",
     "clients": [
-      {"name": "Génération Drift", "logo": "images/clients/generation-drift.png", "url": "", "published": true},
-      {"name": "Prisma Riviera", "logo": "images/clients/prisma-riviera.png", "url": "", "published": true},
+      {"name": "Génération Drift", "logo": "images/clients/generation-drift.png", "url": "https://generation-drift.sumupstore.com", "published": true},
+      {"name": "Prisma Riviera", "logo": "images/clients/prisma-riviera.png", "url": "https://prisma-riviera.com", "published": true},
       {"name": "Association Hayasa", "logo": "images/clients/hayasa.png", "url": "", "published": true},
-      {"name": "iad Prestige", "logo": "images/clients/iad.png", "url": "", "published": true}
+      {"name": "iad Prestige", "logo": "images/clients/iad.png", "url": "https://www.iadfrance.fr/conseiller-immobilier/veronique.hecquet#about", "published": true}
     ],
     "items": [
       {
