@@ -15,7 +15,7 @@
 - Statut : Entrepreneur individuel (EI), TVA non applicable (article 293 B du CGI) : les prix affichés sont TTC
 - Bureaux : 21 allée Charles Nungesser, 06210 Mandelieu-la-Napoule
 - SIRET : 988 566 568 00016
-- Villes et zones couvertes : Mandelieu-la-Napoule, Cannes, Nice, Monaco, Côte d’Azur, France (déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 €/km)
+- Villes et zones couvertes : Mandelieu-la-Napoule, Cannes, Le Cannet, Mougins, Grasse, Antibes, Nice, Monaco, Saint-Raphaël, Fréjus, Saint-Tropez, Alpes-Maritimes, Var, Côte d’Azur, France (déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 €/km)
 - Clients : Génération Drift, Prisma Riviera, Association Hayasa, iad Prestige
 - Avis clients : 5/5 sur Google (https://share.google/z8Cj2RXDCrN56Mic3)
 
@@ -69,11 +69,6 @@
 - Q : Combien coûte une prestation ? R : Les offres commencent à 390 € pour le sport automobile, 490 € pour l’immobilier de prestige et 490 € pour l’événementiel. Les prix sont TTC (TVA non applicable, article 293 B du CGI), et chaque projet a son devis détaillé.
 - Q : Faites-vous la photo et la vidéo ? R : Oui, je fais les deux, ainsi que le drone, le montage et l’étalonnage. Comme je m’occupe de tout, vos photos et vos films ont le même style.
 - Q : Comment demander un devis ? R : Par le formulaire de contact, par téléphone au 07 83 85 58 48 ou sur WhatsApp. Je réponds sous 24 à 48 heures avec une première proposition adaptée à votre projet.
-- Q : Travaillez-vous avec les pilotes, les teams et leurs sponsors ? R : Oui. Avant le tournage, je note vos partenaires, vos livrées et les moments à ne pas rater. Les images servent ensuite à vos dossiers sponsors, à la presse et à votre communication, sur une manche ou sur toute la saison.
-- Q : Quels types de biens immobiliers photographiez-vous et filmez-vous ? R : Villas, appartements haut de gamme, domaines, programmes neufs et propriétés de prestige, sur la Côte d’Azur et ailleurs. Je travaille pour des propriétaires, des agences et des promoteurs.
-- Q : Les prises de vue par drone sont-elles possibles ? R : Oui, si la météo, la réglementation et le lieu le permettent. Je vérifie les autorisations pendant la préparation du tournage.
-- Q : Quels événements couvrez-vous ? R : Soirées de marque, lancements, conventions, réceptions, événements d’entreprise et fêtes privées. Je livre un aftermovie, un reportage photo, ou les deux.
-- Q : Pouvez-vous livrer rapidement après un événement ? R : Oui. Je peux livrer une première sélection de photos ou un teaser court juste après l’événement, pour la presse, vos partenaires ou vos réseaux. On fixe le délai ensemble dans le devis.
 - Q : Quels sont vos délais de livraison ? R : En général entre 7 et 21 jours, selon le projet. Je livre les fichiers par un lien de téléchargement sécurisé, et une passe de corrections est incluse.
 - Q : Vos prix incluent-ils la TVA ? R : Je ne facture pas de TVA (TVA non applicable, article 293 B du CGI) : le prix affiché est le prix que vous payez.
 
@@ -81,37 +76,47 @@
 
 ### Sport mécanique
 
-- Page : https://mrprod-video.fr/#sport
-- Résumé : Vidéaste sport automobile Côte d’Azur : aftermovies de course, films sponsors, contenus paddock et photos d’action pour pilotes et teams.
+- Page : https://mrprod-video.fr/sport-mecanique.html
+- Résumé : Vidéaste et photographe sport automobile à Mandelieu, près de Cannes et Nice : drift, rallye, circuit et moto. Films de course, photos d’action et reels, dès 390 €.
+- Zones : Mandelieu-la-Napoule, Cannes, Nice, Antibes, Grasse, Monaco, Fréjus, Saint-Raphaël, Var, Alpes-Maritimes, Toute la France
 - Tarifs indicatifs : Découverte À partir de 390 €; Essentiel À partir de 890 €; Signature À partir de 2 390 €; Prestige Sur devis
-- Q : Quels contenus pouvez-vous produire pendant une course ? R : La couverture peut réunir photographies d’action, images de paddock, interviews, plans embarqués, prises de vue drone selon les autorisations, aftermovie et formats verticaux pour les réseaux sociaux.
-- Q : Travaillez-vous avec les sponsors et les teams ? R : Oui. La préparation identifie les partenaires, les livrées, les messages et les temps forts à valoriser afin que les contenus servent aussi les dossiers sponsors, la presse et la communication de saison.
-- Q : Pouvez-vous suivre plusieurs manches ou une saison complète ? R : Oui. Un dispositif récurrent permet de maintenir une direction artistique cohérente, de documenter la progression sportive et de constituer une bibliothèque de contenus durable pour le pilote ou le team.
+- Q : Que pouvez-vous filmer et photographier pendant une course ? R : Des photos d’action, le paddock et les stands, un aftermovie, des plans au drone quand c’est autorisé et des formats verticaux pour les réseaux. On choisit ensemble selon votre budget et vos besoins.
+- Q : Pouvez-vous suivre une saison complète ? R : Oui. Je peux couvrir une seule manche ou toute la saison. Sur plusieurs dates, vos images gardent le même style, et vous gardez une banque d’images pour vos partenaires.
+- Q : Faites-vous des shootings voiture ou moto hors course ? R : Oui. Je fais des séances dédiées pour une voiture ou une moto, sur route ou dans un lieu choisi ensemble, avec des photos et des rolling shots en vidéo.
+- Q : Vous déplacez-vous sur les circuits hors de la Côte d’Azur ? R : Je me déplace partout en France et à l’étranger. Les déplacements sont inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule ; au-delà, je facture 0,70 € par kilomètre.
+- Q : Combien coûte une couverture de course ? R : À partir de 390 € TTC.
 
 ### Immobilier
 
-- Page : https://mrprod-video.fr/#immobilier
-- Résumé : Films immobiliers de prestige, photographie premium et vues drone pour villas et propriétés de luxe à Cannes, Mandelieu, Nice et Monaco.
+- Page : https://mrprod-video.fr/immobilier-prestige.html
+- Résumé : Photographe immobilier et vidéaste à Cannes, Mougins, Mandelieu, Antibes et Grasse : photos, film de visite et drone pour villas et biens de prestige, dès 490 €.
+- Zones : Cannes, Super Cannes, Le Cannet, Mougins, Mandelieu-la-Napoule, Théoule-sur-Mer, Antibes, Grasse, Opio, Valbonne, Nice, Saint-Raphaël
 - Tarifs indicatifs : Découverte À partir de 490 €; Essentiel À partir de 990 €; Signature À partir de 1 890 €; Prestige À partir de 3 490 €
-- Q : Quels types de biens photographiez-vous et filmez-vous ? R : MR Prod accompagne les villas, appartements haut de gamme, domaines, hôtels particuliers, programmes neufs et propriétés d’exception sur la Côte d’Azur et au-delà.
-- Q : Les prises de vue drone sont-elles incluses ? R : Elles peuvent être intégrées lorsque la météo, la réglementation locale, les autorisations et la configuration du bien le permettent. La faisabilité est vérifiée pendant la préparation.
-- Q : Comment préparez-vous un shooting immobilier ? R : Le travail commence par l’étude des volumes, de l’orientation, de la lumière, des matières, de l’environnement et du profil des acquéreurs visés afin de construire un ordre de prise de vue cohérent.
+- Q : Quels biens photographiez-vous et filmez-vous ? R : Villas, appartements haut de gamme, domaines, programmes neufs et propriétés de prestige, à Cannes, Mougins, Grasse, Antibes, Nice et ailleurs. Je travaille pour des propriétaires, des agences et des promoteurs.
+- Q : Le drone est-il possible partout ? R : Non, ça dépend de la zone. Près des aéroports de Cannes-Mandelieu et de Nice, et au-dessus de certaines zones habitées, le vol est limité. Je vérifie les autorisations avant le tournage et je vous dis ce qui est faisable.
+- Q : Comment préparer le bien avant le shooting ? R : Rangez les objets personnels, ouvrez les volets, allumez les lumières et sortez les voitures de l’allée. Une piscine propre et un jardin entretenu font aussi la différence. On en parle au moment de fixer la date.
+- Q : Quand recevez-vous les photos et le film ? R : En général sous 7 à 21 jours selon le projet, par lien de téléchargement sécurisé. Si la mise en vente est urgente, dites-le au moment du devis et on fixe le délai ensemble.
+- Q : Combien coûte un shooting immobilier ? R : À partir de 490 € TTC.
 
 ### Événementiel
 
-- Page : https://mrprod-video.fr/#evenementiel
-- Résumé : Vidéaste événementiel haut de gamme à Cannes, Monaco et Côte d’Azur : aftermovies cinéma, photographie premium et contenus de lancement.
+- Page : https://mrprod-video.fr/evenementiel-premium.html
+- Résumé : Vidéaste et photographe événementiel à Cannes, Nice, Monaco et Antibes : aftermovie, reportage photo et teaser pour soirées, lancements et réceptions, dès 490 €.
+- Zones : Cannes, Mandelieu-la-Napoule, Antibes, Juan-les-Pins, Mougins, Nice, Monaco, Saint-Tropez, Saint-Raphaël, Grasse
 - Tarifs indicatifs : Découverte À partir de 490 €; Essentiel À partir de 1 390 €; Signature À partir de 3 190 €; Prestige Sur devis
-- Q : Quels événements couvrez-vous ? R : MR Prod intervient sur les soirées de marque, lancements, conventions, réceptions haut de gamme, événements corporate et rendez-vous organisés dans des lieux d’exception.
-- Q : Pouvez-vous livrer des formats rapidement après l’événement ? R : Une livraison accélérée de premières photographies ou de formats courts peut être prévue au devis pour répondre aux besoins de presse, de partenaires ou de communication immédiate.
-- Q : La couverture peut-elle associer photo et vidéo ? R : Oui. Une équipe ajustée au projet peut produire simultanément un aftermovie, une sélection photographique, des interviews et plusieurs déclinaisons verticales dans une direction artistique commune.
+- Q : Quels événements couvrez-vous ? R : Soirées de marque, lancements, conventions, réceptions, événements d’entreprise et fêtes privées, à Cannes, Nice, Monaco et sur toute la Côte d’Azur. Je livre un aftermovie, un reportage photo, ou les deux.
+- Q : Pouvez-vous livrer un teaser juste après l’événement ? R : Oui. Je peux livrer une première sélection de photos ou un teaser court peu après la soirée, pour la presse, vos partenaires ou vos réseaux. On fixe le délai ensemble dans le devis.
+- Q : Faites-vous la photo et la vidéo pendant le même événement ? R : Oui, je fais les deux, et vos photos et votre film ont le même style. Pour un grand événement où il faut être à plusieurs endroits en même temps, on prévoit une équipe plus large dans le devis.
+- Q : Vous déplacez-vous à Monaco, Saint-Tropez ou plus loin ? R : Je me déplace partout en France et à l’étranger. Les déplacements sont inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule ; au-delà, je facture 0,70 € par kilomètre.
+- Q : Combien coûte un aftermovie ? R : À partir de 490 € TTC.
 
 ## Pages principales
 
 - [Accueil](https://mrprod-video.fr/)
-- [Sport mécanique](https://mrprod-video.fr/#sport)
-- [Immobilier](https://mrprod-video.fr/#immobilier)
-- [Événementiel](https://mrprod-video.fr/#evenementiel)
+- [Sport mécanique](https://mrprod-video.fr/sport-mecanique.html) : Vidéaste et photographe sport automobile à Mandelieu, près de Cannes et Nice : drift, rallye, circuit et moto. Films de course, photos d’action et reels, dès 390 €.
+- [Immobilier](https://mrprod-video.fr/immobilier-prestige.html) : Photographe immobilier et vidéaste à Cannes, Mougins, Mandelieu, Antibes et Grasse : photos, film de visite et drone pour villas et biens de prestige, dès 490 €.
+- [Événementiel](https://mrprod-video.fr/evenementiel-premium.html) : Vidéaste et photographe événementiel à Cannes, Nice, Monaco et Antibes : aftermovie, reportage photo et teaser pour soirées, lancements et réceptions, dès 490 €.
+- [À propos](https://mrprod-video.fr/a-propos.html) : Matteo Roche, vidéaste et photographe diplômé en audiovisuel, basé à Mandelieu-la-Napoule près de Cannes : sport automobile, immobilier de prestige et événementiel.
 - [Tarifs](https://mrprod-video.fr/tarifs.html)
 - [Contact](https://mrprod-video.fr/contact.html)
 - [Mentions légales](https://mrprod-video.fr/mentions-legales.html)
