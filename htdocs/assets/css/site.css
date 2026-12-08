@@ -1675,3 +1675,13 @@ main section.final-cta { background: radial-gradient(ellipse 70% 60% at 50% 0%, 
 }
 .ab-fig { position: relative; }
 .ab-credit { position: absolute; right: .8rem; bottom: .6rem; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+
+/* --- Accueil : en-tête plein écran (photo, titre et boutons visibles dès l'arrivée) --- */
+.home-hero .niche-title { max-width: 22ch; }
+.home-hero .hero-kicker { display: block; max-width: 46ch; margin: 0 0 1.4rem; font-family: var(--font-body, Inter, system-ui, sans-serif); font-size: .74rem; font-style: normal; font-weight: 600; font-stretch: 100%; line-height: 1.6; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); animation: riseIn 1.1s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--open-delay) + .45s); }
+.home-hero .cine-shade { background: linear-gradient(90deg, rgba(11,11,10,.78) 0%, rgba(11,11,10,.4) 50%, rgba(11,11,10,0) 85%), linear-gradient(180deg, rgba(11,11,10,.55) 0%, rgba(11,11,10,0) 24%, rgba(11,11,10,.25) 55%, #0b0b0a 100%); }
+@media (max-width: 760px) { .home-hero .cine-shade { background: linear-gradient(180deg, rgba(11,11,10,.55) 0%, rgba(11,11,10,.15) 25%, rgba(11,11,10,.7) 55%, #0b0b0a 100%); } .home-hero .hero-kicker { font-size: .68rem; letter-spacing: .16em; } }
+@media (prefers-reduced-motion: reduce) { .home-hero .hero-kicker { animation: none; } }
+
+/* --- Projets récents : légendes lisibles quelle que soit la taille de la photo --- */
+.col-item figcaption { font-size: calc(.78rem / var(--s)); letter-spacing: .14em; color: #c9c4ba; opacity: max(.65, calc((var(--s) - .6) * 2.5 + .2)); }

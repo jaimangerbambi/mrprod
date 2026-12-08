@@ -59,7 +59,8 @@
     "primaryHref": "contact.html",
     "secondaryHref": "#univers",
     "tagsAriaLabel": "Domaines d’intervention",
-    "galleryAriaLabel": "Aperçu des réalisations"
+    "galleryAriaLabel": "Aperçu des réalisations",
+    "layout": "full"
   },
   "about": {
     "eyebrow": "Qui je suis",
@@ -529,9 +530,9 @@
         "position": 4
       },
       {
-        "src": "images/dji-0327.jpg",
+        "src": "images/mro04757.jpg",
         "category": "Immobilier",
-        "place": "Drone",
+        "place": "Villa de nuit",
         "published": true,
         "position": 5
       },
@@ -557,9 +558,9 @@
         "position": 8
       },
       {
-        "src": "images/voiture-18.jpg",
+        "src": "images/voiture-16.jpg",
         "category": "Rallye",
-        "place": "Montagne",
+        "place": "Virage",
         "published": true,
         "position": 9
       },
@@ -585,9 +586,9 @@
         "position": 12
       },
       {
-        "src": "images/immo-13.jpg",
+        "src": "images/immo-12.jpg",
         "category": "Immobilier",
-        "place": "Salon",
+        "place": "Cuisine",
         "published": true,
         "position": 13
       },
@@ -620,9 +621,9 @@
         "position": 17
       },
       {
-        "src": "images/mro08554.jpg",
+        "src": "images/event-16.jpg",
         "category": "Événementiel",
-        "place": "Anniversaire",
+        "place": "Réception",
         "published": true,
         "position": 18
       },
@@ -1832,5 +1833,6 @@
     ],
     "faqText": "Les réponses aux questions qu’on me pose le plus souvent avant un devis.",
     "imageCredit": "Photo : KM Visuals"
-  }
+  },
+  "youtubeUrl": "https://www.youtube.com/@MRprod-d5f"
 }

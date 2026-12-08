@@ -13,7 +13,10 @@
     "category": "immobilier",
     "layout": "standard",
     "published": true,
-    "position": 2
+    "position": 2,
+    "uploadDate": "2026-07-09T06:24:45-07:00",
+    "duration": "PT55S",
+    "description": "Film de visite d’une villa de prestige à Magagnosc, près de Grasse : intérieurs, extérieurs et vues aériennes, réalisé par MR Prod."
   },
   {
     "id": "gmiTP46G6A4",
@@ -29,7 +32,10 @@
     "category": "event",
     "layout": "vertical",
     "published": true,
-    "position": 4
+    "position": 4,
+    "uploadDate": "2026-03-18T12:16:43-07:00",
+    "duration": "PT43S",
+    "description": "Réel vertical pour un traiteur événementiel : préparation, service et ambiance, monté par MR Prod pour les réseaux sociaux."
   },
   {
     "id": "V5A9iE7hWW8",
@@ -45,7 +51,10 @@
     "category": "event",
     "layout": "big",
     "published": true,
-    "position": 6
+    "position": 6,
+    "uploadDate": "2026-07-09T06:21:37-07:00",
+    "duration": "PT32S",
+    "description": "Aftermovie d’une réception au JW Marriott Cannes : décor, invités et temps forts de la soirée, filmés par MR Prod."
   },
   {
     "id": "msoNSby60AQ",
@@ -69,7 +78,10 @@
     "category": "immobilier",
     "layout": "standard",
     "published": true,
-    "position": 9
+    "position": 9,
+    "uploadDate": "2026-07-09T06:21:34-07:00",
+    "duration": "PT25S",
+    "description": "Court film de présentation d’une villa de prestige à Super Cannes, sur les hauteurs de Cannes, réalisé par MR Prod."
   },
   {
     "id": "z71zcwGmptQ",
@@ -85,7 +97,10 @@
     "category": "sportmecanique",
     "published": true,
     "position": 11,
-    "layout": "standard"
+    "layout": "standard",
+    "uploadDate": "2026-03-18T12:14:53-07:00",
+    "duration": "PT1M8S",
+    "description": "Court métrage de présentation d’une moto, tourné et monté par MR Prod."
   },
   {
     "id": "Tky9i91m1XY",
@@ -93,7 +108,10 @@
     "category": "sportmecanique",
     "published": true,
     "position": 12,
-    "layout": "standard"
+    "layout": "standard",
+    "uploadDate": "2026-03-18T12:15:06-07:00",
+    "duration": "PT52S",
+    "description": "Rolling shot vertical d’une Lotus Elise en mouvement, filmé par MR Prod pour les réseaux sociaux."
   },
   {
     "id": "jWjmMc4GyDo",
@@ -101,7 +119,10 @@
     "category": "sportmecanique",
     "published": true,
     "position": 13,
-    "layout": "standard"
+    "layout": "standard",
+    "uploadDate": "2026-03-18T12:15:18-07:00",
+    "duration": "PT38S",
+    "description": "Rolling shot vertical d’une Subaru STI en mouvement, filmé par MR Prod pour les réseaux sociaux."
   },
   {
     "id": "qdi-_91MsrM",
@@ -117,7 +138,10 @@
     "category": "event",
     "published": true,
     "position": 15,
-    "layout": "standard"
+    "layout": "standard",
+    "uploadDate": "2026-03-18T12:15:55-07:00",
+    "duration": "PT1M58S",
+    "description": "Showreel MR Prod : extraits de films en sport automobile, immobilier de prestige et événementiel sur la Côte d’Azur."
   },
   {
     "id": "46DHTxjTZOY",
@@ -125,7 +149,10 @@
     "category": "sportmecanique",
     "layout": "standard",
     "published": true,
-    "position": 16
+    "position": 16,
+    "uploadDate": "2026-03-18T12:14:16-07:00",
+    "duration": "PT51S",
+    "description": "Rolling shot d’une moto BMW S 1000 RR filmée en mouvement par MR Prod."
   },
   {
     "id": "Y72ye0_GSOg",
@@ -133,7 +160,10 @@
     "category": "sportmecanique",
     "layout": "standard",
     "published": true,
-    "position": 17
+    "position": 17,
+    "uploadDate": "2026-07-23T09:00:39-07:00",
+    "duration": "PT27M1S",
+    "description": "Film de la 5e manche du Championnat de France de Drift 2026 à Luby-Osmets, avec l’équipe Génération Drift."
   },
   {
     "id": "ljH2wUb54D4",
@@ -141,7 +171,10 @@
     "category": "sportmecanique",
     "layout": "standard",
     "published": true,
-    "position": 18
+    "position": 18,
+    "uploadDate": "2026-06-09T09:00:15-07:00",
+    "duration": "PT52M36S",
+    "description": "Film de la 3e manche du Championnat de France de Drift 2026 à Val d’Argenton, avec l’équipe Génération Drift."
   },
   {
     "id": "GBJ_vsPyHiQ",
@@ -149,6 +182,9 @@
     "category": "sportmecanique",
     "layout": "standard",
     "published": true,
-    "position": 19
+    "position": 19,
+    "uploadDate": "2026-06-24T09:05:09-07:00",
+    "duration": "PT22M",
+    "description": "Film de la 4e manche du Championnat de France de Drift 2026 à Croix-en-Ternois, avec l’équipe Génération Drift."
   }
 ]

@@ -167,10 +167,15 @@ def nav(site: dict[str, Any], current: str) -> str:
         (x for x in ui.get("navLinks", []) if x.get("published", True)),
         key=lambda x: x.get("position", 9999),
     )
+    # Sur l'accueil, le menu fait défiler la page (one page) ; ailleurs, les
+    # métiers mènent à leur page dédiée.
+    metier_href = {m.get("navKey"): f'{m["slug"]}.html' for m in site.get("metierPages", []) if m.get("navKey")}
     desk: list[str] = []
     mobile: list[str] = []
     for item in links:
         href = item.get("href", "#")
+        if current != "home" and item.get("key") in metier_href:
+            href = metier_href[item["key"]]
         label = item.get("label", "Lien")
         aria = ' aria-current="page"' if item.get("key") == current else ""
         desk.append(f'<li><a href="{esc(href)}"{aria}>{esc(label)}</a></li>')
@@ -319,6 +324,11 @@ SIGN_MAIN = ("M30 190 C60 120 80 60 95 70 C110 80 90 170 100 180 C115 130 140 60
 SIGN_UNDER = "M60 218 C200 200 380 232 560 192"
 
 
+def same_as(site: dict[str, Any]) -> list[str]:
+    """Profils officiels (Instagram, YouTube…) pour le champ sameAs des données structurées."""
+    return [u for u in (site.get("instagramUrl"), site.get("youtubeUrl")) if u]
+
+
 def signature_svg(cls: str, view_box: str = "0 0 600 260") -> str:
     """Signature « MR » dorée (logo), réutilisée dans l'en-tête, l'intro et l'accueil."""
     return (f'<svg class="{cls}" viewBox="{view_box}" aria-hidden="true" focusable="false">'
@@ -407,7 +417,7 @@ def professional_schema(site: dict[str, Any], pricing: dict[str, Any] | None = N
             "latitude": cfg.get("latitude", 43.5464),
             "longitude": cfg.get("longitude", 6.9381),
         },
-        "sameAs": [site["instagramUrl"]],
+        "sameAs": same_as(site),
         "priceRange": cfg.get("priceRange", "€€"),
     }
     if pricing:
@@ -482,7 +492,7 @@ def home_graph(site: dict[str, Any], pricing: dict[str, Any] | None) -> dict[str
     person = {
         "@type": "Person", "@id": base + "#matteo-roche", "name": site["person"], "jobTitle": "Vidéaste et photographe",
         "description": site["profession"], "worksFor": {"@id": base + "#entreprise"}, "url": base,
-        "sameAs": [site["instagramUrl"]],
+        "sameAs": same_as(site),
         "knowsAbout": business["knowsAbout"],
         "address": {"@type": "PostalAddress", "addressLocality": "Mandelieu-la-Napoule", "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"},
     }
@@ -691,6 +701,24 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
             showreel = (f'<button type="button" class="button button-ghost" data-showreel="{esc(site["showreelId"])}" data-title="{esc(site.get("showreel", {}).get("title", "Showreel"))}">'
                         f'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'
                         f'{esc(hero.get("showreelLabel", "Showreel"))}</button>')
+        if hero.get('layout') == 'full':
+            # Même en-tête que les pages métiers : photo plein écran, titre,
+            # texte et boutons visibles dès l'arrivée, sans défiler.
+            kicker = str(hero.get('seoH1Prefix', '')).strip().rstrip(':').strip()
+            kicker_html = f'<span class="hero-kicker">{esc(kicker)}</span> ' if kicker else ''
+            full_lines = ' '.join(f'<span class="line{" line-alt" if i else ""}">{esc(line)}</span>' for i, line in enumerate(lines))
+            return f"""
+      <section class="cine-hero cine-hero-niche mt-hero home-hero" aria-labelledby="home-title">
+        {media}
+        <div class="cine-shade" aria-hidden="true"></div>
+        <div class="section-shell cine-hero-inner">
+          <h1 id="home-title" class="display niche-title">{kicker_html}{full_lines}</h1>
+          <div class="cine-hero-row">
+            <p class="cine-lead">{esc(hero.get('shortText') or hero.get('text', ''))}</p>
+            <div class="cine-actions">{link_button(hero.get('primaryCta', ''), hero.get('primaryHref', 'contact.html'))}{showreel}</div>
+          </div>
+        </div>
+      </section>"""
         # Grand titre centré sur fond noir ; au premier défilement, la ligne du
         # haut part à gauche, celle du bas à droite, et la photo s'ouvre.
         split_lines = ' '.join(f'<span class="line split-{"r" if i else "l"}{" line-alt" if i else ""}">{esc(line)}</span>' for i, line in enumerate(lines))
@@ -1297,7 +1325,10 @@ def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str,
     if qa:
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     for v in vids:
-        graph.append({"@type": "VideoObject", "name": v.get('title', ''), "description": v.get('description') or f"{v.get('title', '')}, {label.lower()} par MR Prod", "thumbnailUrl": video_thumb(v.get('id', '')), "uploadDate": v.get('uploadDate', '2025-06-01'), "embedUrl": f"https://www.youtube-nocookie.com/embed/{v.get('id', '')}", "contentUrl": f"https://www.youtube.com/watch?v={v.get('id', '')}"})
+        vo = {"@type": "VideoObject", "name": v.get('title', ''), "description": v.get('description') or f"{v.get('title', '')}, {label.lower()} par MR Prod", "thumbnailUrl": video_thumb(v.get('id', '')), "uploadDate": v.get('uploadDate', '2025-06-01'), "embedUrl": f"https://www.youtube-nocookie.com/embed/{v.get('id', '')}", "contentUrl": f"https://www.youtube.com/watch?v={v.get('id', '')}"}
+        if v.get('duration'):
+            vo["duration"] = v['duration']
+        graph.append(vo)
     graph.append(breadcrumb_schema(site, [("Accueil", ""), (label, slug + ".html")]))
     for g in graph:
         g.pop('@context', None)
@@ -1359,7 +1390,7 @@ def about_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dic
     base = canonical(site, '')
     url = canonical(site, 'a-propos.html')
     person = {"@type": "Person", "@id": base + "#matteo-roche", "name": site['person'], "jobTitle": "Vidéaste et photographe",
-              "description": site['profession'], "url": url, "sameAs": [site['instagramUrl']],
+              "description": site['profession'], "url": url, "sameAs": same_as(site),
               "worksFor": {"@type": "ProfessionalService", "@id": base + "#entreprise", "name": site['brand'], "url": base},
               "workLocation": {"@type": "Place", "name": "Mandelieu-la-Napoule", "address": {"@type": "PostalAddress", "addressLocality": "Mandelieu-la-Napoule", "postalCode": "06210", "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"}},
               "knowsAbout": ["Vidéo", "Photographie", "Drone", "Montage vidéo", "Étalonnage", "Sport automobile", "Immobilier de prestige", "Événementiel"]}
@@ -1830,6 +1861,8 @@ def build(*, optimize: bool = True) -> list[str]:
         try: (PUBLIC/stale).unlink()
         except FileNotFoundError: pass
     for name,text in pages.items():
+        # Liens internes vers l'accueil : « ./ » (URL canonique « / ») plutôt que « index.html ».
+        text = text.replace('href="index.html#', 'href="./#').replace('href="index.html"', 'href="./"')
         atomic_write(PUBLIC/name,text)
     atomic_write(PUBLIC/'sitemap.xml',make_sitemap(site))
     atomic_write(PUBLIC/'robots.txt',f"User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: {canonical(site,'sitemap.xml')}\n")
