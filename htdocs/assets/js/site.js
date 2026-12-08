@@ -559,63 +559,214 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
   if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
 })();
 
-// Accueil : quand la signature se pose sur le logo, une onde (goutte d'eau)
-// part de là, révèle la photo en douceur, puis les textes apparaissent.
+// Accueil : quand la signature se pose sur le logo, la photo se révèle.
+// Plusieurs mises en scène possibles : « data-reveal » sur l'en-tête (réglé
+// dans site.json > hero.reveal), ou « ?transi=nom » dans l'adresse pour comparer.
 (() => {
   const html = document.documentElement;
   const hero = document.querySelector(".home-hero");
   if (!hero || !html.classList.contains("hero-wait")) return;
   const bg = hero.querySelector(".cine-bg");
   const sign = document.querySelector(".brand-sign");
-  const ease = t => 1 - Math.pow(1 - t, 3.2);
+  const VARIANTS = {
+    onde: "Onde",
+    diaphragme: "Diaphragme",
+    cinema: "Format cinéma",
+    focus: "Mise au point",
+    lames: "Lames"
+  };
+  const param = new URLSearchParams(location.search).get("transi");
+  const variant = VARIANTS[param] ? param : (VARIANTS[hero.dataset.reveal] ? hero.dataset.reveal : "onde");
+  html.classList.add("reveal-" + variant);
+  if (variant !== "onde") html.classList.add("tx-mask");
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const outCubic = t => 1 - Math.pow(1 - t, 3);
+  const outExpo = t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+  const inOutQuart = t => (t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
+  const inOutCubic = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const tween = (dur, step, done) => {
+    const t0 = performance.now();
+    const frame = now => {
+      const t = clamp((now - t0) / dur);
+      step(t);
+      if (t < 1) requestAnimationFrame(frame); else if (done) done();
+    };
+    requestAnimationFrame(frame);
+  };
+  let textShown = false;
+  const showText = () => { if (!textShown) { textShown = true; html.classList.add("hero-in"); } };
+  const reset = () => {
+    bg.style.webkitMaskImage = bg.style.maskImage = bg.style.clipPath = "";
+    bg.style.scale = bg.style.filter = bg.style.opacity = bg.style.transformOrigin = "";
+    showText();
+  };
+  const layer = (cls, tag = "div") => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.setAttribute("aria-hidden", "true");
+    hero.appendChild(el);
+    return el;
+  };
+  const geo = () => {
+    const h = hero.getBoundingClientRect();
+    const s = sign ? sign.getBoundingClientRect() : { left: 40, top: 40, width: 0, height: 0 };
+    return { w: h.width, h: h.height, lx: s.left + s.width / 2 - h.left, ly: s.top + s.height / 2 - h.top };
+  };
+
+  const run = {
+    // Onde « goutte d'eau » partant du logo, avec trois cercles dorés.
+    onde() {
+      const { w, h, lx: x, ly: y } = geo();
+      const R = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 60;
+      const feather = Math.max(110, R * 0.12);
+      const setMask = r => {
+        const m = `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, #000 ${Math.max(0, r - feather).toFixed(1)}px, transparent ${r.toFixed(1)}px)`;
+        bg.style.webkitMaskImage = m;
+        bg.style.maskImage = m;
+      };
+      bg.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+      setMask(0);
+      html.classList.add("hero-reveal");
+      const rings = [[0, 1, .9], [.12, .82, .55], [.26, .64, .35]].map(([delay, k, alpha]) => ({ el: layer("hero-ripple", "span"), delay, k, alpha }));
+      const ease = t => 1 - Math.pow(1 - t, 3.2);
+      tween(2200, t => {
+        const e = ease(t);
+        setMask(e * (R + feather));
+        bg.style.scale = (1.07 - 0.07 * e).toFixed(4);
+        bg.style.filter = `brightness(${(0.65 + 0.35 * e).toFixed(3)})`;
+        for (const { el, delay, k, alpha } of rings) {
+          const tt = clamp((t - delay) / (1 - delay));
+          const rr = ease(tt) * R * k;
+          el.style.width = el.style.height = `${(rr * 2).toFixed(1)}px`;
+          el.style.transform = `translate(${(x - rr).toFixed(1)}px, ${(y - rr).toFixed(1)}px)`;
+          el.style.opacity = tt <= 0 ? "0" : (Math.pow(1 - tt, 1.3) * alpha).toFixed(3);
+        }
+        if (t > 0.16) showText();
+      }, () => { rings.forEach(r => r.el.remove()); reset(); });
+    },
+
+    // Diaphragme d'objectif : un octogone qui tourne en s'ouvrant, l'image fait sa mise au point.
+    diaphragme() {
+      const { w, h } = geo();
+      const cx = w / 2, cy = h / 2, N = 8;
+      const R = Math.hypot(cx, cy) / Math.cos(Math.PI / N) + 6;
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "hero-iris");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const poly = document.createElementNS(NS, "polygon");
+      svg.appendChild(poly);
+      hero.appendChild(svg);
+      const pts = (r, a) => Array.from({ length: N }, (_, i) => {
+        const t = a + i * 2 * Math.PI / N;
+        return [cx + r * Math.cos(t), cy + r * Math.sin(t)];
+      });
+      const apply = (r, a) => {
+        const p = pts(r, a);
+        bg.style.clipPath = `polygon(${p.map(([px, py]) => `${px.toFixed(1)}px ${py.toFixed(1)}px`).join(",")})`;
+        poly.setAttribute("points", p.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(" "));
+      };
+      bg.style.transformOrigin = "50% 50%";
+      apply(0, 1);
+      html.classList.add("hero-reveal");
+      tween(2500, t => {
+        const e = inOutQuart(t), o = outCubic(t);
+        apply(e * R, (1 - e) * Math.PI * 0.55);
+        poly.style.opacity = (Math.sin(Math.PI * clamp(t * 1.15)) * 0.75).toFixed(3);
+        bg.style.scale = (1.14 - 0.14 * o).toFixed(4);
+        bg.style.filter = `blur(${(9 * (1 - o)).toFixed(2)}px) brightness(${(0.55 + 0.45 * e).toFixed(3)})`;
+        if (t > 0.5) showText();
+      }, () => { svg.remove(); reset(); });
+    },
+
+    // Format cinéma : un trait doré, l'image s'ouvre en 2.39:1, puis en plein écran.
+    cinema() {
+      const { w, h } = geo();
+      const lb = clamp((h - w / 2.39) / 2 / h) * 100;
+      const line = layer("hero-hairline");
+      bg.style.transformOrigin = "50% 50%";
+      bg.style.clipPath = "inset(50% 0 50% 0)";
+      bg.style.scale = "1.16";
+      bg.style.filter = "brightness(.6)";
+      html.classList.add("hero-reveal");
+      const D = 2600;
+      tween(D, t => {
+        const ms = t * D;
+        const a = inOutCubic(clamp(ms / 550));
+        line.style.transform = `scaleX(${a.toFixed(4)})`;
+        line.style.opacity = (1 - clamp((ms - 450) / 450)).toFixed(3);
+        const b = outExpo(clamp((ms - 420) / 800));
+        const c = inOutQuart(clamp((ms - 1350) / 1250));
+        const inset = 50 - (50 - lb) * b - lb * c;
+        bg.style.clipPath = `inset(${inset.toFixed(2)}% 0 ${inset.toFixed(2)}% 0)`;
+        bg.style.scale = (1.16 - 0.16 * outCubic(clamp((ms - 420) / 2180))).toFixed(4);
+        bg.style.filter = `brightness(${(0.6 + 0.25 * b + 0.15 * c).toFixed(3)})`;
+        if (ms > 1650) showText();
+      }, () => { line.remove(); reset(); });
+    },
+
+    // Mise au point : l'image sort du noir floue, cherche le point, puis se fige nette.
+    focus() {
+      bg.style.transformOrigin = "50% 55%";
+      bg.style.opacity = "0";
+      bg.style.scale = "1.09";
+      bg.style.filter = "blur(20px) brightness(.35)";
+      html.classList.add("hero-reveal");
+      const blurAt = t => {
+        if (t < .55) return 20 * (1 - outCubic(t / .55));
+        if (t < .72) return 3 * Math.sin(Math.PI * (t - .55) / .17);
+        return 0;
+      };
+      tween(2300, t => {
+        bg.style.opacity = outCubic(clamp(t / .35)).toFixed(3);
+        bg.style.scale = (1.09 - 0.09 * outCubic(t)).toFixed(4);
+        bg.style.filter = `blur(${blurAt(t).toFixed(2)}px) brightness(${(0.35 + 0.65 * outCubic(clamp(t / .8))).toFixed(3)})`;
+        if (t > 0.5) showText();
+      }, reset);
+    },
+
+    // Lames verticales qui s'ouvrent en cascade, comme un volet de lumière.
+    lames() {
+      const n = window.innerWidth < 761 ? 5 : 8;
+      const wrap = layer("hero-blades");
+      const blades = Array.from({ length: n }, (_, i) => {
+        const b = document.createElement("span");
+        b.style.transformOrigin = i % 2 ? "50% 100%" : "50% 0%";
+        wrap.appendChild(b);
+        return b;
+      });
+      bg.style.transformOrigin = "50% 50%";
+      bg.style.scale = "1.12";
+      html.classList.add("hero-reveal");
+      const D = 2100, STEP = 75, ONE = D - STEP * (n - 1);
+      tween(D, t => {
+        const ms = t * D;
+        blades.forEach((b, i) => { b.style.transform = `scaleY(${(1 - inOutQuart(clamp((ms - i * STEP) / ONE))).toFixed(4)})`; });
+        bg.style.scale = (1.12 - 0.12 * outCubic(t)).toFixed(4);
+        if (t > 0.5) showText();
+      }, () => { wrap.remove(); reset(); });
+    }
+  };
+
+  // Petit menu de comparaison, seulement quand « ?transi= » est dans l'adresse.
+  if (param !== null) {
+    const bar = document.createElement("nav");
+    bar.className = "transi-demo";
+    bar.setAttribute("aria-label", "Comparer les transitions");
+    bar.innerHTML = Object.entries(VARIANTS).map(([k, label]) =>
+      `<a href="?transi=${k}"${k === variant ? ' aria-current="true"' : ""}>${label}</a>`).join("");
+    document.body.appendChild(bar);
+  }
+
   let started = false;
   const start = () => {
     if (started) return;
     started = true;
     if (!bg) { html.classList.add("hero-reveal", "hero-in"); return; }
-    const h = hero.getBoundingClientRect();
-    const s = sign ? sign.getBoundingClientRect() : { left: 40, top: 40, width: 0, height: 0 };
-    const x = s.left + s.width / 2 - h.left, y = s.top + s.height / 2 - h.top;
-    const R = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y)) + 60;
-    const feather = Math.max(110, R * 0.12);
-    const setMask = r => {
-      const m = `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, #000 ${Math.max(0, r - feather).toFixed(1)}px, transparent ${r.toFixed(1)}px)`;
-      bg.style.webkitMaskImage = m;
-      bg.style.maskImage = m;
-    };
-    bg.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-    setMask(0);
-    html.classList.add("hero-reveal");
     if (sign) { sign.classList.remove("is-drop"); void sign.offsetWidth; sign.classList.add("is-drop"); }
-    // Trois cercles dorés : le premier suit le bord de l'onde, les deux autres le suivent.
-    const rings = [[0, 1, .9], [.12, .82, .55], [.26, .64, .35]].map(([delay, k, alpha]) => {
-      const el = document.createElement("span");
-      el.className = "hero-ripple";
-      el.setAttribute("aria-hidden", "true");
-      hero.appendChild(el);
-      return { el, delay, k, alpha };
-    });
-    const DUR = 2200, t0 = performance.now();
-    let textShown = false;
-    const frame = now => {
-      const t = Math.min(1, (now - t0) / DUR), e = ease(t);
-      setMask(e * (R + feather));
-      bg.style.scale = (1.07 - 0.07 * e).toFixed(4);
-      bg.style.filter = `brightness(${(0.65 + 0.35 * e).toFixed(3)})`;
-      for (const { el, delay, k, alpha } of rings) {
-        const tt = Math.max(0, Math.min(1, (t - delay) / (1 - delay)));
-        const rr = ease(tt) * R * k;
-        el.style.width = el.style.height = `${(rr * 2).toFixed(1)}px`;
-        el.style.transform = `translate(${(x - rr).toFixed(1)}px, ${(y - rr).toFixed(1)}px)`;
-        el.style.opacity = tt <= 0 ? "0" : (Math.pow(1 - tt, 1.3) * alpha).toFixed(3);
-      }
-      if (!textShown && t > 0.16) { textShown = true; html.classList.add("hero-in"); }
-      if (t < 1) { requestAnimationFrame(frame); return; }
-      bg.style.webkitMaskImage = bg.style.maskImage = "";
-      bg.style.scale = bg.style.filter = bg.style.transformOrigin = "";
-      rings.forEach(({ el }) => el.remove());
-    };
-    requestAnimationFrame(frame);
+    run[variant]();
   };
   const ready = bg && bg.decode ? bg.decode().catch(() => {}) : Promise.resolve();
   const go = () => Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(start);
