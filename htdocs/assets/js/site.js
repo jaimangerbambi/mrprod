@@ -558,3 +558,72 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
   const go = () => setTimeout(start, 400);
   if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
 })();
+
+// Accueil : quand la signature se pose sur le logo, une onde (goutte d'eau)
+// part de là, révèle la photo en douceur, puis les textes apparaissent.
+(() => {
+  const html = document.documentElement;
+  const hero = document.querySelector(".home-hero");
+  if (!hero || !html.classList.contains("hero-wait")) return;
+  const bg = hero.querySelector(".cine-bg");
+  const sign = document.querySelector(".brand-sign");
+  const ease = t => 1 - Math.pow(1 - t, 3.2);
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    if (!bg) { html.classList.add("hero-reveal", "hero-in"); return; }
+    const h = hero.getBoundingClientRect();
+    const s = sign ? sign.getBoundingClientRect() : { left: 40, top: 40, width: 0, height: 0 };
+    const x = s.left + s.width / 2 - h.left, y = s.top + s.height / 2 - h.top;
+    const R = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y)) + 60;
+    const feather = Math.max(110, R * 0.12);
+    const setMask = r => {
+      const m = `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, #000 ${Math.max(0, r - feather).toFixed(1)}px, transparent ${r.toFixed(1)}px)`;
+      bg.style.webkitMaskImage = m;
+      bg.style.maskImage = m;
+    };
+    bg.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    setMask(0);
+    html.classList.add("hero-reveal");
+    if (sign) { sign.classList.remove("is-drop"); void sign.offsetWidth; sign.classList.add("is-drop"); }
+    // Trois cercles dorés : le premier suit le bord de l'onde, les deux autres le suivent.
+    const rings = [[0, 1, .9], [.12, .82, .55], [.26, .64, .35]].map(([delay, k, alpha]) => {
+      const el = document.createElement("span");
+      el.className = "hero-ripple";
+      el.setAttribute("aria-hidden", "true");
+      hero.appendChild(el);
+      return { el, delay, k, alpha };
+    });
+    const DUR = 2200, t0 = performance.now();
+    let textShown = false;
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / DUR), e = ease(t);
+      setMask(e * (R + feather));
+      bg.style.scale = (1.07 - 0.07 * e).toFixed(4);
+      bg.style.filter = `brightness(${(0.65 + 0.35 * e).toFixed(3)})`;
+      for (const { el, delay, k, alpha } of rings) {
+        const tt = Math.max(0, Math.min(1, (t - delay) / (1 - delay)));
+        const rr = ease(tt) * R * k;
+        el.style.width = el.style.height = `${(rr * 2).toFixed(1)}px`;
+        el.style.transform = `translate(${(x - rr).toFixed(1)}px, ${(y - rr).toFixed(1)}px)`;
+        el.style.opacity = tt <= 0 ? "0" : (Math.pow(1 - tt, 1.3) * alpha).toFixed(3);
+      }
+      if (!textShown && t > 0.16) { textShown = true; html.classList.add("hero-in"); }
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      bg.style.webkitMaskImage = bg.style.maskImage = "";
+      bg.style.scale = bg.style.filter = bg.style.transformOrigin = "";
+      rings.forEach(({ el }) => el.remove());
+    };
+    requestAnimationFrame(frame);
+  };
+  const ready = bg && bg.decode ? bg.decode().catch(() => {}) : Promise.resolve();
+  const go = () => Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(start);
+  if (html.classList.contains("intro-on") && !html.classList.contains("intro-done")) {
+    new MutationObserver((_, obs) => {
+      if (html.classList.contains("intro-done")) { obs.disconnect(); go(); }
+    }).observe(html, { attributes: true, attributeFilter: ["class"] });
+  } else {
+    setTimeout(go, 120);
+  }
+})();

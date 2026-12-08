@@ -386,7 +386,7 @@ def head(
   <meta name="twitter:image" content="{esc(image_url)}">
   <link rel="stylesheet" href="assets/css/site.css?v={asset_version('assets/css/site.css')}">
   {extra}
-  <script>try{{if(document.documentElement&&"{esc(current)}"==="home"&&!sessionStorage.getItem("mr-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{document.documentElement.classList.add("intro-on");sessionStorage.setItem("mr-intro","1");setTimeout(function(){{document.documentElement.classList.add("intro-done")}},4500)}}}}catch(e){{}}</script>
+  <script>try{{var d=document.documentElement;if("{esc(current)}"==="home"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{d.classList.add("hero-wait");setTimeout(function(){{d.classList.add("hero-reveal","hero-in")}},7000);if(!sessionStorage.getItem("mr-intro")){{d.classList.add("intro-on");sessionStorage.setItem("mr-intro","1");setTimeout(function(){{d.classList.add("intro-done")}},4500)}}}}}}catch(e){{}}</script>
 </head>
 <body id="top" data-page="{esc(current)}" data-theme="atelier" data-universe="{esc(theme)}" data-menu-open-label="{esc(ui.get('menuOpenLabel','Ouvrir le menu'))}" data-menu-close-label="{esc(ui.get('menuCloseLabel','Fermer le menu'))}" data-youtube-title="{esc(media_ui.get('youtubeFallbackTitle','Vidéo YouTube'))}">
 {('<div class="intro" aria-hidden="true">' + signature_svg('intro-sign', '20 50 565 190') + '</div>') if current == 'home' else ''}
