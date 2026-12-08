@@ -278,7 +278,7 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
       el.classList.add(cls);
       const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains(cls)) : [];
       const idx = Math.max(sibs.indexOf(el), 0);
-      const order = cls === "rv-side" ? [0, 1, 1, 0][idx] ?? idx : Math.min(idx, 6);
+      const order = cls === "rv-side" ? idx : Math.min(idx, 6);
       el.style.setProperty("--d", `${order * (cls === "rv-side" ? 0.18 : 0.09)}s`);
       targets.push(el);
     }));
