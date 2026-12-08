@@ -391,6 +391,7 @@
       "addressLocality": "Mandelieu-la-Napoule"
     },
     "publicationDirector": "Matteo Roche",
+    "droneOperatorNumber": "FRAto59tvn4oik0j",
     "host": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — téléphone : +1 877 448 4820 — https://github.com",
     "mediator": {
       "name": "",
@@ -451,7 +452,7 @@
       },
       {
         "q": "Les prises de vue par drone sont-elles possibles ?",
-        "a": "Oui, si la météo, la réglementation et le lieu le permettent. Je vérifie les autorisations pendant la préparation du tournage.",
+        "a": "Oui, si la météo, la réglementation et le lieu le permettent. Je suis exploitant de drone enregistré auprès de la DGAC (n° FRAto59tvn4oik0j) et je vérifie les autorisations pendant la préparation du tournage.",
         "metier": true
       },
       {
@@ -1056,7 +1057,7 @@
         },
         {
           "title": "7. Spécificités drone",
-          "text": "Les prestations drone sont soumises à la réglementation aérienne française (DGAC). Le Prestataire se réserve le droit d’annuler ou de reporter tout vol en cas de conditions météorologiques défavorables, d’interdiction administrative ou préfectorale, ou de risque pour la sécurité des personnes ou des biens. Aucune réclamation ne pourra être formulée en cas d’impossibilité de vol pour ces motifs ; les prises de vue aériennes sont alors reportées ou remplacées par d’autres plans, en accord avec le client."
+          "text": "Les prestations drone sont soumises à la réglementation aérienne française (DGAC). Le Prestataire est enregistré comme exploitant de drone auprès de la DGAC sous le numéro FRAto59tvn4oik0j. Le Prestataire se réserve le droit d’annuler ou de reporter tout vol en cas de conditions météorologiques défavorables, d’interdiction administrative ou préfectorale, ou de risque pour la sécurité des personnes ou des biens. Aucune réclamation ne pourra être formulée en cas d’impossibilité de vol pour ces motifs ; les prises de vue aériennes sont alors reportées ou remplacées par d’autres plans, en accord avec le client."
         },
         {
           "title": "8. Livraisons",
@@ -1645,7 +1646,7 @@
         },
         {
           "q": "Le drone est-il possible partout ?",
-          "a": "Non, ça dépend de la zone. Près des aéroports de Cannes-Mandelieu et de Nice, et au-dessus de certaines zones habitées, le vol est limité. Je vérifie les autorisations avant le tournage et je vous dis ce qui est faisable."
+          "a": "Non, ça dépend de la zone. Près des aéroports de Cannes-Mandelieu et de Nice, et au-dessus de certaines zones habitées, le vol est limité. Je vérifie les autorisations avant le tournage et je vous dis ce qui est faisable. Je suis exploitant de drone enregistré auprès de la DGAC (n° FRAto59tvn4oik0j)."
         },
         {
           "q": "Comment préparer le bien avant le shooting ?",
@@ -1781,7 +1782,7 @@
     "story": [
       "Je suis diplômé d’une école d’audiovisuel. J’y ai appris le cadrage, la lumière, le son, le montage et l’étalonnage, et je fais tout cela moi-même sur chaque projet.",
       "J’ai créé MR Prod à Mandelieu-la-Napoule pour travailler sur trois domaines : le sport automobile, l’immobilier de prestige et l’événementiel. En me limitant à ces trois métiers, je connais leurs contraintes : les horaires d’une course, la lumière d’une villa, le déroulé d’une soirée.",
-      "Je fais la photo et la vidéo, avec un drone quand le lieu le permet. Vos photos et vos films ont donc le même style, et vous n’avez qu’un seul interlocuteur.",
+      "Je fais la photo et la vidéo, avec un drone quand le lieu le permet : je suis exploitant de drone enregistré auprès de la DGAC (n° FRAto59tvn4oik0j). Vos photos et vos films ont donc le même style, et vous n’avez qu’un seul interlocuteur.",
       "Je travaille surtout sur la Côte d’Azur, à Cannes, Nice, Antibes, Grasse et Monaco, et je me déplace partout en France et à l’étranger quand le projet le demande."
     ],
     "zonesTitle": "Où je travaille",

@@ -1564,6 +1564,7 @@ def static_pages(site: dict[str, Any]) -> dict[str, str]:
                    + (f" Siège : {biz['address']}." if biz.get('address') else '')
                    + (f" Bureaux : {biz['officeAddress']['streetAddress']}, {biz['officeAddress']['postalCode']} {biz['officeAddress']['addressLocality']}." if biz.get('officeAddress') else '')
                    + (f" SIRET : {biz['siret']}." if biz.get('siret') else '')
+                   + (f" Exploitant de drone enregistré auprès de la DGAC : {biz['droneOperatorNumber']}." if biz.get('droneOperatorNumber') else '')
                    + f" TVA non applicable, article 293 B du CGI. Email : {site['email']}. Téléphone : {site['phoneDisplay']}."),
         'director': biz.get('publicationDirector', site['person']) + '.',
         'host': biz.get('host', ''),
