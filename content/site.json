@@ -1031,7 +1031,7 @@
       "draft": false,
       "eyebrow": "Informations",
       "title": "Conditions générales de vente",
-      "intro": "Prestations de photographie, vidéo et drone. Ces conditions sont jointes à chaque devis ; le devis prévaut en cas de différence.",
+      "intro": "Prestations de photographie, vidéo et drone, et abonnements mensuels de contenus pour les réseaux sociaux. Ces conditions sont jointes à chaque devis ; le devis prévaut en cas de différence.",
       "sections": [
         {
           "title": "1. Champ d’application",
@@ -1043,7 +1043,7 @@
         },
         {
           "title": "3. Tarifs et modalités de paiement",
-          "text": "Les prix sont exprimés en euros, TTC : TVA non applicable, article 293 B du CGI. Les tarifs affichés sur le site sont des prix de départ indicatifs ; seul le devis fait foi. Les frais de déplacement sont inclus dans un rayon de 20 km autour du lieu d’activité du Prestataire (Mandelieu-la-Napoule) ; au-delà, ils sont facturés 0,70 € par kilomètre. Le solde est payable à la livraison des contenus, ou au plus tard 30 jours après l’émission de la facture. Aucun escompte n’est accordé en cas de paiement anticipé. Pour un client professionnel, tout retard de paiement entraîne de plein droit, sans mise en demeure préalable, des pénalités calculées sur la base de trois fois le taux de l’intérêt légal en vigueur, ainsi qu’une indemnité forfaitaire de 40 € pour frais de recouvrement (article L441-10 du Code de commerce)."
+          "text": "Les prix sont exprimés en euros, TTC : TVA non applicable, article 293 B du CGI. Les tarifs affichés sur le site sont des prix de départ indicatifs ; seul le devis fait foi. Les frais de déplacement sont inclus dans un rayon de 20 km autour du lieu d’activité du Prestataire (Mandelieu-la-Napoule) ; au-delà, ils sont facturés 0,70 € par kilomètre (pour l’abonnement, voir l’article 10.3). Le solde est payable à la livraison des contenus, ou au plus tard 30 jours après l’émission de la facture. Aucun escompte n’est accordé en cas de paiement anticipé. Pour un client professionnel, tout retard de paiement entraîne de plein droit, sans mise en demeure préalable, des pénalités calculées sur la base de trois fois le taux de l’intérêt légal en vigueur, ainsi qu’une indemnité forfaitaire de 40 € pour frais de recouvrement (article L441-10 du Code de commerce)."
         },
         {
           "title": "4. Droit de rétractation (clients particuliers)",
@@ -1070,27 +1070,40 @@
           "text": "Le prix inclut une seule passe de corrections (modifications légères). Toute demande supplémentaire fait l’objet d’une facturation complémentaire."
         },
         {
-          "title": "10. Propriété intellectuelle",
+          "title": "10. Abonnement mensuel de contenus",
+          "text": "Les dispositions de cet article s’appliquent aux abonnements de contenus pour les réseaux sociaux. Elles complètent les autres articles des présentes CGV et prévalent sur eux en cas de contradiction.",
+          "paragraphs": [
+            "10.1 Objet. L’abonnement comprend chaque mois un volume de contenus fixé par la formule choisie (Essentiel, Croissance ou Signature) : reels, carrousels, photos retouchées, jours de tournage, une réunion de cadrage de 30 minutes et un calendrier de publication. Le détail de chaque formule figure sur la page Abonnement du site et dans le devis.",
+            "10.2 Durée et engagement. L’abonnement est souscrit sans engagement, ou avec un engagement ferme de 6 ou 12 mois à compter du premier mois facturé. Le prix mensuel est garanti pendant toute la durée de l’engagement. À son terme, l’abonnement se poursuit mois par mois, sans engagement, au tarif sans engagement en vigueur, sauf nouvel engagement convenu entre les parties ou résiliation dans les conditions de l’article 10.4. Le client particulier est informé par écrit de cette possibilité de non-reconduction au plus tôt trois mois et au plus tard un mois avant la fin de l’engagement (article L215-1 du Code de la consommation).",
+            "10.3 Prix et paiement. Les mensualités sont payables d’avance, au début de chaque mois d’abonnement, à réception de la facture. Pour l’abonnement, la première mensualité, due à la validation du devis, remplace l’acompte de 30 % prévu à l’article 2. Une remise de bienvenue, lorsqu’elle est proposée (par exemple −20 % sur le premier mois pour toute signature en 2026), s’applique uniquement au premier mois. Les déplacements sont inclus jusqu’à 30 km autour de Mandelieu-la-Napoule ; au-delà, une indemnité kilométrique de 0,70 € par kilomètre est facturée. Les pénalités de retard prévues à l’article 3 s’appliquent.",
+            "10.4 Résiliation. Sans engagement, chaque partie peut mettre fin à l’abonnement par écrit (email) avec un préavis d’un mois ; le mois en cours reste dû. Avec engagement, l’abonnement ne peut pas être résilié avant son terme : si le client y met fin de manière anticipée, les mensualités restant à courir jusqu’à la fin de l’engagement restent dues, sauf manquement grave du Prestataire ou cas de force majeure. Après la fin de l’engagement, le client particulier peut résilier gratuitement à tout moment, la résiliation prenant effet un mois après sa demande.",
+            "10.5 Organisation du mois. Les contenus du mois et les dates de tournage sont fixés ensemble lors de la réunion de cadrage. Un tournage annulé ou reporté par le client moins de 48 heures avant la date prévue est considéré comme réalisé, sauf force majeure. Le volume de contenus est mensuel : ce qui n’a pas pu être produit du fait du client n’est ni reporté sur les mois suivants ni remboursé. Si le Prestataire ne livre pas le volume prévu de son fait, les contenus manquants sont livrés le mois suivant ou déduits de la facture suivante, au choix du client.",
+            "10.6 Retours, livraison et publication. Une série de retours est incluse sur les contenus de chaque mois. Les contenus sont livrés prêts à publier, aux formats réseaux et web, par lien de téléchargement sécurisé. La publication sur les comptes du client reste à sa charge, sauf accord écrit contraire.",
+            "10.7 Droits d’utilisation. Par dérogation à l’article 11, le client peut utiliser les contenus livrés dans le cadre de l’abonnement sur ses réseaux sociaux (y compris en publication sponsorisée), sur son site internet et sur ses supports de communication propres, sans limite de durée, y compris après la fin de l’abonnement. Toute autre utilisation (campagne publicitaire hors réseaux sociaux, télévision, revente, cession à un tiers) nécessite un accord écrit du Prestataire."
+          ]
+        },
+        {
+          "title": "11. Propriété intellectuelle",
           "text": "Conformément à l’article L111-1 du Code de la propriété intellectuelle, les œuvres réalisées restent la propriété exclusive du Prestataire. Le client bénéficie d’un droit d’utilisation limité aux usages définis dans le devis, non exclusif, non cessible à des tiers et sans droit de modification sans accord écrit. Toute utilisation non prévue (publicité, revente, diffusion massive, télévision, sponsor…) doit faire l’objet d’une nouvelle cession de droits."
         },
         {
-          "title": "11. Droit à l’image",
+          "title": "12. Droit à l’image",
           "text": "Le client garantit avoir obtenu l’accord des personnes filmées ou photographiées. Le Prestataire ne pourra être tenu responsable en cas de litige lié à l’exploitation des images par le client."
         },
         {
-          "title": "12. Responsabilité",
+          "title": "13. Responsabilité",
           "text": "Pour un client professionnel, la responsabilité du Prestataire est strictement limitée au montant de la prestation facturée, et aucune indemnité ne pourra être réclamée pour un préjudice indirect (perte d’exploitation, manque à gagner, image de marque…). Pour un client particulier, la responsabilité du Prestataire s’applique dans les conditions prévues par la loi."
         },
         {
-          "title": "13. Conservation des fichiers",
+          "title": "14. Conservation des fichiers",
           "text": "Les fichiers sont conservés par le Prestataire pendant 30 jours après la livraison. Au-delà, aucune garantie de sauvegarde n’est assurée : il appartient au client de conserver une copie des fichiers livrés."
         },
         {
-          "title": "14. Données personnelles",
+          "title": "15. Données personnelles",
           "text": "Les données du client sont traitées conformément à la politique de confidentialité du site."
         },
         {
-          "title": "15. Droit applicable et litiges",
+          "title": "16. Droit applicable et litiges",
           "text": "Les présentes CGV sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité. {mediator} À défaut d’accord, pour un client professionnel, compétence exclusive est attribuée aux tribunaux du ressort du siège du Prestataire ; un client particulier peut saisir la juridiction de son choix parmi celles prévues par la loi."
         }
       ],
@@ -1906,15 +1919,18 @@
     "deliverables": [
       {
         "title": "Reels",
-        "text": "Vidéos verticales jusqu’à 60 secondes, tournées et montées, avec sous-titres et musique."
+        "text": "Vidéos verticales jusqu’à 60 secondes, tournées et montées, avec sous-titres et musique.",
+        "icon": "reel"
       },
       {
         "title": "Carrousels",
-        "text": "Jusqu’à 8 visuels : produits, équipe, coulisses, avant / après."
+        "text": "Jusqu’à 8 visuels : produits, équipe, coulisses, avant / après.",
+        "icon": "carousel"
       },
       {
         "title": "Photos",
-        "text": "Photos retouchées, prises pendant le tournage, pour vos réseaux et votre site."
+        "text": "Photos retouchées, prises pendant le tournage, pour vos réseaux et votre site.",
+        "icon": "photo"
       }
     ],
     "stepsTitleLines": [
@@ -2050,6 +2066,46 @@
     "homeText": "Reels, carrousels et photos tournés, montés et livrés chaque mois, à prix fixe. Pour les commerces, restaurants, agences et marques de la Côte d’Azur.",
     "homeLinkLabel": "Découvrir l’abonnement",
     "pricingTeaserTitle": "Besoin de contenus tous les mois ?",
-    "pricingTeaserText": "L’abonnement réseaux sociaux : reels, carrousels et photos livrés chaque mois, dès 640 € par mois TTC."
+    "pricingTeaserText": "L’abonnement réseaux sociaux : reels, carrousels et photos livrés chaque mois, dès 640 € par mois TTC.",
+    "howEyebrow": "Chaque mois",
+    "howTitleLines": [
+      "Ce que vous recevez,",
+      "et comment."
+    ],
+    "howText": "Un cadrage, un tournage, un montage, une livraison. Vous validez, je m’occupe du reste.",
+    "whyEyebrow": "Pourquoi un abonnement",
+    "whyTitleLines": [
+      "Publier souvent,",
+      "sans y penser."
+    ],
+    "why": [
+      {
+        "title": "Un rythme régulier",
+        "text": "Vos contenus du mois sont prévus d’avance, avec un calendrier de publication. Vous ne cherchez plus quoi poster le lundi matin."
+      },
+      {
+        "title": "Le même style, mois après mois",
+        "text": "La même personne tourne, monte et retouche. Votre compte garde une image cohérente, ce qui se voit dès qu’on arrive sur votre profil."
+      },
+      {
+        "title": "Un seul interlocuteur",
+        "text": "Pas d’agence, pas d’intermédiaire. Vous parlez directement à celui qui filme, de la réunion de cadrage à la livraison."
+      },
+      {
+        "title": "Un prix fixe et garanti",
+        "text": "Le prix ne bouge pas pendant toute la durée de l’engagement, déplacements inclus jusqu’à 30 km autour de Mandelieu-la-Napoule."
+      }
+    ],
+    "reelsEyebrow": "Exemples",
+    "reelsTitleLines": [
+      "Des formats courts",
+      "déjà tournés."
+    ],
+    "reelsText": "Quelques vidéos verticales que j’ai tournées et montées. Cliquez pour les lancer.",
+    "reels": [
+      "ZQLeNszESjE",
+      "Tky9i91m1XY",
+      "jWjmMc4GyDo"
+    ]
   }
 }

@@ -1484,7 +1484,14 @@ def subscription_teaser(site: dict[str, Any]) -> str:
       </section>"""
 
 
-def subscription_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> str:
+SB_ICONS = {
+    'reel': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/></svg>',
+    'carousel': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="1.5"/><path d="M3 7v10M21 7v10"/></svg>',
+    'photo': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.5-2h5.6l1.5 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+}
+
+
+def subscription_page(site: dict[str, Any], gallery: list[dict[str, Any]], videos: list[dict[str, Any]] | None = None) -> str:
     sub = site['subscription']
     slug = sub['slug']
     url = canonical(site, slug + '.html')
@@ -1493,8 +1500,17 @@ def subscription_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> st
     head_cells = ''.join(f'<th scope="col">{esc(p["name"])}</th>' for p in plans)
     commit_rows = ''.join(f'<tr{" class=\"is-best\"" if i == len(sub["commitRows"]) - 1 else ""}><th scope="row">{esc(label)}</th>' + ''.join(f'<td>{esc(eur(p["prices"][i]))}</td>' for p in plans) + '</tr>' for i, label in enumerate(sub.get('commitRows', [])))
     content_rows = ''.join(f'<tr><th scope="row">{esc(r[0])}</th>' + ''.join(f'<td>{esc(x)}</td>' for x in r[1:]) + '</tr>' for r in sub.get('contentRows', []))
-    deliv = ''.join(f'<li><h3>{esc(d["title"])}</h3><p>{esc(d["text"])}</p></li>' for d in sub.get('deliverables', []))
-    steps = ''.join(f'<li><span class="ab-num">{i + 1:02d}</span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(sub.get('steps', [])))
+    deliv = ''.join(f'<li><span class="sb-ico">{SB_ICONS.get(d.get("icon", ""), "")}</span><div><h3>{esc(d["title"])}</h3><p>{esc(d["text"])}</p></div></li>' for d in sub.get('deliverables', []))
+    steps = ''.join(f'<li><span class="sb-step-num" aria-hidden="true">{i + 1:02d}</span><span class="sb-dot" aria-hidden="true"></span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(sub.get('steps', [])))
+    why = ''.join(f'<li><span class="sb-why-num">{i + 1:02d}</span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(sub.get('why', [])))
+    vmap = {v['id']: v for v in (videos or [])}
+    reels = ''.join(f"""<article class="mt-film mt-film-v">
+        <div class="video-poster" data-youtube="{esc(vid)}" data-title="{esc(vmap.get(vid, {}).get('title', 'Reel'))}">
+          <img src="{esc(video_thumb(vid))}" alt="Aperçu vidéo : {esc(vmap.get(vid, {}).get('title', 'Reel'))}" loading="lazy" width="480" height="360">
+          <button type="button" data-video-play aria-label="Lire : {esc(vmap.get(vid, {}).get('title', 'Reel'))}"><span aria-hidden="true">▶</span></button>
+        </div>
+        <h3>{esc(vmap.get(vid, {}).get('title', ''))}</h3>
+      </article>""" for vid in sub.get('reels', []))
     audience = ''.join(f'<p>{esc(x)}</p>' for x in sub.get('audience', []))
     offer = sub.get('offer') or {}
     offer_html = (f'<div class="sb-offer" data-until="{esc(offer.get("until", ""))}"><p class="sb-offer-title">{esc(offer.get("title", ""))}</p><p>{esc(offer.get("text", ""))}</p></div>') if offer.get('title') else ''
@@ -1536,18 +1552,25 @@ def subscription_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> st
       {offer_html}
     </div>
   </section>
-  <section class="cine-section tex" aria-labelledby="sb-deliv-title">
+  <section class="cine-section tex sb-how" aria-labelledby="sb-how-title">
     <div class="section-shell">
-      <div class="cine-heading"><div><p class="eyebrow">Chaque mois</p><h2 id="sb-deliv-title" class="sub-title">{lines_html(sub.get('deliverablesTitleLines', []))}</h2></div></div>
+      <div class="cine-heading"><div><p class="eyebrow">{esc(sub.get('howEyebrow', 'Chaque mois'))}</p><h2 id="sb-how-title" class="sub-title">{lines_html(sub.get('howTitleLines', []))}</h2></div><p>{esc(sub.get('howText', ''))}</p></div>
       <ul class="sb-deliv">{deliv}</ul>
+      <ol class="sb-steps">{steps}</ol>
     </div>
   </section>
-  <section class="cine-section" aria-labelledby="sb-steps-title">
+  <section class="cine-section sb-why-sec" aria-labelledby="sb-why-title">
+    <div class="section-shell sb-why-grid">
+      <div><p class="eyebrow">{esc(sub.get('whyEyebrow', ''))}</p><h2 id="sb-why-title" class="sub-title">{lines_html(sub.get('whyTitleLines', []))}</h2></div>
+      <ol class="sb-why">{why}</ol>
+    </div>
+  </section>
+  {f"""<section class="cine-section tex" aria-labelledby="sb-reels-title">
     <div class="section-shell">
-      <div class="cine-heading"><div><p class="eyebrow">Méthode</p><h2 id="sb-steps-title" class="sub-title">{lines_html(sub.get('stepsTitleLines', []))}</h2></div></div>
-      <ol class="ab-steps">{steps}</ol>
+      <div class="cine-heading"><div><p class="eyebrow">{esc(sub.get('reelsEyebrow', 'Exemples'))}</p><h2 id="sb-reels-title" class="sub-title">{lines_html(sub.get('reelsTitleLines', []))}</h2></div><p>{esc(sub.get('reelsText', ''))}</p></div>
+      <div class="mt-films sb-reels">{reels}</div>
     </div>
-  </section>
+  </section>""" if reels else ''}
   <section class="cine-section tex" id="engagement" aria-labelledby="sb-commit-title">
     <div class="section-shell">
       <div class="cine-heading"><div><p class="eyebrow">Tarifs mensuels TTC</p><h2 id="sb-commit-title" class="sub-title">{lines_html(sub.get('commitTitleLines', []))}</h2></div><p>{esc(sub.get('commitText', ''))}</p></div>
@@ -1563,6 +1586,7 @@ def subscription_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> st
       <div class="mt-intro-text">{audience}</div>
     </div>
   </section>
+  {testimonials_section(site)}
   {fq_block(faq_cfg, qa)}
   {contact_band(site, sub.get('ctaTitleLines', ['Parlons de', 'votre projet.']), sub.get('ctaText', ''), 'Demander un devis', contact_href)}
 </main>
@@ -1660,7 +1684,7 @@ def creation_site_page(site: dict[str, Any]) -> str:
 
 
 def simple_page(site: dict[str, Any], *, title: str, description: str, path: str, page: dict[str, Any], robots: str='index,follow') -> str:
-    sections = ''.join(f'<h2>{esc(item.get("title",""))}</h2><p>{esc(item.get("text",""))}</p>' for item in page.get('sections', []))
+    sections = ''.join(f'<h2>{esc(item.get("title",""))}</h2><p>{esc(item.get("text",""))}</p>' + ''.join(f'<p>{esc(p)}</p>' for p in item.get('paragraphs', [])) for item in page.get('sections', []))
     intro = f'<p>{esc(page.get("intro",""))}</p>' if page.get('intro') else ''
     date = f'<p class="legal-date">{esc(page.get("lastUpdatedLabel",""))} : {esc(page.get("lastUpdated",""))}.</p>' if page.get('lastUpdated') else ''
     return head(site,title=title,description=description,path=path,current='',robots=robots)+f'<main id="contenu" class="page-main"><article class="legal section-shell"><p class="eyebrow">{esc(page.get("eyebrow",""))}</p><h1>{esc(page.get("title",""))}</h1>{intro}{sections}{date}</article></main>'+page_end(site)
@@ -1712,7 +1736,7 @@ def static_pages(site: dict[str, Any]) -> dict[str, str]:
             for k, v in fill.items():
                 text = text.replace('{' + k + '}', v)
             text = ' '.join(text.split())
-            if text:
+            if text or sec.get('paragraphs'):
                 secs.append({**sec, 'text': text})
         out['sections'] = secs
         return out
@@ -1974,7 +1998,7 @@ def build(*, optimize: bool = True) -> list[str]:
     if site.get('aboutPage'):
         pages['a-propos.html'] = about_page(site, gallery, pricing)
     if site.get('subscription'):
-        pages[site['subscription']['slug'] + '.html'] = subscription_page(site, gallery)
+        pages[site['subscription']['slug'] + '.html'] = subscription_page(site, gallery, videos)
     for niche in ([] if metiers else site.get("nichePages", [])):
         if niche_enabled:
             pages[niche["slug"] + ".html"] = niche_page(site, niche, gallery, videos, pricing)
