@@ -366,6 +366,13 @@ p { letter-spacing: .005em; }
 .desktop-nav a[aria-current="page"]::after { content: ""; display: block; height: 1px; margin-top: .35rem; background: currentColor; }
 .nav-cta, .button { border-radius: 0; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
 .nav-cta { padding-inline: 1.2rem; background: var(--text); }
+/* Sélecteur de langue FR / EN : visible dans l'en-tête à toutes les tailles. */
+.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; min-height: 42px; padding: 0 .6rem; border: 1px solid rgba(242,239,232,.28); color: #e6e3dc; font-size: .66rem; font-weight: 700; letter-spacing: .16em; transition: color .25s ease, border-color .25s ease; }
+.lang-switch:hover, .lang-switch:focus-visible { color: var(--theme-accent); border-color: currentColor; }
+.mobile-panel .lang-switch { display: none; }
+/* Version anglaise : « PHOTOGRAPHER », « VIDEOGRAPHER » sont plus longs que les mots français. */
+@media (max-width: 420px) { html[lang="en"] .niche-title { font-size: 7.2vw; } }
+body[data-theme="real-estate"] .site-header:not(.is-scrolled) .lang-switch { color: #181611; border-color: rgba(24,22,17,.25); }
 .button-primary { background: var(--theme-accent); color: #0a0a09; box-shadow: none; }
 .button-primary:hover { background: var(--theme-accent-2); }
 .button-ghost { background: transparent; }

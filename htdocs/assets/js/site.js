@@ -241,7 +241,7 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
     const close = document.createElement("button");
     close.type = "button";
     close.className = "showreel-close";
-    close.setAttribute("aria-label", "Fermer");
+    close.setAttribute("aria-label", document.documentElement.lang === "en" ? "Close" : "Fermer");
     close.textContent = "×";
     frame.append(iframe);
     dialog.append(close, frame);

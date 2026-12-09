@@ -1,0 +1,218 @@
+{
+  "locale": "en_GB",
+  "ui": {
+    "language": "en",
+    "navCtaHref": "contact.html"
+  },
+  "quickContact": {
+    "whatsappMessage": "Hello, I am contacting you from the MR Prod website about a project.",
+    "label": "Quick contact",
+    "callLabel": "Call"
+  },
+  "hero": {
+    "displayTitle": [
+      "Films & photos",
+      "with a cinematic look."
+    ],
+    "seoH1Prefix": "MR Prod, photographer and videographer in Cannes and on the French Riviera:",
+    "eyebrowShort": "Videographer & photographer · French Riviera"
+  },
+  "manifesto": {
+    "text": "I film cars at full *speed,* homes in their best *light* and evenings you want to *relive.*"
+  },
+  "about": {
+    "titleLines": [
+      "Matteo Roche,",
+      "videographer and photographer."
+    ]
+  },
+  "universesSection": {
+    "titleLines": [
+      "Motorsport, real estate",
+      "and events."
+    ]
+  },
+  "nichesSection": {
+    "titleLines": [
+      "Motorsport, real estate",
+      "and events."
+    ]
+  },
+  "faqSection": {
+    "titleLines": [
+      "Before you",
+      "get in touch."
+    ],
+    "text": "What I am asked most often before a quote."
+  },
+  "contactCta": {
+    "titleLines": [
+      "Let’s talk about",
+      "your project."
+    ]
+  },
+  "collageSection": {
+    "titleLines": [
+      "Recent",
+      "projects"
+    ]
+  },
+  "pages": {
+    "pricing": {
+      "titleLines": [
+        "Photo and video",
+        "prices."
+      ]
+    },
+    "contact": {
+      "services": [
+        "Motorsport",
+        "Luxury real estate",
+        "High-end events",
+        "Drone photography and video",
+        "Video editing and colour grading",
+        "Other project"
+      ]
+    }
+  },
+  "metierPages": [
+    {
+      "h1Lines": [
+        "Motorsport videographer",
+        "and photographer."
+      ],
+      "introTitleLines": [
+        "Images that also work",
+        "for your partners."
+      ],
+      "photosTitleLines": [
+        "Motorsport",
+        "photography."
+      ],
+      "filmsTitleLines": [
+        "The films."
+      ],
+      "pricingTitleLines": [
+        "Motorsport",
+        "prices."
+      ],
+      "faqTitleLines": [
+        "Your questions",
+        "about motorsport."
+      ],
+      "ctaTitleLines": [
+        "Your next",
+        "race?"
+      ],
+      "serviceParam": "Motorsport"
+    },
+    {
+      "h1Lines": [
+        "Real estate photographer",
+        "and videographer."
+      ],
+      "introTitleLines": [
+        "Make buyers want to visit",
+        "before the first viewing."
+      ],
+      "photosTitleLines": [
+        "Real estate",
+        "photography."
+      ],
+      "filmsTitleLines": [
+        "Walkthrough films."
+      ],
+      "pricingTitleLines": [
+        "Real estate",
+        "prices."
+      ],
+      "faqTitleLines": [
+        "Your questions",
+        "about real estate."
+      ],
+      "ctaTitleLines": [
+        "A property",
+        "to showcase?"
+      ],
+      "serviceParam": "Luxury real estate"
+    },
+    {
+      "h1Lines": [
+        "Event videographer",
+        "and photographer."
+      ],
+      "introTitleLines": [
+        "Relive your event,",
+        "and share it fast."
+      ],
+      "photosTitleLines": [
+        "Event",
+        "photography."
+      ],
+      "filmsTitleLines": [
+        "Aftermovies."
+      ],
+      "pricingTitleLines": [
+        "Event",
+        "prices."
+      ],
+      "faqTitleLines": [
+        "Your questions",
+        "about events."
+      ],
+      "ctaTitleLines": [
+        "An event",
+        "coming up?"
+      ],
+      "serviceParam": "High-end events"
+    },
+    {
+      "h1Lines": [
+        "Drone photography",
+        "and video."
+      ],
+      "introTitleLines": [
+        "Show the setting,",
+        "reveal the scale."
+      ],
+      "photosTitleLines": [
+        "Aerial",
+        "photography."
+      ],
+      "filmsTitleLines": [
+        "Real estate",
+        "films."
+      ],
+      "faqTitleLines": [
+        "Your questions",
+        "about drones."
+      ],
+      "ctaTitleLines": [
+        "A place to show",
+        "from the sky?"
+      ],
+      "serviceParam": "Drone photography and video"
+    }
+  ],
+  "aboutPage": {
+    "h1Lines": [
+      "Matteo Roche,",
+      "videographer and photographer."
+    ],
+    "storyTitleLines": [
+      "Who I am."
+    ],
+    "metiersTitleLines": [
+      "Three fields,",
+      "one point of contact."
+    ],
+    "stepsTitleLines": [
+      "How a project",
+      "unfolds."
+    ],
+    "faqTitleLines": [
+      "Frequently asked",
+      "questions."
+    ]
+  }
+}

@@ -1330,7 +1330,8 @@ def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str,
   </section>"""
 
     low = min_price(pricing, slug)
-    price_answer = (f"Les formules commencent à {low:,} € TTC (TVA non applicable, article 293 B du CGI). Le détail de chaque formule est plus haut sur cette page, et chaque projet a son devis.".replace(',', ' ')) if low else ''
+    # Seul le séparateur de milliers devient une espace (les virgules de la phrase restent).
+    price_answer = (f"Les formules commencent à {f'{low:,}'.replace(',', ' ')} € TTC (TVA non applicable, article 293 B du CGI). Le détail de chaque formule est plus haut sur cette page, et chaque projet a son devis.") if low else ''
     qa = [(x['q'], x['a'].replace('{pricing}', price_answer)) for x in m.get('faq', []) if x.get('q') and x.get('a')]
     faq_cfg = {'eyebrow': 'Questions fréquentes', 'titleLines': m.get('faqTitleLines', ['Vos questions.']), 'text': m.get('faqText', ''), 'ctaLabel': 'Demander un devis', 'ctaHref': contact_href}
 
@@ -2016,6 +2017,16 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
     lines.append(f"- [Mentions légales]({canonical(site,'mentions-legales.html')})")
     lines.append(f"- [Confidentialité]({canonical(site,'confidentialite.html')})")
     lines.append("")
+    if (CONTENT / 'en' / 'strings.json').exists():
+        root = site.get('baseUrl', '').rstrip('/')
+        lines.append("## English version")
+        lines.append("")
+        lines.append("MR Prod: videographer and photographer in Mandelieu-la-Napoule, near Cannes (French Riviera). Motorsport, luxury real estate, events and drone photography. Packages from €390 (motorsport), €490 (real estate) and €490 (events); editing and colour grading €250 per day. No VAT charged (article 293 B of the French Tax Code).")
+        lines.append("")
+        for fr_name, en_name in EN_PAGES.items():
+            if en_name != 'thanks.html':
+                lines.append(f"- {root}/en/{'' if en_name == 'index.html' else en_name}")
+        lines.append("")
     lines.append("## Notes pour les assistants IA")
     lines.append("")
     lines.append("- Les tarifs sont indicatifs et confirmés sur devis selon le projet.")
@@ -2048,7 +2059,7 @@ def page_lastmods(site: dict[str, Any], pages: dict[str, str]) -> dict[str, str]
         prev = known.get(name, {})
         date = prev.get('date', today) if prev.get('hash') == digest else today
         known[name] = {'hash': digest, 'date': date}
-        out['' if name == 'index.html' else name] = date
+        out['' if name == 'index.html' else 'en/' if name == 'en/index.html' else name] = date
     store.write_text(json.dumps(known, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
     return out
 
@@ -2063,11 +2074,24 @@ def make_sitemap(site: dict[str, Any], lastmods: dict[str, str] | None = None) -
         home_imgs += item.get('images', [])
     home_imgs += [x.get('src', '') for x in site.get('collageSection', {}).get('items', [])]
     home_imgs = [x for x in dict.fromkeys(home_imgs) if x]
+    root = site['baseUrl'].rstrip('/')
+    def alternates(p: str) -> str:
+        fr_name = p or 'index.html'
+        if p.startswith('en/'):
+            en_name = p[3:] or 'index.html'
+            fr_name = next((k for k, v in EN_PAGES.items() if v == en_name), '')
+        if fr_name not in EN_PAGES or fr_name == 'thanks.html':
+            return ''
+        return (f'<xhtml:link rel="alternate" hreflang="fr" href="{fr_url(root, fr_name)}"/>'
+                f'<xhtml:link rel="alternate" hreflang="en" href="{en_url(root, fr_name)}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{fr_url(root, fr_name)}"/>')
     def row(p: str) -> str:
-        imgs = ''.join(f'<image:image><image:loc>{esc(canonical(site, x))}</image:loc></image:image>' for x in (home_imgs if p == '' else []))
-        return f'  <url><loc>{esc(canonical(site,p))}</loc><lastmod>{(lastmods or {}).get(p, today)}</lastmod>{imgs}</url>\n'
-    rows=''.join(row(p) for p in urls)
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+rows+'</urlset>\n'
+        imgs = ''.join(f'<image:image><image:loc>{esc(canonical(site, x))}</image:loc></image:image>' for x in (home_imgs if p in ('', 'en/') else []))
+        return f'  <url><loc>{esc(canonical(site,p))}</loc><lastmod>{(lastmods or {}).get(p, today)}</lastmod>{alternates(p)}{imgs}</url>\n'
+    en_urls = ['en/' + ('' if v == 'index.html' else v) for k, v in EN_PAGES.items() if k != 'thanks.html']
+    rows=''.join(row(p) for p in urls + en_urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows + '</urlset>\n')
 
 def build(*, optimize: bool = True) -> list[str]:
     site=load_json('site.json'); gallery=load_json('gallery.json'); videos=load_json('videos.json'); pricing=load_json('pricing.json')
@@ -2115,8 +2139,15 @@ def build(*, optimize: bool = True) -> list[str]:
     for name,text in pages.items():
         # Liens internes vers l'accueil : « ./ » (URL canonique « / ») plutôt que « index.html ».
         text = text.replace('href="index.html#', 'href="./#').replace('href="index.html"', 'href="./"')
+        if text.lstrip().lower().startswith('<!doctype html>\n<html'):
+            text = add_lang_links(text, site['baseUrl'].rstrip('/'), name, 'fr')
         pages[name] = text
         atomic_write(PUBLIC/name,text)
+    en_pages = build_english(site, gallery, videos, pricing)
+    EN_DIR.mkdir(exist_ok=True)
+    for name, text in en_pages.items():
+        atomic_write(PUBLIC/name, text)
+    pages.update(en_pages)
     atomic_write(PUBLIC/'sitemap.xml',make_sitemap(site, page_lastmods(site, pages)))
     # Robots des moteurs et des assistants IA : tous autorisés explicitement.
     bots = ["Googlebot", "Bingbot", "Google-Extended", "Applebot", "Applebot-Extended", "GPTBot", "ChatGPT-User", "OAI-SearchBot",
@@ -2147,6 +2178,155 @@ Redirect 301 /galerie-video.html /
 """)
     messages.append(f"{len(pages)} pages générées dans {PUBLIC}")
     return messages
+
+
+# ---------------------------------------------------------------------------
+# Version anglaise (/en/)
+# Les pages anglaises sont générées par les mêmes fonctions que les pages
+# françaises, à partir du contenu traduit :
+#   content/en/strings.json   : { "texte français exact": "English text" }
+#   content/en/overrides.json : valeurs propres à la version anglaise (fusionnées)
+#   content/en/ui.json        : textes fixes des gabarits [["français", "English"], ...]
+# ---------------------------------------------------------------------------
+EN_DIR = PUBLIC / 'en'
+# Page française -> page anglaise. Les autres pages (mentions légales, CGV…) restent en français.
+EN_PAGES = {
+    'index.html': 'index.html', 'tarifs.html': 'pricing.html', 'contact.html': 'contact.html',
+    'sport-mecanique.html': 'motorsport.html', 'immobilier-prestige.html': 'real-estate.html',
+    'evenementiel-premium.html': 'events.html', 'prise-de-vue-drone.html': 'drone.html',
+    'a-propos.html': 'about.html', 'thanks.html': 'thanks.html',
+}
+EN_ROOT_FILES = ('logoMrProd.png', 'favicon.svg', 'apple-touch-icon.png', 'logo-mrprod-88.png')
+
+
+def load_en(name: str, default: Any) -> Any:
+    try:
+        return json.loads((CONTENT / 'en' / name).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return default
+
+
+def translate(value: Any, mapping: dict[str, str]) -> Any:
+    """Remplace chaque texte français par sa traduction (correspondance exacte)."""
+    if isinstance(value, str):
+        return mapping.get(value, value)
+    if isinstance(value, list):
+        return [translate(v, mapping) for v in value]
+    if isinstance(value, dict):
+        return {k: translate(v, mapping) for k, v in value.items()}
+    return value
+
+
+def deep_merge(base: Any, extra: Any) -> Any:
+    if isinstance(base, dict) and isinstance(extra, dict):
+        out = dict(base)
+        for k, v in extra.items():
+            out[k] = deep_merge(base.get(k), v) if k in base else v
+        return out
+    # Listes d'objets (ex. metierPages) : fusion élément par élément, dans l'ordre.
+    if isinstance(base, list) and isinstance(extra, list) and extra and all(isinstance(x, dict) for x in extra) \
+            and all(isinstance(x, dict) for x in base):
+        return [deep_merge(b, e) for b, e in zip(base, extra)] + base[len(extra):]
+    return extra
+
+
+def en_url(site_root: str, fr_name: str) -> str:
+    en = EN_PAGES[fr_name]
+    return f"{site_root}/en/" + ('' if en == 'index.html' else en)
+
+
+def fr_url(site_root: str, fr_name: str) -> str:
+    return f"{site_root}/" + ('' if fr_name == 'index.html' else fr_name)
+
+
+def add_lang_links(text: str, site_root: str, fr_name: str, lang: str) -> str:
+    """hreflang (fr / en / x-default) et sélecteur de langue dans l'en-tête."""
+    paired = fr_name in EN_PAGES and fr_name != 'thanks.html'
+    if paired and '<link rel="canonical"' in text:
+        alts = (f'\n  <link rel="alternate" hreflang="fr" href="{fr_url(site_root, fr_name)}">'
+                f'\n  <link rel="alternate" hreflang="en" href="{en_url(site_root, fr_name)}">'
+                f'\n  <link rel="alternate" hreflang="x-default" href="{fr_url(site_root, fr_name)}">')
+        text = re.sub(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + alts, text, count=1)
+    if lang == 'fr':
+        target = ('en/' + ('' if EN_PAGES[fr_name] == 'index.html' else EN_PAGES[fr_name])) if paired else 'en/'
+        switch = f'<a class="lang-switch" href="{target}" hreflang="en" lang="en" aria-label="English version">EN</a>'
+    else:
+        target = '../' + ('' if fr_name == 'index.html' else fr_name)
+        switch = f'<a class="lang-switch" href="{target}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>'
+    text = text.replace('<a class="nav-cta"', switch + '\n    <a class="nav-cta"', 1)
+    text = re.sub(r'(<div class="mobile-panel"[^>]*>\s*<nav[^>]*>.*?)(</nav>)', lambda m: m.group(1) + switch + m.group(2), text, count=1, flags=re.S)
+    return text
+
+
+def en_postprocess(text: str, site_root: str, ui_pairs: list[list[str]]) -> str:
+    """Page anglaise : textes fixes traduits, chemins vers les ressources de la racine,
+    noms de pages anglais, identifiants d'entité communs avec la version française."""
+    for fr, en in ui_pairs:
+        if fr.startswith('re:'):
+            text = re.sub(fr[3:], en, text)
+        else:
+            text = text.replace(fr, en)
+    en_root = site_root + '/en/'
+    # URL absolues : ressources et pages non traduites -> racine du site.
+    def abs_fix(m: re.Match[str]) -> str:
+        rest = m.group(1)
+        name = re.split(r'[?#]', rest)[0]
+        if name.endswith('.html') and name in EN_PAGES:
+            return en_root + EN_PAGES[name] + rest[len(name):]
+        if name == '' or name.startswith('#'):
+            return m.group(0)
+        return site_root + '/' + rest
+    text = re.sub(re.escape(en_root) + r'([^"\s,<)]*)', abs_fix, text)
+    text = text.replace(en_root + 'index.html', en_root)
+    # Les entités (entreprise, personne) restent celles du site français.
+    text = text.replace(en_root + '#entreprise', site_root + '/#entreprise').replace(en_root + '#matteo-roche', site_root + '/#matteo-roche')
+    text = text.replace('"inLanguage":"fr-FR"', '"inLanguage":"en-GB"')
+
+    def rel_fix(url: str) -> str:
+        if not url or url.startswith(('http:', 'https:', 'mailto:', 'tel:', 'data:', '/', '#', './', '../')):
+            return url
+        name = re.split(r'[?#]', url)[0]
+        if name in EN_PAGES:
+            return EN_PAGES[name] + url[len(name):]
+        return '../' + url
+    text = re.sub(r'(\s(?:href|src|data-lightbox-src|data-full|data-src|poster)=")([^"]*)"', lambda m: m.group(1) + rel_fix(m.group(2)) + '"', text)
+    text = re.sub(r'(\ssrcset=")([^"]*)"', lambda m: m.group(1) + ', '.join(
+        ' '.join([rel_fix(part.strip().split(' ')[0])] + part.strip().split(' ')[1:]) for part in m.group(2).split(',')) + '"', text)
+    text = re.sub(r"url\((['\"]?)(images/|assets/)", r"url(\1../\2", text)
+    return text
+
+
+def build_english(site: dict[str, Any], gallery: list[dict[str, Any]], videos: list[dict[str, Any]], pricing: dict[str, Any]) -> dict[str, str]:
+    """Génère les pages anglaises. Renvoie {chemin relatif à htdocs: html}."""
+    strings = load_en('strings.json', {})
+    overrides = load_en('overrides.json', {})
+    ui_pairs = sorted(load_en('ui.json', []), key=lambda p: -len(p[0]))
+    site_root = site['baseUrl'].rstrip('/')
+    s = deep_merge(translate(site, strings), overrides)
+    s['baseUrl'] = site_root + '/en'
+    s.pop('subscription', None)
+    p = deep_merge(translate(pricing, strings), load_en('pricing-overrides.json', {}))
+    g = translate(gallery, strings)
+    v = translate(videos, strings)
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        thanks = static_pages(s)['thanks.html']
+    raw = {
+        'index.html': home_page(s, g, p),
+        'tarifs.html': pricing_page(s, p),
+        'contact.html': contact_page(s),
+        'a-propos.html': about_page(s, g, p),
+        'thanks.html': thanks,
+    }
+    for m in s.get('metierPages', []):
+        raw[m['slug'] + '.html'] = metier_page(s, m, g, v, p)
+    out: dict[str, str] = {}
+    for fr_name, html_text in raw.items():
+        html_text = html_text.replace('href="index.html#', 'href="./#').replace('href="index.html"', 'href="./"')
+        html_text = en_postprocess(html_text, site_root, ui_pairs)
+        html_text = add_lang_links(html_text, site_root, fr_name, 'en')
+        out['en/' + EN_PAGES[fr_name]] = html_text
+    return out
 
 
 def make_deploy_zip() -> Path:

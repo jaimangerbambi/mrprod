@@ -1,23 +1,23 @@
 {
   "404.html": {
     "date": "2026-12-09",
-    "hash": "dcfe57daf7941ffa"
+    "hash": "f8f48b4130e06ca8"
   },
   "a-propos.html": {
     "date": "2026-12-09",
-    "hash": "0d0a3d708781d78d"
+    "hash": "32e0d75e1aaa46be"
   },
   "abonnement-reseaux-sociaux.html": {
     "date": "2026-12-09",
-    "hash": "3d68c15e6f314741"
+    "hash": "6d5ae8ec76a89f3c"
   },
   "cgv.html": {
     "date": "2026-12-09",
-    "hash": "a3c549a188f3ceb3"
+    "hash": "135d6069bce6bb93"
   },
   "confidentialite.html": {
     "date": "2026-12-09",
-    "hash": "39b9381328fc5edd"
+    "hash": "cd546f4a1bd206f9"
   },
   "contact-createur.html": {
     "date": "2026-12-09",
@@ -25,15 +25,51 @@
   },
   "contact.html": {
     "date": "2026-12-09",
-    "hash": "2c94802252816bbe"
+    "hash": "7b9ef666cf64d568"
   },
   "creation-site.html": {
     "date": "2026-12-09",
-    "hash": "4ed52737de3d74ac"
+    "hash": "868477b3abb37294"
+  },
+  "en/about.html": {
+    "date": "2026-12-09",
+    "hash": "e5550896e1a19b5a"
+  },
+  "en/contact.html": {
+    "date": "2026-12-09",
+    "hash": "736154fbfdda1ee4"
+  },
+  "en/drone.html": {
+    "date": "2026-12-09",
+    "hash": "7403bd07c2486db3"
+  },
+  "en/events.html": {
+    "date": "2026-12-09",
+    "hash": "9943a1148df02b2b"
+  },
+  "en/index.html": {
+    "date": "2026-12-09",
+    "hash": "45df826db60250b4"
+  },
+  "en/motorsport.html": {
+    "date": "2026-12-09",
+    "hash": "6a61100dd5d0037b"
+  },
+  "en/pricing.html": {
+    "date": "2026-12-09",
+    "hash": "4d482689d97957bd"
+  },
+  "en/real-estate.html": {
+    "date": "2026-12-09",
+    "hash": "1a2629bd12903b52"
+  },
+  "en/thanks.html": {
+    "date": "2026-12-09",
+    "hash": "43717ecbf37ea6e8"
   },
   "evenementiel-premium.html": {
     "date": "2026-12-09",
-    "hash": "266f7d8bd644a700"
+    "hash": "607b7a48035ddcea"
   },
   "galerie-video.html": {
     "date": "2026-12-09",
@@ -45,30 +81,30 @@
   },
   "immobilier-prestige.html": {
     "date": "2026-12-09",
-    "hash": "0f8568c60a1cf8fd"
+    "hash": "88537cc9d3092af2"
   },
   "index.html": {
     "date": "2026-12-09",
-    "hash": "ffd54aed5bc3f39a"
+    "hash": "a94156f4042455b9"
   },
   "mentions-legales.html": {
     "date": "2026-12-09",
-    "hash": "fa158267e416e4d1"
+    "hash": "28bb7f988fab439f"
   },
   "prise-de-vue-drone.html": {
     "date": "2026-12-09",
-    "hash": "8b2409d2f1244b4d"
+    "hash": "d493084ef905ae9f"
   },
   "sport-mecanique.html": {
     "date": "2026-12-09",
-    "hash": "0c439515186bcec0"
+    "hash": "083916ffb7d741ae"
   },
   "tarifs.html": {
     "date": "2026-12-09",
-    "hash": "11a9105fc2fdf437"
+    "hash": "1d7f7aade7138ca9"
   },
   "thanks.html": {
     "date": "2026-12-09",
-    "hash": "a2e93b99cea7ec1b"
+    "hash": "80fc19878d0b7846"
   }
 }

@@ -1,0 +1,202 @@
+[
+ [
+  "re:<small>À partir de</small><strong>(\\d+) (\\d{3}) €<em> TTC</em>",
+  "<small>From</small><strong>€\\1,\\2"
+ ],
+ [
+  "re:<small>À partir de</small><strong>(\\d+) €<em> TTC</em>",
+  "<small>From</small><strong>€\\1"
+ ],
+ [
+  "Ideal for : ",
+  "Ideal for: "
+ ],
+ [
+  "re:Les formules commencent à (\\d+)(?: (\\d{3}))? € TTC \\(TVA non applicable, article 293 B du CGI\\)\\. Le détail de chaque formule est plus haut sur cette page, et chaque projet a son devis\\.",
+  "Packages start at €\\1\\2 (no VAT charged, article 293 B of the French Tax Code). Each package is detailed above on this page, and every project gets its own quote."
+ ],
+ [
+  "re:Les offres commencent à (\\d+) € pour le sport automobile, (\\d+) € pour l’immobilier de prestige et (\\d+) € pour l’événementiel\\. Les prix sont TTC \\(TVA non applicable, article 293 B du CGI\\), et chaque projet a son devis détaillé\\.",
+  "Packages start at €\\1 for motorsport, €\\2 for luxury real estate and €\\3 for events. No VAT is charged (article 293 B of the French Tax Code), and every project gets a detailed quote."
+ ],
+ [
+  "re:Du lundi au samedi, (\\d+) h – (\\d+) h\\. Bureau à Mandelieu-la-Napoule, tournages sur toute la Côte d’Azur\\.",
+  "Monday to Saturday, \\1:00 – \\2:00. Office in Mandelieu-la-Napoule, shoots across the French Riviera."
+ ],
+ [
+  "<span>Horaires</span>",
+  "<span>Opening hours</span>"
+ ],
+ [
+  "Demander un devis",
+  "Request a quote"
+ ],
+ [
+  ">Découvrir",
+  ">Discover"
+ ],
+ [
+  "Mentions légales",
+  "Legal notice (FR)"
+ ],
+ [
+  "\"name\":\"Accueil\"",
+  "\"name\":\"Home\""
+ ],
+ [
+  ">Accueil<",
+  ">Home<"
+ ],
+ [
+  "\"name\":\"À propos\"",
+  "\"name\":\"About\""
+ ],
+ [
+  ">À propos<",
+  ">About<"
+ ],
+ [
+  "\"Vidéo\"",
+  "\"Video\""
+ ],
+ [
+  "\"Photographie\"",
+  "\"Photography\""
+ ],
+ [
+  "\"Drone\"",
+  "\"Drone\""
+ ],
+ [
+  "\"Prise de vue par drone\"",
+  "\"Drone photography\""
+ ],
+ [
+  "\"Montage vidéo\"",
+  "\"Video editing\""
+ ],
+ [
+  "\"Étalonnage\"",
+  "\"Colour grading\""
+ ],
+ [
+  "\"Sport automobile\"",
+  "\"Motorsport\""
+ ],
+ [
+  "\"Immobilier de prestige\"",
+  "\"Luxury real estate\""
+ ],
+ [
+  "\"Événementiel\"",
+  "\"Events\""
+ ],
+ [
+  "\"jobTitle\":\"Vidéaste et photographe\"",
+  "\"jobTitle\":\"Videographer and photographer\""
+ ],
+ [
+  "Vidéaste et photographe – ",
+  "Photographer and videographer – "
+ ],
+ [
+  " Pour : ",
+  " For: "
+ ],
+ [
+  ">Pour<",
+  ">For<"
+ ],
+ [
+  ">Vidéo<",
+  ">Video<"
+ ],
+ [
+  ">Photographie<",
+  ">Photography<"
+ ],
+ [
+  ">Questions fréquentes<",
+  ">FAQ<"
+ ],
+ [
+  "Voir aussi.",
+  "See also."
+ ],
+ [
+  "Agrandir : ",
+  "Enlarge: "
+ ],
+ [
+  "Aperçu vidéo : ",
+  "Video preview: "
+ ],
+ [
+  "Lire : ",
+  "Play: "
+ ],
+ [
+  "Voir le film",
+  "Watch the film"
+ ],
+ [
+  "Ce que je livre",
+  "What you get"
+ ],
+ [
+  ">Tarifs<",
+  ">Prices<"
+ ],
+ [
+  "\"Tarifs MR Prod\"",
+  "\"MR Prod prices\""
+ ],
+ [
+  "\"name\":\"Tarifs\"",
+  "\"name\":\"Prices\""
+ ],
+ [
+  "Voir tous les tarifs",
+  "See all prices"
+ ],
+ [
+  "Présenter votre projet",
+  "Tell me about your project"
+ ],
+ [
+  ">Ce que je fais<",
+  ">What I do<"
+ ],
+ [
+  ">Méthode<",
+  ">Method<"
+ ],
+ [
+  ">Parlons de<",
+  ">Let’s talk about<"
+ ],
+ [
+  ">votre projet.<",
+  ">your project.<"
+ ],
+ [
+  ">Après votre message<",
+  ">After your message<"
+ ],
+ [
+  ">Comment se passe<",
+  ">How a project<"
+ ],
+ [
+  ">un projet.<",
+  ">unfolds.<"
+ ],
+ [
+  "Voir les conditions générales de vente",
+  "See the terms of sale (in French)"
+ ],
+ [
+  "aria-label=\"Fil d’Ariane\"",
+  "aria-label=\"Breadcrumb\""
+ ]
+]
