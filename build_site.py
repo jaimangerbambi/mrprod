@@ -6,6 +6,7 @@ est installée afin d'optimiser automatiquement les images et produire des WebP.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -422,6 +423,15 @@ def professional_schema(site: dict[str, Any], pricing: dict[str, Any] | None = N
         "sameAs": same_as(site),
         "priceRange": cfg.get("priceRange", "€€"),
     }
+    # Lien vers la fiche Google : relie le site et la fiche comme une seule entreprise.
+    gbp = site.get("business", {}).get("googleMapsUrl")
+    if gbp:
+        schema["hasMap"] = gbp
+        schema["sameAs"] = schema["sameAs"] + [gbp]
+    if site.get("business", {}).get("droneOperatorNumber"):
+        schema["hasCredential"] = {"@type": "EducationalOccupationalCredential", "name": "Exploitant UAS enregistré auprès de la DGAC",
+                                   "identifier": site["business"]["droneOperatorNumber"],
+                                   "recognizedBy": {"@type": "GovernmentOrganization", "name": "Direction générale de l’Aviation civile (DGAC)"}}
     # Mêmes horaires que la fiche Google Business Profile.
     hours = site.get("business", {}).get("openingHours") or {}
     if hours.get("days") and hours.get("opens") and hours.get("closes"):
@@ -522,6 +532,16 @@ def home_graph(site: dict[str, Any], pricing: dict[str, Any] | None) -> dict[str
         if nums:
             svc["offers"] = {"@type": "AggregateOffer", "lowPrice": min(nums), "highPrice": max(nums), "priceCurrency": "EUR", "url": canonical(site, "tarifs.html") + "#" + item.get("slug", "")}
         graph.append(svc)
+    for m in site.get("metierPages", []):
+        if m.get("secondary"):
+            graph.append({"@type": "Service", "name": m.get("schemaName", m.get("navLabel", "")), "serviceType": m.get("serviceTypes", []),
+                          "description": m.get("description", ""), "provider": {"@id": base + "#entreprise"}, "areaServed": business["areaServed"],
+                          "url": canonical(site, m["slug"] + ".html"), "image": canonical(site, m.get("heroImage", ""))})
+    for x in (pricing or {}).get("extras", []):
+        graph.append({"@type": "Service", "name": x.get("title", ""), "description": x.get("text", ""), "provider": {"@id": base + "#entreprise"},
+                      "areaServed": business["areaServed"], "url": canonical(site, "tarifs.html") + "#" + x.get("id", ""),
+                      "offers": {"@type": "Offer", "url": canonical(site, "tarifs.html") + "#" + x.get("id", ""),
+                                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": x.get("priceValue"), "priceCurrency": "EUR", "unitText": x.get("unitText", "jour"), "valueAddedTaxIncluded": True}}})
     faq_on = any(x.get("type") == "faq" and x.get("published", True) for x in site.get("homeSections", []))
     qa = faq_items(site, pricing) if faq_on else []
     if qa:
@@ -1247,6 +1267,13 @@ def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str,
     dims = {x['src']: x for x in gallery}
     photos = [x for x in sorted(gallery, key=lambda x: x.get('position', 0)) if x.get('published', True) and x.get('category') == m['category']]
     vids = [x for x in sorted(videos, key=lambda x: x.get('position', 0)) if x.get('published', True) and x.get('category') == m['category']]
+    # Page transversale (ex. drone) : photos et films choisis à la main dans les autres univers.
+    if m.get('photoSrcs'):
+        by_src = {x['src']: x for x in gallery if x.get('published', True)}
+        photos = [by_src[s] for s in m['photoSrcs'] if s in by_src]
+    if m.get('videoIds'):
+        by_id = {x['id']: x for x in videos if x.get('published', True)}
+        vids = [by_id[i] for i in m['videoIds'] if i in by_id]
     main_film = niche.get('film')
     vids.sort(key=lambda v: 0 if v.get('id') == main_film else 1)
 
@@ -1260,7 +1287,8 @@ def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str,
                     f'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>{esc(m.get("filmButtonLabel", "Voir le film"))}</button>')
 
     paragraphs = ''.join(f'<p>{esc(p)}</p>' for p in m.get('intro', []))
-    deliverables = ''.join(f'<li>{TP_CHECK}<span>{esc(d)}</span></li>' for d in niche.get('deliverables', []))
+    deliverables = ''.join(f'<li>{TP_CHECK}<span>{esc(d)}</span></li>' for d in (m.get('deliverables') or niche.get('deliverables', [])))
+    see_also = ''.join(f'<p class="mt-see"><a class="text-link" href="{esc(x["href"])}">{esc(x["label"])} <span aria-hidden="true">→</span></a></p>' for x in m.get('seeAlso', []))
     zones = zones_html(m.get('zonesTitle', 'Où je travaille'), m.get('zones', []), m.get('zonesNote', ''))
 
     cols: list[list[str]] = [[], [], []]
@@ -1306,14 +1334,18 @@ def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str,
     qa = [(x['q'], x['a'].replace('{pricing}', price_answer)) for x in m.get('faq', []) if x.get('q') and x.get('a')]
     faq_cfg = {'eyebrow': 'Questions fréquentes', 'titleLines': m.get('faqTitleLines', ['Vos questions.']), 'text': m.get('faqText', ''), 'ctaLabel': 'Demander un devis', 'ctaHref': contact_href}
 
+    # « Voir aussi » : toujours 3 cartes. Les pages secondaires (drone) n'y figurent pas ;
+    # elles sont reliées par les liens « seeAlso » et le pied de page.
     others = []
     for o in site.get('metierPages', []):
-        if o['slug'] == slug:
+        if o['slug'] == slug or o.get('secondary'):
             continue
         od = dims.get(o.get('heroImage', ''), {})
         others.append((o['slug'] + '.html', o.get('navLabel', ''), o.get('cardText', ''), o.get('heroImage', ''), od))
-    about = site.get('aboutPage', {})
-    others.append(('a-propos.html', 'À propos', about.get('cardText', 'Qui je suis et comment je travaille.'), about.get('cardImage', ''), dims.get(about.get('cardImage', ''), {})))
+    if len(others) < 3:
+        about = site.get('aboutPage', {})
+        others.append(('a-propos.html', 'À propos', about.get('cardText', 'Qui je suis et comment je travaille.'), about.get('cardImage', ''), dims.get(about.get('cardImage', ''), {})))
+    others = others[:3]
     other_cards = ''.join(f"""<a class="uni-card" href="{esc(href)}">
           {image_tag(img, '', width=d.get('width'), height=d.get('height'), sizes='(max-width: 760px) 92vw, 31vw') if img else ''}
           <span class="uni-shade" aria-hidden="true"></span>
@@ -1364,7 +1396,7 @@ def metier_page(site: dict[str, Any], m: dict[str, Any], gallery: list[dict[str,
   <section class="cine-section tex mt-intro" aria-labelledby="mt-intro-title">
     <div class="section-shell mt-intro-grid">
       <div><p class="eyebrow">{esc(m.get('introEyebrow', ''))}</p><h2 id="mt-intro-title" class="sub-title">{lines_html(m.get('introTitleLines', []))}</h2>{zones}</div>
-      <div class="mt-intro-text">{paragraphs}<p class="nb-sub">{esc(m.get('deliverablesLabel', 'Ce que je livre'))}</p><ul class="tp-list mt-deliv">{deliverables}</ul></div>
+      <div class="mt-intro-text">{paragraphs}<p class="nb-sub">{esc(m.get('deliverablesLabel', 'Ce que je livre'))}</p><ul class="tp-list mt-deliv">{deliverables}</ul>{see_also}</div>
     </div>
   </section>
   <section class="cine-section mt-gallery" id="photos" aria-labelledby="photos-title">
@@ -1641,6 +1673,7 @@ def pricing_page(site: dict[str, Any], pricing: dict[str, Any]) -> str:
   </header>
   <nav class="tp-tabs" aria-label="{esc(pricing_ui.get('tabsLabel', 'Choisir un univers'))}"><div class="section-shell">{''.join(tabs)}</div></nav>
   {''.join(sections)}
+  {''.join(f'<section class="tp-sub section-shell" id="{esc(x.get("id", ""))}" aria-labelledby="tp-x-{esc(x.get("id", ""))}"><div><p class="eyebrow">{esc(x.get("eyebrow", "À la carte"))}</p><h2 id="tp-x-{esc(x.get("id", ""))}">{esc(x.get("title", ""))} · {esc(x.get("price", ""))}</h2><p>{esc(x.get("text", ""))}</p></div><a class="button button-ghost" href="contact.html?service={url_quote(x.get("serviceParam", x.get("title", "")))}">Demander un devis</a></section>' for x in pricing.get('extras', []))}
   {(lambda sb: f'<section class="tp-sub section-shell" aria-labelledby="tp-sub-title"><div><p class="eyebrow">Abonnement</p><h2 id="tp-sub-title">{esc(sb.get("pricingTeaserTitle", ""))}</h2><p>{esc(sb.get("pricingTeaserText", ""))}</p></div><a class="button button-primary" href="{esc(sb["slug"])}.html">{esc(sb.get("homeLinkLabel", "Découvrir l’abonnement"))}</a></section>' if sb else '')(site.get('subscription'))}
   <section class="tp-included section-shell" aria-labelledby="tp-inc-title">
     <div><p class="eyebrow">{esc(pricing_ui.get('includedEyebrow', 'Dans chaque pack'))}</p><h2 id="tp-inc-title" class="sub-title"><span class="line">{esc(pricing_ui.get('includedTitle', 'Toujours inclus.'))}</span></h2></div>
@@ -1663,17 +1696,29 @@ def contact_page(site: dict[str, Any]) -> str:
     if privacy_label and privacy_label in consent:
         consent = consent.replace(privacy_label, f'<a href="confidentialite.html">{privacy_label}</a>', 1)
     breadcrumb = json_ld(breadcrumb_schema(site, [("Accueil", ""), ("Contact", "contact.html")]))
+    hrs = site.get('business', {}).get('openingHours') or {}
+    fr_days = {"Monday": "lundi", "Tuesday": "mardi", "Wednesday": "mercredi", "Thursday": "jeudi", "Friday": "vendredi", "Saturday": "samedi", "Sunday": "dimanche"}
+    hours_html = (f'<p class="contact-hours"><span>Horaires</span>Du {fr_days[hrs["days"][0]]} au {fr_days[hrs["days"][-1]]}, {int(hrs["opens"][:2])} h – {int(hrs["closes"][:2])} h. '
+                  f'Bureau à Mandelieu-la-Napoule, tournages sur toute la Côte d’Azur.</p>') if hrs.get('days') else ''
+    steps = ''.join(f'<li><span class="ab-num">{i + 1:02d}</span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(site.get('aboutPage', {}).get('steps', [])))
+    steps_html = f"""
+  <section class="cine-section" aria-labelledby="ct-steps-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">Après votre message</p><h2 id="ct-steps-title" class="sub-title"><span class="line">Comment se passe</span> <span class="line line-alt">un projet.</span></h2></div></div>
+      <ol class="ab-steps">{steps}</ol>
+    </div>
+  </section>""" if steps else ''
     return head(site,title=site['seo']['contactTitle'],description=site['seo']['contactDescription'],path='contact.html',current='contact',extra=breadcrumb)+f"""
 <main id="contenu" class="page-main">
   <section class="contact-layout section-shell">
-    <div class="contact-intro"><p class="eyebrow">{esc(page.get('eyebrow','Contact'))}</p><h1>{esc(page.get('title','Parlons de votre projet.'))}</h1><p>{esc(page.get('text',''))}</p><div class="direct-contact"><a href="mailto:{esc(site['email'])}"><span>{esc(direct.get('email','Email'))}</span>{esc(site['email'])}</a><a href="tel:{esc(site['phoneHref'])}"><span>{esc(direct.get('phone','Téléphone'))}</span>{esc(site['phoneDisplay'])}</a><a href="{esc(site['instagramUrl'])}" target="_blank" rel="noopener noreferrer"><span>{esc(direct.get('instagram','Instagram'))}</span>{esc(site['instagramLabel'])}</a></div></div>
+    <div class="contact-intro"><p class="eyebrow">{esc(page.get('eyebrow','Contact'))}</p><h1>{esc(page.get('title','Parlons de votre projet.'))}</h1><p>{esc(page.get('text',''))}</p><div class="direct-contact"><a href="mailto:{esc(site['email'])}"><span>{esc(direct.get('email','Email'))}</span>{esc(site['email'])}</a><a href="tel:{esc(site['phoneHref'])}"><span>{esc(direct.get('phone','Téléphone'))}</span>{esc(site['phoneDisplay'])}</a><a href="{esc(site['instagramUrl'])}" target="_blank" rel="noopener noreferrer"><span>{esc(direct.get('instagram','Instagram'))}</span>{esc(site['instagramLabel'])}</a></div>{hours_html}</div>
     <form class="contact-form" action="{esc(site['formEndpoint'])}" method="post" data-contact-form>
       <input type="hidden" name="_next" value="{esc(canonical(site,'thanks.html'))}"><input type="hidden" name="_subject" value="{esc(page.get('formSubject',''))}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_autoresponse" value="{esc(page.get('autoResponse',''))}"><input type="hidden" name="pack" value=""><input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-grid"><label>{esc(form.get('nameLabel','Nom et prénom'))}<input type="text" name="name" autocomplete="name" required maxlength="100"></label><label>{esc(form.get('emailLabel','Email'))}<input type="email" name="email" autocomplete="email" required maxlength="160"></label><label>{esc(form.get('phoneLabel','Téléphone'))} <small>{esc(form.get('optionalLabel','optionnel'))}</small><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label><label>{esc(form.get('serviceLabel','Type de prestation'))}<select name="service" required><option value="">{esc(form.get('serviceEmpty','Choisir…'))}</option>{options}</select></label><label>{esc(form.get('deadlineLabel','Date ou délai souhaité'))}<input type="text" name="delai" placeholder="{esc(form.get('deadlinePlaceholder',''))}" maxlength="80"></label><label>{esc(form.get('budgetLabel','Budget estimé'))} <small>{esc(form.get('optionalLabel','optionnel'))}</small><select name="budget"><option value="">{esc(form.get('budgetEmpty','Non défini'))}</option>{budget_options}</select></label><label class="form-full">{esc(form.get('messageLabel','Votre projet'))}<textarea name="message" required maxlength="2500" rows="8" placeholder="{esc(form.get('messagePlaceholder',''))}"></textarea><small><span data-char-count>0</span>/2500</small></label></div>
       <label class="consent"><input type="checkbox" required name="consentement" value="Oui"><span>{consent}</span></label>
       <button class="button button-primary" type="submit">{esc(form.get('submitLabel','Envoyer la demande'))}</button><p class="form-note">{esc(page.get('formNote',''))}</p>
     </form>
-  </section>
+  </section>{steps_html}
 </main>
 """+page_end(site)
 
@@ -1874,8 +1919,18 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
     lines.append(f"- Email : {site['email']}")
     lines.append(f"- Téléphone : {site['phoneDisplay']}")
     lines.append(f"- Instagram : {site['instagramUrl']}")
+    if site.get("youtubeUrl"):
+        lines.append(f"- YouTube : {site['youtubeUrl']}")
     lines.append(f"- Site : {canonical(site, '')}")
     biz = site.get("business", {})
+    if biz.get("googleMapsUrl"):
+        lines.append(f"- Fiche Google : {biz['googleMapsUrl']}")
+    hrs = biz.get("openingHours") or {}
+    if hrs.get("days"):
+        fr = {"Monday": "lundi", "Tuesday": "mardi", "Wednesday": "mercredi", "Thursday": "jeudi", "Friday": "vendredi", "Saturday": "samedi", "Sunday": "dimanche"}
+        lines.append(f"- Horaires pour joindre MR Prod : du {fr[hrs['days'][0]]} au {fr[hrs['days'][-1]]}, de {int(hrs['opens'][:2])} h à {int(hrs['closes'][:2])} h (les tournages se calent sur la date du projet)")
+    if biz.get("droneOperatorNumber"):
+        lines.append(f"- Drone : exploitant UAS enregistré auprès de la DGAC, n° {biz['droneOperatorNumber']}")
     lines.append(f"- Statut : {biz.get('legalForm', 'Entrepreneur individuel')}, TVA non applicable (article 293 B du CGI) : les prix affichés sont TTC")
     off = biz.get("officeAddress")
     if off:
@@ -1904,6 +1959,11 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
         lines.append("")
         for item in section.get("items", []):
             lines.append(f"- {item.get('name','')}, {item.get('price','')[:1].lower() + item.get('price','')[1:]} : {'; '.join(item.get('details', []))}")
+        lines.append("")
+    for x in pricing.get("extras", []):
+        lines.append(f"### {x.get('title','')}")
+        lines.append("")
+        lines.append(f"- {x.get('price','')} : {x.get('text','')}")
         lines.append("")
     vids = [v for v in videos if v.get("published", True)] if videos else []
     if vids:
@@ -1971,7 +2031,29 @@ def niche_url(site: dict[str, Any], niche: dict[str, Any]) -> str:
     return canonical(site, '') + '#' + (anchors.get(niche['slug']) or 'univers')
 
 
-def make_sitemap(site: dict[str, Any]) -> str:
+def page_lastmods(site: dict[str, Any], pages: dict[str, str]) -> dict[str, str]:
+    """Date de dernière modification réelle de chaque page (et non la date du build) :
+    une page ne change de date que si son contenu change. Google ignore les lastmod
+    qui bougent à chaque publication."""
+    store = CONTENT / 'lastmod.json'
+    try:
+        known = json.loads(store.read_text(encoding='utf-8'))
+    except (FileNotFoundError, ValueError):
+        known = {}
+    today = datetime.now(timezone.utc).date().isoformat()
+    out: dict[str, str] = {}
+    for name, text in pages.items():
+        stable = re.sub(r'\?v=[0-9a-f]+', '', text)
+        digest = hashlib.sha256(stable.encode('utf-8')).hexdigest()[:16]
+        prev = known.get(name, {})
+        date = prev.get('date', today) if prev.get('hash') == digest else today
+        known[name] = {'hash': digest, 'date': date}
+        out['' if name == 'index.html' else name] = date
+    store.write_text(json.dumps(known, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
+    return out
+
+
+def make_sitemap(site: dict[str, Any], lastmods: dict[str, str] | None = None) -> str:
     urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + ([x['slug']+'.html' for x in site.get('metierPages', [])] or ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])) + (['a-propos.html'] if site.get('aboutPage') else []) + ([site['subscription']['slug'] + '.html'] if site.get('subscription') else [])
     if site.get('pages', {}).get('cgv') and not site['pages']['cgv'].get('draft'):
         urls.append('cgv.html')
@@ -1983,7 +2065,7 @@ def make_sitemap(site: dict[str, Any]) -> str:
     home_imgs = [x for x in dict.fromkeys(home_imgs) if x]
     def row(p: str) -> str:
         imgs = ''.join(f'<image:image><image:loc>{esc(canonical(site, x))}</image:loc></image:image>' for x in (home_imgs if p == '' else []))
-        return f'  <url><loc>{esc(canonical(site,p))}</loc><lastmod>{today}</lastmod>{imgs}</url>\n'
+        return f'  <url><loc>{esc(canonical(site,p))}</loc><lastmod>{(lastmods or {}).get(p, today)}</lastmod>{imgs}</url>\n'
     rows=''.join(row(p) for p in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+rows+'</urlset>\n'
 
@@ -2033,9 +2115,16 @@ def build(*, optimize: bool = True) -> list[str]:
     for name,text in pages.items():
         # Liens internes vers l'accueil : « ./ » (URL canonique « / ») plutôt que « index.html ».
         text = text.replace('href="index.html#', 'href="./#').replace('href="index.html"', 'href="./"')
+        pages[name] = text
         atomic_write(PUBLIC/name,text)
-    atomic_write(PUBLIC/'sitemap.xml',make_sitemap(site))
-    atomic_write(PUBLIC/'robots.txt',f"User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: {canonical(site,'sitemap.xml')}\n")
+    atomic_write(PUBLIC/'sitemap.xml',make_sitemap(site, page_lastmods(site, pages)))
+    # Robots des moteurs et des assistants IA : tous autorisés explicitement.
+    bots = ["Googlebot", "Bingbot", "Google-Extended", "Applebot", "Applebot-Extended", "GPTBot", "ChatGPT-User", "OAI-SearchBot",
+            "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "MistralAI-User"]
+    atomic_write(PUBLIC/'robots.txt', "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {canonical(site,'sitemap.xml')}\n")
+    # Clé IndexNow (Bing, Yandex…) : prouve que les notifications de mise à jour viennent bien du site.
+    if site.get('indexNowKey'):
+        atomic_write(PUBLIC/f"{site['indexNowKey']}.txt", site['indexNowKey'])
     atomic_write(PUBLIC/'llms.txt', make_llms_txt(site, pricing, videos))
     atomic_write(PUBLIC/'.htaccess',"""ErrorDocument 404 /404.html
 DirectoryIndex index.html

@@ -1645,6 +1645,12 @@ main section.final-cta { background: radial-gradient(ellipse 70% 60% at 50% 0%, 
 .mt-film h3 { margin: .8rem 0 0; font-family: inherit; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #d8d4cb; }
 .mt-note { margin: 1.6rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
 .mt-note .text-link { margin-left: .4rem; white-space: nowrap; }
+/* Liens vers les pages liées (ex. drone), sous « Ce que je livre ». */
+.mt-intro-text .mt-see { margin: 1.8rem 0 0; }
+.mt-intro-text .mt-see + .mt-see { margin-top: .9rem; }
+/* Horaires sous les coordonnées de la page contact. */
+.contact-hours { display: grid; gap: .2rem; margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.contact-hours span { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
 .nb-links { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; margin: 0; }
 .nb-page { color: var(--accent); font-weight: 600; }
 .nb-page:hover { color: var(--text); }

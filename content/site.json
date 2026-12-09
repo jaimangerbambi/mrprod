@@ -12,6 +12,7 @@
   "instagramUrl": "https://www.instagram.com/mrpr_od_/",
   "instagramLabel": "@mrpr_od_",
   "mapUrl": "https://share.google/uSWzMY1fMEkiVDaeA",
+  "indexNowKey": "dbf1eec897173d8bb89a6619f3517af8",
   "showreelId": "Bc_SDkzAc1o",
   "formEndpoint": "https://formsubmit.co/4b24e9f8f6245bad6a6253cfdf137272",
   "websiteFormEndpoint": "https://formsubmit.co/989c20c1e333828cc489111bf36c0f38",
@@ -393,7 +394,14 @@
     "publicationDirector": "Matteo Roche",
     "droneOperatorNumber": "FRAto59tvn4oik0j",
     "openingHours": {
-      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "opens": "09:00",
       "closes": "18:00"
     },
@@ -402,7 +410,8 @@
       "name": "",
       "address": "",
       "url": ""
-    }
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=2379477555698278625"
   },
   "areaServedPlaces": [
     "Mandelieu-la-Napoule",
@@ -716,7 +725,7 @@
   "testimonials": {
     "eyebrow": "Avis clients",
     "title": "Ce qu’en disent mes clients.",
-    "ratingLabel": "5/5 sur Google",
+    "ratingLabel": "5/5 sur Google · 4 avis",
     "ratingNote": "Note moyenne des avis Google",
     "googleUrl": "https://share.google/z8Cj2RXDCrN56Mic3",
     "googleLinkLabel": "Voir les avis sur Google",
@@ -858,6 +867,8 @@
         "Immobilier de prestige",
         "Événementiel haut de gamme",
         "Abonnement réseaux sociaux",
+        "Prise de vue par drone",
+        "Montage et étalonnage",
         "Autre projet"
       ],
       "budgets": [
@@ -1490,8 +1501,8 @@
       "addressCountry": "FR",
       "priceRange": "€€",
       "defaultImage": "images/voiture-12.jpg",
-      "latitude": 43.5464,
-      "longitude": 6.9381
+      "latitude": 43.5697871,
+      "longitude": 6.9443982
     }
   },
   "metierPages": [
@@ -1589,7 +1600,13 @@
         "Votre prochaine",
         "course ?"
       ],
-      "ctaText": "Envoyez-moi le championnat, les dates, vos partenaires et les formats que vous voulez. Je réponds sous 24 à 48 heures."
+      "ctaText": "Envoyez-moi le championnat, les dates, vos partenaires et les formats que vous voulez. Je réponds sous 24 à 48 heures.",
+      "seeAlso": [
+        {
+          "href": "prise-de-vue-drone.html",
+          "label": "Le drone en sport automobile"
+        }
+      ]
     },
     {
       "slug": "immobilier-prestige",
@@ -1685,7 +1702,13 @@
         "Un bien à",
         "mettre en valeur ?"
       ],
-      "ctaText": "Indiquez le type de bien, la ville et vos dates. Je réponds sous 24 à 48 heures."
+      "ctaText": "Indiquez le type de bien, la ville et vos dates. Je réponds sous 24 à 48 heures.",
+      "seeAlso": [
+        {
+          "href": "prise-de-vue-drone.html",
+          "label": "Les prises de vue par drone"
+        }
+      ]
     },
     {
       "slug": "evenementiel-premium",
@@ -1780,6 +1803,127 @@
         "en préparation ?"
       ],
       "ctaText": "Indiquez le lieu, la date, le nombre d’invités et ce que vous voulez recevoir. Je réponds sous 24 à 48 heures."
+    },
+    {
+      "slug": "prise-de-vue-drone",
+      "category": "drone",
+      "secondary": true,
+      "navLabel": "Drone",
+      "serviceParam": "Prise de vue par drone",
+      "footerLabel": "Photo et vidéo par drone",
+      "seoTitle": "Photo et vidéo par drone à Cannes, Côte d’Azur | MR Prod",
+      "description": "Prises de vue aériennes par drone à Cannes, Nice, Antibes et Grasse : villas, circuits et événements. Exploitant enregistré DGAC, drone inclus dès 490 €.",
+      "schemaName": "Prise de vue aérienne par drone sur la Côte d’Azur",
+      "serviceTypes": [
+        "Photographie aérienne par drone",
+        "Vidéo par drone",
+        "Prise de vue aérienne immobilière",
+        "Télépilote drone"
+      ],
+      "eyebrow": "Drone · Exploitant enregistré DGAC",
+      "h1Lines": [
+        "Photo et vidéo",
+        "par drone."
+      ],
+      "heroImage": "images/immo-02.jpg",
+      "heroText": "Vues aériennes pour l’immobilier de prestige, le sport automobile et l’événementiel, à Cannes, Nice, Antibes, Grasse et sur toute la Côte d’Azur.",
+      "cardText": "Vues aériennes pour les villas, les circuits et les événements.",
+      "introEyebrow": "Vues aériennes",
+      "introTitleLines": [
+        "Situer le lieu,",
+        "montrer l’ampleur."
+      ],
+      "intro": [
+        "Une vue aérienne montre ce qu’on ne voit pas depuis le sol : le terrain d’une villa, la vue sur la mer, la piscine au milieu des oliviers, le tracé d’un circuit ou l’ampleur d’un événement. Je filme et je photographie au drone depuis Mandelieu-la-Napoule, sur toute la Côte d’Azur.",
+        "Je suis exploitant de drone enregistré auprès de la DGAC sous le numéro FRAto59tvn4oik0j. Avant chaque vol, je vérifie les zones de restriction et les autorisations nécessaires. Autour des aéroports de Cannes-Mandelieu et de Nice, et à Monaco, certains vols demandent une autorisation préalable ou ne sont pas possibles : je vous le dis dès le devis.",
+        "Les plans aériens sont montés avec les images tournées au sol, dans un film de visite, un aftermovie ou une série de photos d’annonce. Vous recevez des fichiers prêts pour le web, les portails immobiliers et les réseaux sociaux."
+      ],
+      "deliverablesLabel": "Ce que je livre",
+      "deliverables": [
+        "Photos aériennes retouchées, en haute définition",
+        "Plans vidéo aériens intégrés à votre film",
+        "Vues à la verticale et survols de la propriété ou du site",
+        "Drone FPV dans les formules Prestige, selon faisabilité et autorisations"
+      ],
+      "seeAlso": [
+        {
+          "href": "immobilier-prestige.html",
+          "label": "Le drone pour l’immobilier de prestige"
+        },
+        {
+          "href": "tarifs.html",
+          "label": "Les formules avec drone inclus"
+        }
+      ],
+      "zonesTitle": "Où je vole",
+      "zones": [
+        "Mandelieu-la-Napoule",
+        "Cannes",
+        "Mougins",
+        "Grasse",
+        "Antibes",
+        "Nice",
+        "Saint-Raphaël",
+        "Fréjus",
+        "Var",
+        "Alpes-Maritimes"
+      ],
+      "zonesNote": "Chaque vol dépend des zones de restriction et des autorisations du lieu. Déplacements inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule, puis 0,70 € par kilomètre.",
+      "photoSrcs": [
+        "images/immo-02.jpg",
+        "images/dji-0327.jpg",
+        "images/immo-03.jpg",
+        "images/immo-05.jpg",
+        "images/immo-04.jpg",
+        "images/immo-01.jpg"
+      ],
+      "photosEyebrow": "Photographie aérienne",
+      "photosTitleLines": [
+        "Photos",
+        "aériennes."
+      ],
+      "photosText": "Villas et propriétés vues du ciel, de jour comme de nuit. Cliquez sur une photo pour l’agrandir.",
+      "videoIds": [
+        "8xlqJZ72igo",
+        "xjHAEpTjFxM"
+      ],
+      "filmsTitleLines": [
+        "Films",
+        "immobiliers."
+      ],
+      "filmsText": "Films de visite de villas de prestige, tournés et montés par MR Prod.",
+      "faqTitleLines": [
+        "Vos questions",
+        "sur le drone."
+      ],
+      "faqText": "Ce qu’on me demande avant un tournage au drone.",
+      "faq": [
+        {
+          "q": "Êtes-vous autorisé à faire voler un drone ?",
+          "a": "Oui. Je suis exploitant de drone enregistré auprès de la DGAC sous le numéro FRAto59tvn4oik0j. Je vérifie la réglementation et les zones de restriction avant chaque vol."
+        },
+        {
+          "q": "Peut-on faire voler un drone à Cannes, à Nice ou à Monaco ?",
+          "a": "Ça dépend de l’adresse exacte. Près des aéroports de Cannes-Mandelieu et de Nice, certains secteurs demandent une autorisation préalable ou sont interdits, et Monaco a ses propres règles. Je vérifie votre adresse avant le devis et je vous dis ce qui est possible."
+        },
+        {
+          "q": "Combien coûte une prise de vue par drone ?",
+          "a": "Le drone est inclus dans plusieurs formules quand les conditions et les autorisations le permettent : dès 490 € en immobilier (formule Découverte) et dès 890 € en sport automobile (formule Essentiel). Le détail est sur la page Tarifs. Une prise de vue par drone seule se fait sur devis."
+        },
+        {
+          "q": "Que se passe-t-il en cas de pluie ou de vent fort ?",
+          "a": "Je ne fais pas voler le drone quand la météo, une interdiction ou la sécurité ne le permettent pas. Les prises de vue aériennes sont alors reportées ou remplacées par d’autres plans, en accord avec vous."
+        },
+        {
+          "q": "Pouvez-vous filmer au drone pendant un événement ou une course ?",
+          "a": "Oui, si le lieu et l’organisateur l’autorisent. Le survol du public est très encadré : on prévoit ensemble les plans aériens au bon moment et au bon endroit."
+        }
+      ],
+      "ctaTitleLines": [
+        "Un lieu à montrer",
+        "vu du ciel ?"
+      ],
+      "ctaText": "Envoyez-moi l’adresse, la date souhaitée et l’usage des images. Je vérifie les autorisations et je réponds sous 24 à 48 heures."
     }
   ],
   "aboutPage": {

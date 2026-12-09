@@ -233,5 +233,17 @@
         }
       ]
     }
+  ],
+  "extras": [
+    {
+      "id": "montage",
+      "eyebrow": "À la carte",
+      "title": "Montage et étalonnage",
+      "price": "250 € la journée",
+      "priceValue": 250,
+      "unitText": "jour",
+      "serviceParam": "Montage et étalonnage",
+      "text": "Vous avez déjà vos images ? Je fais le montage, l’étalonnage et la sonorisation de vos rushs : films d’entreprise, événements, sport auto, immobilier ou réseaux sociaux. Formats horizontal et vertical, export web, réseaux et presse. Le devis dépend de la durée du film et du volume de rushs."
+    }
   ]
 }

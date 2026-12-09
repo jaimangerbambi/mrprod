@@ -28,3 +28,22 @@ jobs:
           path: htdocs
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Prévient Bing (et donc ChatGPT, Copilot, DuckDuckGo) des pages modifiées
+      # ces 3 derniers jours. Un échec n'annule pas le déploiement.
+      - name: Notification IndexNow
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json, re, glob, os, urllib.request
+          from datetime import date, timedelta
+          key = os.path.basename(next(f for f in glob.glob('htdocs/*.txt') if re.fullmatch(r'[0-9a-f]{32}\.txt', os.path.basename(f))))[:-4]
+          xml = open('htdocs/sitemap.xml', encoding='utf-8').read()
+          since = (date.today() - timedelta(days=3)).isoformat()
+          urls = [u for u, d in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', xml) if d >= since]
+          if not urls:
+              print('Aucune page modifiée récemment.'); raise SystemExit
+          body = json.dumps({"host": "mrprod-video.fr", "key": key, "keyLocation": f"https://mrprod-video.fr/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print('IndexNow', r.status, len(urls), 'URL :', *urls, sep='\n')
+          EOF
