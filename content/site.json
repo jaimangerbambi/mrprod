@@ -699,6 +699,13 @@
       "title": "Qui je suis",
       "published": true,
       "position": 3.5
+    },
+    {
+      "id": "abonnement",
+      "type": "subscription",
+      "title": "Abonnement réseaux sociaux",
+      "published": true,
+      "position": 3.2
     }
   ],
   "testimonials": {
@@ -845,6 +852,7 @@
         "Sport mécanique",
         "Immobilier de prestige",
         "Événementiel haut de gamme",
+        "Abonnement réseaux sociaux",
         "Autre projet"
       ],
       "budgets": [
@@ -1829,5 +1837,219 @@
     "faqText": "Les réponses aux questions qu’on me pose le plus souvent avant un devis.",
     "imageCredit": "Photo : KM Visuals"
   },
-  "youtubeUrl": "https://www.youtube.com/@MRprod-d5f"
+  "youtubeUrl": "https://www.youtube.com/@MRprod-d5f",
+  "subscription": {
+    "slug": "abonnement-reseaux-sociaux",
+    "navLabel": "Abonnement réseaux sociaux",
+    "seoTitle": "Abonnement reels et photos pour vos réseaux, Cannes | MR Prod",
+    "description": "Abonnement mensuel de contenus à Cannes et sur la Côte d’Azur : reels, carrousels et photos tournés, montés et livrés chaque mois. Dès 640 € par mois TTC.",
+    "eyebrow": "Abonnement réseaux sociaux · Côte d’Azur",
+    "h1Lines": [
+      "Reels, carrousels et photos",
+      "chaque mois."
+    ],
+    "lead": "On tourne, on monte, on livre. Chaque mois, vous recevez un volume de contenus garanti, à prix fixe, prêt à publier sur vos réseaux.",
+    "heroImage": "images/matteo-roche-videaste.jpg",
+    "plansEyebrow": "Les formules",
+    "plansTitleLines": [
+      "Trois formules,",
+      "un prix fixe par mois."
+    ],
+    "plansText": "Prix TTC avec engagement de 12 mois. Sans engagement ou sur 6 mois, voir le tableau plus bas.",
+    "featuredLabel": "Le plus choisi",
+    "plans": [
+      {
+        "name": "Essentiel",
+        "tagline": "Une présence chaque semaine",
+        "prices": [
+          800,
+          720,
+          640
+        ],
+        "reels": "3 reels",
+        "carousels": "2 carrousels",
+        "photos": "10 photos retouchées",
+        "days": "1/2 journée de tournage"
+      },
+      {
+        "name": "Croissance",
+        "tagline": "Publier souvent et faire grandir votre audience",
+        "prices": [
+          1200,
+          1080,
+          960
+        ],
+        "reels": "5 reels",
+        "carousels": "3 carrousels",
+        "photos": "15 photos retouchées",
+        "days": "1 journée de tournage",
+        "featured": true
+      },
+      {
+        "name": "Signature",
+        "tagline": "Un rythme de publication soutenu",
+        "prices": [
+          2800,
+          2520,
+          2240
+        ],
+        "reels": "12 reels scriptés",
+        "carousels": "4 carrousels",
+        "photos": "20 photos retouchées",
+        "days": "2 journées de tournage"
+      }
+    ],
+    "deliverablesTitleLines": [
+      "Ce que vous",
+      "recevez."
+    ],
+    "deliverables": [
+      {
+        "title": "Reels",
+        "text": "Vidéos verticales jusqu’à 60 secondes, tournées et montées, avec sous-titres et musique."
+      },
+      {
+        "title": "Carrousels",
+        "text": "Jusqu’à 8 visuels : produits, équipe, coulisses, avant / après."
+      },
+      {
+        "title": "Photos",
+        "text": "Photos retouchées, prises pendant le tournage, pour vos réseaux et votre site."
+      }
+    ],
+    "stepsTitleLines": [
+      "Comment",
+      "ça marche."
+    ],
+    "steps": [
+      {
+        "title": "Cadrage",
+        "text": "30 minutes par mois pour définir les contenus du mois."
+      },
+      {
+        "title": "Tournage",
+        "text": "Sur place ou en studio, aux dates réservées."
+      },
+      {
+        "title": "Montage",
+        "text": "Retouche, montage et sous-titres. Une série de retours est incluse."
+      },
+      {
+        "title": "Livraison",
+        "text": "Contenus prêts à publier, aux formats réseaux et web, avec un calendrier de publication."
+      }
+    ],
+    "commitTitleLines": [
+      "Jusqu’à −20 %",
+      "sur 12 mois."
+    ],
+    "commitText": "Plus l’engagement est long, plus le prix mensuel baisse. Votre prix est garanti pendant toute la durée de l’engagement.",
+    "commitRows": [
+      "Sans engagement",
+      "Engagement 6 mois · −10 %",
+      "Engagement 12 mois · −20 %"
+    ],
+    "contentRows": [
+      [
+        "Reels (60 s max)",
+        "3",
+        "5",
+        "12"
+      ],
+      [
+        "Carrousels (8 visuels max)",
+        "2",
+        "3",
+        "4"
+      ],
+      [
+        "Photos retouchées",
+        "10",
+        "15",
+        "20"
+      ],
+      [
+        "Jours de tournage",
+        "1/2",
+        "1",
+        "2"
+      ],
+      [
+        "Réunion de cadrage (30 min)",
+        "✓",
+        "✓",
+        "✓"
+      ],
+      [
+        "Calendrier de publication",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    ],
+    "offer": {
+      "title": "−20 % sur le premier mois",
+      "text": "Pour toute signature avant le 31 décembre 2026.",
+      "until": "2026-12-31"
+    },
+    "audienceEyebrow": "Pour qui",
+    "audienceTitleLines": [
+      "Pour les commerces",
+      "et les marques d’ici."
+    ],
+    "audience": [
+      "Restaurants, bars et hôtels de Cannes, Antibes, Nice et Mandelieu-la-Napoule qui veulent publier régulièrement sans y passer leurs soirées.",
+      "Commerces, concessions et artisans qui veulent montrer leurs produits, leur équipe et leurs coulisses chaque semaine.",
+      "Agences immobilières et marques qui ont besoin d’un flux régulier de reels et de photos, avec le même style d’un mois à l’autre."
+    ],
+    "zones": [
+      "Mandelieu-la-Napoule",
+      "Cannes",
+      "Le Cannet",
+      "Mougins",
+      "Grasse",
+      "Antibes",
+      "Nice",
+      "Saint-Raphaël",
+      "Fréjus"
+    ],
+    "zonesNote": "Déplacement inclus jusqu’à 30 km autour de Mandelieu-la-Napoule ; au-delà, indemnité kilométrique.",
+    "note": "Tarifs TTC (TVA non applicable, article 293 B du CGI), valables pour toute signature en 2026 et garantis pendant toute la durée de l’engagement. Déplacement inclus jusqu’à 30 km, au-delà indemnité kilométrique.",
+    "faq": [
+      {
+        "q": "Quelle est la différence entre les engagements ?",
+        "a": "Le contenu est le même, seul le prix change : sans engagement, la formule Essentiel coûte 800 € par mois ; avec un engagement de 6 mois, 720 € (−10 %) ; sur 12 mois, 640 € (−20 %). Le prix est garanti pendant toute la durée de l’engagement."
+      },
+      {
+        "q": "Où se passe le tournage ?",
+        "a": "Chez vous (restaurant, boutique, bureaux, chantier) ou en studio, aux dates réservées ensemble. Le déplacement est inclus jusqu’à 30 km autour de Mandelieu-la-Napoule, ce qui couvre Cannes, Antibes, Grasse et Saint-Raphaël."
+      },
+      {
+        "q": "Est-ce que vous publiez à ma place ?",
+        "a": "Je livre des contenus prêts à publier, aux formats réseaux et web, avec un calendrier de publication. Vous gardez la main sur vos comptes."
+      },
+      {
+        "q": "Les reels sont-ils écrits à l’avance ?",
+        "a": "Dans la formule Signature, les 12 reels sont scriptés. Pour toutes les formules, on fixe les idées du mois pendant la réunion de cadrage de 30 minutes."
+      },
+      {
+        "q": "Combien de retours sont inclus ?",
+        "a": "Une série de retours est incluse sur les contenus de chaque mois, avant la livraison finale."
+      }
+    ],
+    "ctaTitleLines": [
+      "On lance",
+      "votre mois ?"
+    ],
+    "ctaText": "Dites-moi votre activité, vos réseaux et la formule qui vous intéresse. Je réponds sous 24 à 48 heures.",
+    "homeEyebrow": "Abonnement",
+    "homeTitleLines": [
+      "Du contenu pour vos réseaux,",
+      "chaque mois."
+    ],
+    "homeText": "Reels, carrousels et photos tournés, montés et livrés chaque mois, à prix fixe. Pour les commerces, restaurants, agences et marques de la Côte d’Azur.",
+    "homeLinkLabel": "Découvrir l’abonnement",
+    "pricingTeaserTitle": "Besoin de contenus tous les mois ?",
+    "pricingTeaserText": "L’abonnement réseaux sociaux : reels, carrousels et photos livrés chaque mois, dès 640 € par mois TTC."
+  }
 }

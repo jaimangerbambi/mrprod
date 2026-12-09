@@ -627,3 +627,10 @@ document.querySelectorAll("[data-showreel]").forEach(button => {
     setTimeout(go, 120);
   }
 })();
+
+
+/* Offre limitée dans le temps (abonnement) : masquée après la date. */
+document.querySelectorAll("[data-until]").forEach(el => {
+  const until = Date.parse(el.dataset.until + "T23:59:59");
+  if (until && Date.now() > until) el.classList.add("is-expired");
+});

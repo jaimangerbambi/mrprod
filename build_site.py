@@ -214,6 +214,8 @@ def footer(site: dict[str, Any]) -> str:
     lightbox = ui.get("lightbox", {})
     metiers = "".join(f'<a href="{esc(x["slug"])}.html">{esc(x.get("footerLabel", x.get("navLabel", "")))}</a>' for x in site.get("metierPages", []))
     if metiers:
+        if site.get("subscription"):
+            metiers += f'<a href="{esc(site["subscription"]["slug"])}.html">{esc(site["subscription"].get("navLabel", "Abonnement"))}</a>'
         metiers = f'<div><h2>{esc(cfg.get("servicesTitle", "Prestations"))}</h2>{metiers}<a href="a-propos.html">{esc(cfg.get("aboutLabel", "À propos"))}</a></div>'
     return f"""
 <footer class="site-footer">
@@ -936,6 +938,7 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
         'services': render_services,
         'about': render_about,
         'aboutHome': render_about_home,
+        'subscription': lambda _: subscription_teaser(site),
         'projects': render_projects,
         'process': render_process,
         'testimonials': lambda _: testimonials_section(site),
@@ -1439,6 +1442,133 @@ def about_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dic
 """ + page_end(site)
 
 
+def eur(n: int) -> str:
+    return f"{n:,} €".replace(",", " ")
+
+
+def sub_cards(sub: dict[str, Any], compact: bool = False) -> str:
+    href = sub['slug'] + '.html'
+    cards = []
+    for p in sub.get('plans', []):
+        feat = p.get('featured')
+        badge = f'<p class="tp-badge">{esc(sub.get("featuredLabel", "Recommandé"))}</p>' if feat else ''
+        items = ''.join(f'<li>{TP_CHECK}<span>{esc(p[k])}</span></li>' for k in ('reels', 'carousels', 'photos', 'days') if p.get(k) and not (compact and k == 'days'))
+        btn_cls = 'button button-primary' if feat else 'button button-ghost'
+        if compact:
+            btn = f'<a class="{btn_cls}" href="{esc(href)}">Voir la formule</a>'
+        else:
+            btn = f'<a class="{btn_cls}" href="contact.html?service={url_quote("Abonnement")}&amp;pack={url_quote("Abonnement — " + p["name"])}">Demander cette formule</a>'
+        no_commit = '' if compact else f'<p class="tp-for">Sans engagement : {esc(eur(p["prices"][0]))} par mois</p>'
+        cards.append(f"""<article class="tp-card{' is-featured' if feat else ''}">{badge}
+          <p class="tp-name">{esc(p['name'])}</p>
+          <p class="sb-tag">{esc(p.get('tagline', ''))}</p>
+          <p class="tp-price"><small>dès</small><strong>{esc(eur(p['prices'][-1]))}<em> /mois</em></strong></p>
+          {no_commit}
+          <ul class="tp-list">{items}</ul>
+          {btn}
+        </article>""")
+    return f'<div class="tp-grid sb-grid">{"".join(cards)}</div>'
+
+
+def subscription_teaser(site: dict[str, Any]) -> str:
+    sub = site.get('subscription')
+    if not sub:
+        return ''
+    return f"""
+      <section class="cine-section tex sb-home" id="abonnement" aria-labelledby="sb-home-title">
+        <div class="section-shell">
+          <div class="cine-heading"><div><p class="eyebrow">{esc(sub.get('homeEyebrow', 'Abonnement'))}</p><h2 id="sb-home-title" class="sub-title">{lines_html(sub.get('homeTitleLines', []))}</h2></div><p>{esc(sub.get('homeText', ''))}</p></div>
+          {sub_cards(sub, compact=True)}
+          <p class="mt-note">Prix TTC avec engagement de 12 mois. <a class="text-link nb-page" href="{esc(sub['slug'])}.html">{esc(sub.get('homeLinkLabel', 'Découvrir l’abonnement'))} <span aria-hidden="true">→</span></a></p>
+        </div>
+      </section>"""
+
+
+def subscription_page(site: dict[str, Any], gallery: list[dict[str, Any]]) -> str:
+    sub = site['subscription']
+    slug = sub['slug']
+    url = canonical(site, slug + '.html')
+    base = canonical(site, '')
+    plans = sub.get('plans', [])
+    head_cells = ''.join(f'<th scope="col">{esc(p["name"])}</th>' for p in plans)
+    commit_rows = ''.join(f'<tr{" class=\"is-best\"" if i == len(sub["commitRows"]) - 1 else ""}><th scope="row">{esc(label)}</th>' + ''.join(f'<td>{esc(eur(p["prices"][i]))}</td>' for p in plans) + '</tr>' for i, label in enumerate(sub.get('commitRows', [])))
+    content_rows = ''.join(f'<tr><th scope="row">{esc(r[0])}</th>' + ''.join(f'<td>{esc(x)}</td>' for x in r[1:]) + '</tr>' for r in sub.get('contentRows', []))
+    deliv = ''.join(f'<li><h3>{esc(d["title"])}</h3><p>{esc(d["text"])}</p></li>' for d in sub.get('deliverables', []))
+    steps = ''.join(f'<li><span class="ab-num">{i + 1:02d}</span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(sub.get('steps', [])))
+    audience = ''.join(f'<p>{esc(x)}</p>' for x in sub.get('audience', []))
+    offer = sub.get('offer') or {}
+    offer_html = (f'<div class="sb-offer" data-until="{esc(offer.get("until", ""))}"><p class="sb-offer-title">{esc(offer.get("title", ""))}</p><p>{esc(offer.get("text", ""))}</p></div>') if offer.get('title') else ''
+    contact_href = f"contact.html?service={url_quote('Abonnement')}"
+    qa = [(x['q'], x['a']) for x in sub.get('faq', [])]
+    faq_cfg = {'eyebrow': 'Questions fréquentes', 'titleLines': ['Vos questions', 'sur l’abonnement.'], 'text': 'Ce qu’on me demande avant de signer.', 'ctaLabel': 'Demander un devis', 'ctaHref': contact_href}
+    dims = {x['src']: x for x in gallery}
+    img = sub.get('heroImage', '')
+    d = dims.get(img, {})
+    figure = f'<figure class="ab-fig">{image_tag(img, d.get("alt", ""), width=d.get("width"), height=d.get("height"), loading="eager", sizes="(max-width: 760px) 92vw, 42vw", fetchpriority="high")}</figure>' if img else ''
+    offers = [{"@type": "Offer", "name": f"Abonnement {p['name']}", "url": url, "priceSpecification": {"@type": "UnitPriceSpecification", "price": p['prices'][-1], "priceCurrency": "EUR", "unitText": "MON", "valueAddedTaxIncluded": True}} for p in plans]
+    graph = [
+        {"@type": "Service", "@id": url + "#service", "name": "Abonnement de contenus pour les réseaux sociaux", "serviceType": ["Création de contenus pour les réseaux sociaux", "Reels", "Carrousels", "Photographie"],
+         "description": sub.get('description', ''), "url": url,
+         "provider": {"@type": "ProfessionalService", "@id": base + "#entreprise", "name": site['brand'], "url": base, "telephone": site['phoneHref']},
+         "areaServed": [{"@type": "Place", "name": z} for z in sub.get('zones', [])],
+         "offers": offers},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]},
+        {k: v for k, v in breadcrumb_schema(site, [("Accueil", ""), (sub.get('navLabel', 'Abonnement'), slug + '.html')]).items() if k != '@context'},
+    ]
+    return head(site, title=sub['seoTitle'], description=sub['description'], path=slug + '.html', current='subscription', og_image=img or None, extra=json_ld({"@context": "https://schema.org", "@graph": graph})) + f"""
+<main id="contenu" class="page-main apropos abonnement">
+  <section class="cine-section tex ab-hero" aria-labelledby="sb-title">
+    <div class="section-shell ab-grid">
+      <div class="ab-copy">
+        <nav class="mt-crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>{esc(sub.get('navLabel', ''))}</span></nav>
+        <p class="eyebrow">{esc(sub.get('eyebrow', ''))}</p>
+        <h1 id="sb-title" class="display ab-title">{lines_html(sub.get('h1Lines', []), 'line-alt')}</h1>
+        <p class="cine-lead">{esc(sub.get('lead', ''))}</p>
+        <div class="cine-actions"><a class="button button-primary" href="#formules">Voir les formules</a><a class="button button-ghost" href="{esc(contact_href)}">Demander un devis</a></div>
+      </div>
+      {figure}
+    </div>
+  </section>
+  <section class="cine-section" id="formules" aria-labelledby="sb-plans-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">{esc(sub.get('plansEyebrow', 'Les formules'))}</p><h2 id="sb-plans-title" class="sub-title">{lines_html(sub.get('plansTitleLines', []))}</h2></div><p>{esc(sub.get('plansText', ''))}</p></div>
+      {sub_cards(sub)}
+      {offer_html}
+    </div>
+  </section>
+  <section class="cine-section tex" aria-labelledby="sb-deliv-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">Chaque mois</p><h2 id="sb-deliv-title" class="sub-title">{lines_html(sub.get('deliverablesTitleLines', []))}</h2></div></div>
+      <ul class="sb-deliv">{deliv}</ul>
+    </div>
+  </section>
+  <section class="cine-section" aria-labelledby="sb-steps-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">Méthode</p><h2 id="sb-steps-title" class="sub-title">{lines_html(sub.get('stepsTitleLines', []))}</h2></div></div>
+      <ol class="ab-steps">{steps}</ol>
+    </div>
+  </section>
+  <section class="cine-section tex" id="engagement" aria-labelledby="sb-commit-title">
+    <div class="section-shell">
+      <div class="cine-heading"><div><p class="eyebrow">Tarifs mensuels TTC</p><h2 id="sb-commit-title" class="sub-title">{lines_html(sub.get('commitTitleLines', []))}</h2></div><p>{esc(sub.get('commitText', ''))}</p></div>
+      <div class="sb-table-wrap"><table class="sb-table"><caption class="sr-only">Prix mensuels selon l’engagement</caption><thead><tr><td></td>{head_cells}</tr></thead><tbody>{commit_rows}</tbody></table></div>
+      <h3 class="sb-table-title">Contenu de chaque formule, par mois</h3>
+      <div class="sb-table-wrap"><table class="sb-table"><caption class="sr-only">Contenu de chaque formule par mois</caption><thead><tr><td></td>{head_cells}</tr></thead><tbody>{content_rows}</tbody></table></div>
+      <p class="mt-note">{esc(sub.get('note', ''))}</p>
+    </div>
+  </section>
+  <section class="cine-section mt-intro" aria-labelledby="sb-aud-title">
+    <div class="section-shell mt-intro-grid">
+      <div><p class="eyebrow">{esc(sub.get('audienceEyebrow', 'Pour qui'))}</p><h2 id="sb-aud-title" class="sub-title">{lines_html(sub.get('audienceTitleLines', []))}</h2>{zones_html('Où je tourne', sub.get('zones', []), sub.get('zonesNote', ''))}</div>
+      <div class="mt-intro-text">{audience}</div>
+    </div>
+  </section>
+  {fq_block(faq_cfg, qa)}
+  {contact_band(site, sub.get('ctaTitleLines', ['Parlons de', 'votre projet.']), sub.get('ctaText', ''), 'Demander un devis', contact_href)}
+</main>
+""" + page_end(site)
+
+
 def pricing_page(site: dict[str, Any], pricing: dict[str, Any]) -> str:
     page = site.get('pages', {}).get('pricing', {})
     pricing_ui = site.get('ui', {}).get('pricing', {})
@@ -1478,6 +1608,7 @@ def pricing_page(site: dict[str, Any], pricing: dict[str, Any]) -> str:
   </header>
   <nav class="tp-tabs" aria-label="{esc(pricing_ui.get('tabsLabel', 'Choisir un univers'))}"><div class="section-shell">{''.join(tabs)}</div></nav>
   {''.join(sections)}
+  {(lambda sb: f'<section class="tp-sub section-shell" aria-labelledby="tp-sub-title"><div><p class="eyebrow">Abonnement</p><h2 id="tp-sub-title">{esc(sb.get("pricingTeaserTitle", ""))}</h2><p>{esc(sb.get("pricingTeaserText", ""))}</p></div><a class="button button-primary" href="{esc(sb["slug"])}.html">{esc(sb.get("homeLinkLabel", "Découvrir l’abonnement"))}</a></section>' if sb else '')(site.get('subscription'))}
   <section class="tp-included section-shell" aria-labelledby="tp-inc-title">
     <div><p class="eyebrow">{esc(pricing_ui.get('includedEyebrow', 'Dans chaque pack'))}</p><h2 id="tp-inc-title" class="sub-title"><span class="line">{esc(pricing_ui.get('includedTitle', 'Toujours inclus.'))}</span></h2></div>
     <ul class="tp-inc-list">{inc_html}</ul>
@@ -1782,6 +1913,9 @@ def make_llms_txt(site: dict[str, Any], pricing: dict[str, Any], videos: list[di
         lines.append(f"- [{niche.get('navLabel', niche['eyebrow'])}]({niche_url(site, niche)})")
     for m in site.get('metierPages', []):
         lines.append(f"- [{m.get('navLabel', '')}]({canonical(site, m['slug'] + '.html')}) : {m.get('description', '')}")
+    if site.get('subscription'):
+        sb = site['subscription']
+        lines.append(f"- [{sb.get('navLabel', 'Abonnement')}]({canonical(site, sb['slug'] + '.html')}) : {sb.get('description', '')} Formules : " + "; ".join(f"{p['name']} {eur(p['prices'][-1])}/mois sur 12 mois, {eur(p['prices'][1])} sur 6 mois, {eur(p['prices'][0])} sans engagement ({p['reels']}, {p['carousels']}, {p['photos']})" for p in sb.get('plans', [])) + ".")
     if site.get('aboutPage'):
         lines.append(f"- [À propos]({canonical(site, 'a-propos.html')}) : {site['aboutPage'].get('description', '')}")
     lines.append(f"- [Tarifs]({canonical(site,'tarifs.html')})")
@@ -1805,7 +1939,7 @@ def niche_url(site: dict[str, Any], niche: dict[str, Any]) -> str:
 
 
 def make_sitemap(site: dict[str, Any]) -> str:
-    urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + ([x['slug']+'.html' for x in site.get('metierPages', [])] or ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])) + (['a-propos.html'] if site.get('aboutPage') else [])
+    urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + ([x['slug']+'.html' for x in site.get('metierPages', [])] or ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])) + (['a-propos.html'] if site.get('aboutPage') else []) + ([site['subscription']['slug'] + '.html'] if site.get('subscription') else [])
     if site.get('pages', {}).get('cgv') and not site['pages']['cgv'].get('draft'):
         urls.append('cgv.html')
     today=datetime.now(timezone.utc).date().isoformat()
@@ -1839,6 +1973,8 @@ def build(*, optimize: bool = True) -> list[str]:
         pages[m['slug'] + '.html'] = metier_page(site, m, gallery, videos, pricing)
     if site.get('aboutPage'):
         pages['a-propos.html'] = about_page(site, gallery, pricing)
+    if site.get('subscription'):
+        pages[site['subscription']['slug'] + '.html'] = subscription_page(site, gallery)
     for niche in ([] if metiers else site.get("nichePages", [])):
         if niche_enabled:
             pages[niche["slug"] + ".html"] = niche_page(site, niche, gallery, videos, pricing)
