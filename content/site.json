@@ -392,6 +392,11 @@
     },
     "publicationDirector": "Matteo Roche",
     "droneOperatorNumber": "FRAto59tvn4oik0j",
+    "openingHours": {
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
     "host": "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — téléphone : +1 877 448 4820 — https://github.com",
     "mediator": {
       "name": "",

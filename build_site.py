@@ -422,6 +422,15 @@ def professional_schema(site: dict[str, Any], pricing: dict[str, Any] | None = N
         "sameAs": same_as(site),
         "priceRange": cfg.get("priceRange", "€€"),
     }
+    # Mêmes horaires que la fiche Google Business Profile.
+    hours = site.get("business", {}).get("openingHours") or {}
+    if hours.get("days") and hours.get("opens") and hours.get("closes"):
+        schema["openingHoursSpecification"] = [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [f"https://schema.org/{d}" for d in hours["days"]],
+            "opens": hours["opens"],
+            "closes": hours["closes"],
+        }]
     if pricing:
         catalogs = []
         for section in pricing.get("sections", []):
