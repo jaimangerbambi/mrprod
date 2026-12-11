@@ -1,35 +1,35 @@
 {
   "404.html": {
-    "date": "2026-12-09",
-    "hash": "f8f48b4130e06ca8"
+    "date": "2026-12-11",
+    "hash": "54d8734cbd4eb78f"
   },
   "a-propos.html": {
-    "date": "2026-12-09",
-    "hash": "32e0d75e1aaa46be"
+    "date": "2026-12-11",
+    "hash": "acd6b22af5c1a9ba"
   },
   "abonnement-reseaux-sociaux.html": {
-    "date": "2026-12-09",
-    "hash": "6d5ae8ec76a89f3c"
+    "date": "2026-12-11",
+    "hash": "b359a1b97128568a"
   },
   "cgv.html": {
     "date": "2026-12-11",
-    "hash": "432fa3d8fabc2857"
+    "hash": "d1f309582ab4ff00"
   },
   "confidentialite.html": {
     "date": "2026-12-11",
-    "hash": "b79de7b5c70700a1"
+    "hash": "cfbe093a180e5a04"
   },
   "contact-createur.html": {
     "date": "2026-12-09",
     "hash": "5fd6f1f3fea99346"
   },
   "contact.html": {
-    "date": "2026-12-09",
-    "hash": "7b9ef666cf64d568"
+    "date": "2026-12-11",
+    "hash": "572aa02c265b59cc"
   },
   "creation-site.html": {
-    "date": "2026-12-09",
-    "hash": "868477b3abb37294"
+    "date": "2026-12-11",
+    "hash": "c9b94979414ca481"
   },
   "en/about.html": {
     "date": "2026-12-09",
@@ -44,32 +44,32 @@
     "hash": "7403bd07c2486db3"
   },
   "en/events.html": {
-    "date": "2026-12-09",
-    "hash": "9943a1148df02b2b"
+    "date": "2026-12-11",
+    "hash": "f903b07c1a2861d7"
   },
   "en/index.html": {
     "date": "2026-12-11",
     "hash": "ec444a3c6f35e32f"
   },
   "en/motorsport.html": {
-    "date": "2026-12-09",
-    "hash": "6a61100dd5d0037b"
+    "date": "2026-12-11",
+    "hash": "b731dd1fa1555921"
   },
   "en/pricing.html": {
     "date": "2026-12-09",
     "hash": "4d482689d97957bd"
   },
   "en/real-estate.html": {
-    "date": "2026-12-09",
-    "hash": "1a2629bd12903b52"
+    "date": "2026-12-11",
+    "hash": "55fb4c7b1aba7beb"
   },
   "en/thanks.html": {
     "date": "2026-12-09",
     "hash": "43717ecbf37ea6e8"
   },
   "evenementiel-premium.html": {
-    "date": "2026-12-09",
-    "hash": "607b7a48035ddcea"
+    "date": "2026-12-11",
+    "hash": "09fb5eb03617fd0d"
   },
   "galerie-video.html": {
     "date": "2026-12-09",
@@ -80,31 +80,35 @@
     "hash": "3a7bbf81ad8b7e5f"
   },
   "immobilier-prestige.html": {
-    "date": "2026-12-09",
-    "hash": "88537cc9d3092af2"
+    "date": "2026-12-11",
+    "hash": "82aeab66499cbcf1"
   },
   "index.html": {
     "date": "2026-12-11",
-    "hash": "120ea2ddb6cbe4f7"
+    "hash": "7942230f7830f8e7"
   },
   "mentions-legales.html": {
     "date": "2026-12-11",
-    "hash": "e9866caa7b195bc1"
+    "hash": "14762cd270d4d9c4"
   },
   "prise-de-vue-drone.html": {
-    "date": "2026-12-09",
-    "hash": "d493084ef905ae9f"
+    "date": "2026-12-11",
+    "hash": "05fc2a7c6555925b"
   },
   "sport-mecanique.html": {
-    "date": "2026-12-09",
-    "hash": "083916ffb7d741ae"
+    "date": "2026-12-11",
+    "hash": "c5267e161b7f85d7"
   },
   "tarifs.html": {
-    "date": "2026-12-09",
-    "hash": "1d7f7aade7138ca9"
+    "date": "2026-12-11",
+    "hash": "a255d2e6ac23fd21"
   },
   "thanks.html": {
-    "date": "2026-12-09",
-    "hash": "80fc19878d0b7846"
+    "date": "2026-12-11",
+    "hash": "d8d092a350bde918"
+  },
+  "videaste-photographe-cannes.html": {
+    "date": "2026-12-11",
+    "hash": "90848c10e48111b4"
   }
 }

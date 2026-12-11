@@ -1431,7 +1431,7 @@ def about_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dic
     figure = f'<figure class="ab-fig">{image_tag(img, a.get("imageAlt") or d.get("alt", ""), width=d.get("width"), height=d.get("height"), loading="eager", sizes="(max-width: 760px) 92vw, 42vw", fetchpriority="high")}{f'<figcaption class="ab-credit">{esc(a["imageCredit"])}</figcaption>' if a.get('imageCredit') else ''}</figure>' if img else ''
     story = ''.join(f'<p>{esc(p)}</p>' for p in a.get('story', []))
     steps = ''.join(f'<li><span class="ab-num">{i + 1:02d}</span><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></li>' for i, x in enumerate(a.get('steps', [])))
-    metiers = ''.join(f'<li><a href="{esc(x["slug"])}.html"><strong>{esc(x.get("navLabel", ""))}</strong><span>{esc(x.get("cardText", ""))}</span><em aria-hidden="true">→</em></a></li>' for x in site.get('metierPages', []))
+    metiers = ''.join(f'<li><a href="{esc(x["slug"])}.html"><strong>{esc(x.get("navLabel", ""))}</strong><span>{esc(x.get("cardText", ""))}</span><em aria-hidden="true">→</em></a></li>' for x in site.get('metierPages', []) if not x.get('city'))
     zones = zones_html(a.get('zonesTitle', 'Où je travaille'), a.get('zones', []), a.get('zonesNote', ''))
     qa = faq_items(site, pricing, general_only=True)
     base = canonical(site, '')
@@ -2305,6 +2305,12 @@ def build_english(site: dict[str, Any], gallery: list[dict[str, Any]], videos: l
     s = deep_merge(translate(site, strings), overrides)
     s['baseUrl'] = site_root + '/en'
     s.pop('subscription', None)
+    # Pages sans traduction (ex. page ville) : absentes de la version anglaise, liens compris.
+    fr_only = {m['slug'] + '.html' for m in s.get('metierPages', []) if m.get('frOnly')}
+    s['metierPages'] = [m for m in s.get('metierPages', []) if not m.get('frOnly')]
+    for m in s['metierPages']:
+        if m.get('seeAlso'):
+            m['seeAlso'] = [x for x in m['seeAlso'] if x.get('href') not in fr_only]
     p = deep_merge(translate(pricing, strings), load_en('pricing-overrides.json', {}))
     g = translate(gallery, strings)
     v = translate(videos, strings)

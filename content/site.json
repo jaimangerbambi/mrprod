@@ -757,7 +757,8 @@
         "author": "Véronique H.",
         "context": "Immobilier",
         "pages": [
-          "immobilier-prestige"
+          "immobilier-prestige",
+          "videaste-photographe-cannes"
         ],
         "published": true,
         "position": 1
@@ -767,7 +768,8 @@
         "author": "Winston P.",
         "context": "Shooting moto",
         "pages": [
-          "sport-mecanique"
+          "sport-mecanique",
+          "videaste-photographe-cannes"
         ],
         "published": true,
         "position": 2
@@ -1514,7 +1516,7 @@
       "serviceParam": "Sport mécanique",
       "footerLabel": "Vidéaste sport automobile",
       "seoTitle": "Vidéaste sport automobile et drift, Côte d’Azur | MR Prod",
-      "description": "Vidéaste et photographe sport automobile à Mandelieu, près de Cannes et Nice : drift, rallye, circuit et moto. Films de course, photos d’action et reels, dès 390 €.",
+      "description": "Vidéaste et photographe sport automobile près de Cannes et Nice : drift (Championnat de France de Drift), rallye, circuit et moto. Films, photos et reels dès 390 €.",
       "schemaName": "Vidéaste et photographe sport automobile sur la Côte d’Azur",
       "serviceTypes": [
         "Vidéaste sport automobile",
@@ -1538,6 +1540,7 @@
       ],
       "intro": [
         "Je suis vidéaste et photographe à Mandelieu-la-Napoule, entre Cannes et Saint-Raphaël. Je travaille avec des pilotes, des teams et des organisateurs en drift, en rallye, sur circuit et en moto, sur la Côte d’Azur et partout en France, de Nice à Vesoul.",
+        "En 2026, j’ai suivi l’équipe Génération Drift sur trois manches du Championnat de France de Drift : Val d’Argenton, Croix-en-Ternois et Luby-Osmets. Les films complets sont plus bas sur cette page.",
         "Avant le tournage, je note vos sponsors, vos livrées et les moments à ne pas rater. Sur place, je passe de la piste au paddock et aux stands. Au montage, je garde les logos lisibles et le rythme de la course.",
         "Vous recevez des photos d’action retouchées, un film monté et étalonné et des formats verticaux pour Instagram et TikTok. Les images servent ensuite à vos réseaux, à la presse et à vos dossiers sponsors, pour une manche ou pour toute la saison."
       ],
@@ -1592,6 +1595,10 @@
           "a": "Je me déplace partout en France et à l’étranger. Les déplacements sont inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule ; au-delà, je facture 0,70 € par kilomètre."
         },
         {
+          "q": "Avez-vous déjà couvert le Championnat de France de Drift ?",
+          "a": "Oui. En 2026, j’ai suivi l’équipe Génération Drift sur les manches 3, 4 et 5 du Championnat de France de Drift, à Val d’Argenton, Croix-en-Ternois et Luby-Osmets. J’ai aussi photographié du drift de nuit à Vesoul, du rallye sur neige et en montagne, et des voitures de prestige chez Prisma Riviera, à Mandelieu-la-Napoule."
+        },
+        {
           "q": "Combien coûte une couverture de course ?",
           "a": "{pricing}"
         }
@@ -1605,6 +1612,10 @@
         {
           "href": "prise-de-vue-drone.html",
           "label": "Le drone en sport automobile"
+        },
+        {
+          "href": "videaste-photographe-cannes.html",
+          "label": "Vidéaste et photographe à Cannes"
         }
       ]
     },
@@ -1615,8 +1626,8 @@
       "navLabel": "Immobilier",
       "serviceParam": "Immobilier",
       "footerLabel": "Photographe immobilier",
-      "seoTitle": "Photographe et vidéaste immobilier à Cannes | MR Prod",
-      "description": "Photographe immobilier et vidéaste à Cannes, Mougins, Mandelieu, Antibes et Grasse : photos, film de visite et drone pour villas et biens de prestige, dès 490 €.",
+      "seoTitle": "Photographe et vidéaste immobilier de luxe à Cannes | MR Prod",
+      "description": "Photos, film de visite et drone pour villas de luxe à Cannes, Super Cannes, Mougins, Grasse et Antibes. Exploitant drone enregistré DGAC, dès 490 €.",
       "schemaName": "Photographe et vidéaste immobilier à Cannes et sur la Côte d’Azur",
       "serviceTypes": [
         "Photographe immobilier",
@@ -1630,7 +1641,7 @@
         "immobilier."
       ],
       "heroImage": "images/dji-0327.jpg",
-      "heroText": "Photos, film de visite et vues aériennes par drone pour les villas, appartements et propriétés de la Côte d’Azur. Pour les agences, les promoteurs et les propriétaires.",
+      "heroText": "Photos, film de visite et vues aériennes par drone pour les villas de luxe, appartements et propriétés de la Côte d’Azur. Pour les agences, les promoteurs et les propriétaires.",
       "cardText": "Photos, film de visite et drone pour les villas et les biens de prestige.",
       "introEyebrow": "Agences, promoteurs, propriétaires",
       "introTitleLines": [
@@ -1694,6 +1705,10 @@
           "a": "En général sous 7 à 21 jours selon le projet, par lien de téléchargement sécurisé. Si la mise en vente est urgente, dites-le au moment du devis et on fixe le délai ensemble."
         },
         {
+          "q": "Avez-vous déjà filmé des villas de luxe à Cannes ?",
+          "a": "Oui. J’ai notamment filmé une villa de prestige à Super Cannes, sur les hauteurs de Cannes, et une grande propriété à Magagnosc, près de Grasse, avec des vues aériennes de jour et de nuit. Les deux films sont sur cette page."
+        },
+        {
           "q": "Combien coûte un shooting immobilier ?",
           "a": "{pricing}"
         }
@@ -1707,6 +1722,10 @@
         {
           "href": "prise-de-vue-drone.html",
           "label": "Les prises de vue par drone"
+        },
+        {
+          "href": "videaste-photographe-cannes.html",
+          "label": "Vidéaste et photographe à Cannes"
         }
       ]
     },
@@ -1794,6 +1813,10 @@
           "a": "Je me déplace partout en France et à l’étranger. Les déplacements sont inclus dans un rayon de 20 km autour de Mandelieu-la-Napoule ; au-delà, je facture 0,70 € par kilomètre."
         },
         {
+          "q": "Avez-vous déjà travaillé dans des hôtels à Cannes ?",
+          "a": "Oui. J’ai filmé une réception au JW Marriott Cannes, sur la Croisette. Je travaille aussi dans les villas, les restaurants et les lieux de réception de Cannes, de Mandelieu-la-Napoule et du reste de la Côte d’Azur."
+        },
+        {
           "q": "Combien coûte un aftermovie ?",
           "a": "{pricing}"
         }
@@ -1802,7 +1825,13 @@
         "Un événement",
         "en préparation ?"
       ],
-      "ctaText": "Indiquez le lieu, la date, le nombre d’invités et ce que vous voulez recevoir. Je réponds sous 24 à 48 heures."
+      "ctaText": "Indiquez le lieu, la date, le nombre d’invités et ce que vous voulez recevoir. Je réponds sous 24 à 48 heures.",
+      "seeAlso": [
+        {
+          "href": "videaste-photographe-cannes.html",
+          "label": "Vidéaste et photographe à Cannes"
+        }
+      ]
     },
     {
       "slug": "prise-de-vue-drone",
@@ -1924,6 +1953,144 @@
         "vu du ciel ?"
       ],
       "ctaText": "Envoyez-moi l’adresse, la date souhaitée et l’usage des images. Je vérifie les autorisations et je réponds sous 24 à 48 heures."
+    },
+    {
+      "slug": "videaste-photographe-cannes",
+      "category": "cannes",
+      "secondary": true,
+      "city": true,
+      "frOnly": true,
+      "navLabel": "Cannes",
+      "serviceParam": "Autre projet",
+      "footerLabel": "Vidéaste à Cannes",
+      "seoTitle": "Vidéaste et photographe à Cannes | MR Prod",
+      "description": "Vidéaste et photographe à Cannes, basé à Mandelieu-la-Napoule : villas de luxe, réceptions, sport automobile et drone. Déplacement inclus, dès 390 €.",
+      "schemaName": "Vidéaste et photographe à Cannes",
+      "serviceTypes": [
+        "Vidéaste à Cannes",
+        "Photographe à Cannes",
+        "Photographe immobilier à Cannes",
+        "Vidéaste événementiel à Cannes",
+        "Prise de vue par drone à Cannes"
+      ],
+      "eyebrow": "Cannes · Super Cannes · Le Cannet · Mougins",
+      "h1Lines": [
+        "Vidéaste et photographe",
+        "à Cannes."
+      ],
+      "heroImage": "images/immo-01.jpg",
+      "heroText": "Je suis basé à Mandelieu-la-Napoule, la commune voisine. Je filme et je photographie les villas, les réceptions, les hôtels, les voitures et les entreprises de Cannes, avec un drone enregistré à la DGAC.",
+      "cardText": "Villas, réceptions et sport automobile à Cannes, déplacement inclus.",
+      "introEyebrow": "Cannes et ses environs",
+      "introTitleLines": [
+        "Un vidéaste à côté,",
+        "pas à une heure de route."
+      ],
+      "intro": [
+        "Je suis vidéaste et photographe à Mandelieu-la-Napoule, juste à côté de Cannes. J’y travaille pour des agences immobilières, des propriétaires, des hôtels, des organisateurs d’événements, des marques et des pilotes. Cannes est dans mon rayon de déplacement inclus : pas de frais kilométriques.",
+        "À Cannes, j’ai filmé une réception au JW Marriott, sur la Croisette, et une villa de prestige à Super Cannes, sur les hauteurs. Je travaille aussi au Cannet, à Mougins, à La Bocca et à la Californie.",
+        "Cannes est proche de l’aéroport de Cannes-Mandelieu, et beaucoup de quartiers sont en zone de vol limitée. Je suis exploitant de drone enregistré auprès de la DGAC (n° FRAto59tvn4oik0j) et je vérifie votre adresse avant le devis. Si le vol n’est pas possible, je vous le dis tout de suite et on prévoit d’autres plans."
+      ],
+      "deliverables": [
+        "Photos et film de visite pour les villas et appartements de luxe",
+        "Aftermovie et reportage photo pour les réceptions et les soirées",
+        "Films et photos de voitures, de motos et de courses",
+        "Vues aériennes par drone quand l’adresse le permet",
+        "Formats verticaux pour Instagram et TikTok"
+      ],
+      "seeAlso": [
+        {
+          "href": "immobilier-prestige.html",
+          "label": "Photographe immobilier à Cannes"
+        },
+        {
+          "href": "evenementiel-premium.html",
+          "label": "Vidéaste événementiel à Cannes"
+        },
+        {
+          "href": "sport-mecanique.html",
+          "label": "Vidéaste sport automobile"
+        },
+        {
+          "href": "prise-de-vue-drone.html",
+          "label": "Prises de vue par drone"
+        },
+        {
+          "href": "tarifs.html",
+          "label": "Tous les tarifs"
+        }
+      ],
+      "zonesTitle": "Où je travaille autour de Cannes",
+      "zones": [
+        "Cannes",
+        "La Croisette",
+        "Super Cannes",
+        "La Californie",
+        "La Bocca",
+        "Le Cannet",
+        "Mougins",
+        "Mandelieu-la-Napoule",
+        "Théoule-sur-Mer"
+      ],
+      "zonesNote": "Cannes, Le Cannet et Mougins sont dans le rayon de 20 km autour de Mandelieu-la-Napoule où le déplacement est inclus. Au-delà, 0,70 € par kilomètre.",
+      "photoSrcs": [
+        "images/immo-01.jpg",
+        "images/mro09235.jpg",
+        "images/immo-06.jpg",
+        "images/event-21.jpg",
+        "images/mro04028.jpg",
+        "images/immo-05.jpg",
+        "images/event-22.jpg",
+        "images/sp-racedes-23.jpg",
+        "images/immo-12.jpg"
+      ],
+      "photosEyebrow": "Photographie",
+      "photosTitleLines": [
+        "Quelques",
+        "photos."
+      ],
+      "photosText": "Immobilier, réceptions et sport automobile. Cliquez sur une photo pour l’agrandir.",
+      "videoIds": [
+        "5v6EFtdGlaw",
+        "xjHAEpTjFxM",
+        "Bc_SDkzAc1o"
+      ],
+      "filmsTitleLines": [
+        "Les films."
+      ],
+      "filmsText": "Une réception au JW Marriott Cannes, une villa à Super Cannes et mon showreel.",
+      "faqTitleLines": [
+        "Vos questions",
+        "sur Cannes."
+      ],
+      "faqText": "Ce qu’on me demande avant un tournage à Cannes.",
+      "faq": [
+        {
+          "q": "Le déplacement à Cannes est-il facturé ?",
+          "a": "Non. Je suis basé à Mandelieu-la-Napoule : Cannes, Le Cannet et Mougins sont dans le rayon de 20 km où le déplacement est inclus. Au-delà, je facture 0,70 € par kilomètre."
+        },
+        {
+          "q": "Peut-on faire voler un drone à Cannes ?",
+          "a": "Ça dépend de l’adresse. Une grande partie de Cannes est proche de l’aéroport de Cannes-Mandelieu, où le vol est limité ou demande une autorisation. Je vérifie votre adresse avant le devis. Je suis exploitant de drone enregistré auprès de la DGAC (n° FRAto59tvn4oik0j)."
+        },
+        {
+          "q": "Que filmez-vous à Cannes ?",
+          "a": "Des villas et des appartements de luxe à vendre ou à louer, des réceptions dans les hôtels et les villas, des soirées de marque, des voitures et des motos, et des contenus pour les réseaux sociaux des commerces cannois."
+        },
+        {
+          "q": "Combien coûte un vidéaste à Cannes ?",
+          "a": "Mes formules commencent à 390 € en sport automobile, à 490 € en immobilier et à 490 € en événementiel, TTC (TVA non applicable, article 293 B du CGI). Le détail est sur la page Tarifs, et chaque projet a son devis."
+        },
+        {
+          "q": "En combien de temps recevez-vous les images ?",
+          "a": "En général sous 7 à 21 jours selon le projet, par lien de téléchargement sécurisé. Si la date est urgente, pour une mise en vente ou un événement, dites-le au moment du devis et on fixe le délai ensemble."
+        }
+      ],
+      "ctaTitleLines": [
+        "Un projet",
+        "à Cannes ?"
+      ],
+      "ctaText": "Dites-moi ce que vous voulez filmer, l’adresse et la date. Je réponds sous 24 à 48 heures."
     }
   ],
   "aboutPage": {
