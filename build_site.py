@@ -736,7 +736,9 @@ def home_page(site: dict[str, Any], gallery: list[dict[str, Any]], pricing: dict
             # Même en-tête que les pages métiers : photo plein écran, titre,
             # texte et boutons visibles dès l'arrivée, sans défiler.
             kicker = str(hero.get('seoH1Prefix', '')).strip().rstrip(':').strip()
-            kicker_html = f'<span class="hero-kicker">{esc(kicker)}</span> ' if kicker else ''
+            # Le « : » masqué fait lire le H1 comme une seule phrase aux moteurs
+            # et lecteurs d'écran, sans rien changer à l'affichage.
+            kicker_html = f'<span class="hero-kicker">{esc(kicker)}<span class="sr-only">{' :' if site.get('ui', {}).get('language', 'fr') == 'fr' else ':'}</span></span> ' if kicker else ''
             full_lines = ' '.join(f'<span class="line{" line-alt" if i else ""}">{esc(line)}</span>' for i, line in enumerate(lines))
             return f"""
       <section class="cine-hero cine-hero-niche mt-hero home-hero" aria-labelledby="home-title">
@@ -1802,12 +1804,12 @@ def static_pages(site: dict[str, Any]) -> dict[str, str]:
     cgv = filled(pages.get('cgv', {})) if pages.get('cgv') else None
     extra_pages = {}
     if cgv:
-        extra_pages['cgv.html'] = simple_page(site, title=seo.get('cgvTitle', 'Conditions générales de vente'), description=seo.get('cgvDescription', ''), path='cgv.html', page=cgv, robots='noindex,follow' if cgv.get('draft') else 'index,follow')
+        extra_pages['cgv.html'] = simple_page(site, title=seo.get('cgvTitle', 'Conditions générales de vente'), description=seo.get('cgvDescription', ''), path='cgv.html', page=cgv, robots='noindex,follow')  # pages légales : hors index, pour que Google se concentre sur les pages métier
     return {
         **extra_pages,
         **legacy,
-        'confidentialite.html': simple_page(site,title=seo.get('privacyTitle',''),description=seo.get('privacyDescription',''),path='confidentialite.html',page=privacy),
-        'mentions-legales.html': simple_page(site,title=seo.get('legalTitle',''),description=seo.get('legalDescription',''),path='mentions-legales.html',page=legal),
+        'confidentialite.html': simple_page(site,title=seo.get('privacyTitle',''),description=seo.get('privacyDescription',''),path='confidentialite.html',page=privacy,robots='noindex,follow'),
+        'mentions-legales.html': simple_page(site,title=seo.get('legalTitle',''),description=seo.get('legalDescription',''),path='mentions-legales.html',page=legal,robots='noindex,follow'),
         'thanks.html': thanks_page,
         '404.html': page404,
         'contact-createur.html': redirect,
@@ -2065,9 +2067,7 @@ def page_lastmods(site: dict[str, Any], pages: dict[str, str]) -> dict[str, str]
 
 
 def make_sitemap(site: dict[str, Any], lastmods: dict[str, str] | None = None) -> str:
-    urls=['','tarifs.html','contact.html','creation-site.html','confidentialite.html','mentions-legales.html'] + ([x['slug']+'.html' for x in site.get('metierPages', [])] or ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])) + (['a-propos.html'] if site.get('aboutPage') else []) + ([site['subscription']['slug'] + '.html'] if site.get('subscription') else [])
-    if site.get('pages', {}).get('cgv') and not site['pages']['cgv'].get('draft'):
-        urls.append('cgv.html')
+    urls=['','tarifs.html','contact.html','creation-site.html'] + ([x['slug']+'.html' for x in site.get('metierPages', [])] or ([x['slug']+'.html' for x in site.get('nichePages', [])] if site.get('nichePagesEnabled', True) else [])) + (['a-propos.html'] if site.get('aboutPage') else []) + ([site['subscription']['slug'] + '.html'] if site.get('subscription') else [])
     today=datetime.now(timezone.utc).date().isoformat()
     home_imgs = [site.get('hero', {}).get('backgroundImage', '')]
     for item in site.get('nichesSection', {}).get('items', []):
